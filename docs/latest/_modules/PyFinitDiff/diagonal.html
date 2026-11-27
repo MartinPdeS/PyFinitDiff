@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -26,22 +25,22 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="/opt/hostedtoolcache/Python/3.11.15/x64/lib/python3.11/site-packages/docs/source/_static/default.css" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="/home/runner/work/PyFinitDiff/PyFinitDiff/docs/source/_static/default.css?v=265c6c44" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -52,6 +51,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="2.3.1" />
   
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -166,7 +166,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -238,7 +238,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -259,7 +259,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -398,7 +398,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -436,7 +436,7 @@
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.Diagonal">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Diagonal</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents a diagonal element of the finite-difference method.</span>
 
 <span class="sd">    This class constructs a diagonal with parameters such as its offset and boundary condition.</span>
@@ -451,7 +451,7 @@
 <span class="sd">        Value associated with the diagonal.</span>
 <span class="sd">    boundary : object</span>
 <span class="sd">        Instance of the boundary used for the diagonal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">mesh_info</span><span class="p">:</span> <span class="nb">object</span>
     <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">values</span><span class="p">:</span> <span class="nb">float</span>
@@ -459,14 +459,14 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Triplet</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the Triplet instance of the diagonal.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Triplet</span>
 <span class="sd">            A Triplet instance representing the non-zero values in the diagonal.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">array</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">c_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">]</span>
 
         <span class="n">triplet</span> <span class="o">=</span> <span class="n">Triplet</span><span class="p">(</span>
@@ -479,11 +479,11 @@
 <div class="viewcode-block" id="Diagonal.compute_triplet">
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.Diagonal.compute_triplet">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Compute the diagonal indices and generate a Triplet instance out of it.</span>
 
 <span class="sd">        The value of the third column in the triplet depends on the boundary condition.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_info</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">offset</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">apply_symmetry</span><span class="p">()</span>
@@ -493,12 +493,12 @@
 <div class="viewcode-block" id="Diagonal.apply_symmetry">
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.Diagonal.apply_symmetry">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply_symmetry</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Apply boundary symmetry conditions to the diagonal.</span>
 
 <span class="sd">        If the boundary is symmetric, the value stays the same. If it is anti-symmetric,</span>
 <span class="sd">        a negative sign is added. If it is zero, the value becomes zero.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">shift_array</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">boundary</span><span class="o">.</span><span class="n">get_shift_vector</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">offset</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">shift_array</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -511,9 +511,9 @@
 <div class="viewcode-block" id="Diagonal.validate_index">
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.Diagonal.validate_index">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Remove all negative indices from the diagonal.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">valid_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span> <span class="o">&gt;=</span> <span class="mi">0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">valid_index</span><span class="p">]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">valid_index</span><span class="p">]</span>
@@ -523,9 +523,9 @@
 <div class="viewcode-block" id="Diagonal.plot">
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.Diagonal.plot">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plot the Triplet instance representing the diagonal.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span></div>
 </div>
 
@@ -533,11 +533,11 @@
 <div class="viewcode-block" id="ConstantDiagonal">
 <a class="viewcode-back" href="../../code.html#PyFinitDiff.diagonal.ConstantDiagonal">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ConstantDiagonal</span><span class="p">(</span><span class="n">Diagonal</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents a diagonal with constant values.</span>
 
 <span class="sd">    This subclass of Diagonal is initialized with constant values for the entire diagonal.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">mesh_info</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">boundary</span><span class="p">:</span> <span class="nb">object</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
             <span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">,</span>
@@ -549,7 +549,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DiagonalSet</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents a set of diagonals for the finite-difference method.</span>
 
 <span class="sd">    This class provides various utilities for manipulating and analyzing the set of diagonals.</span>
@@ -560,10 +560,10 @@
 <span class="sd">        Meta information about the mesh.</span>
 <span class="sd">    diagonals : List[Diagonal]</span>
 <span class="sd">        List of Diagonal objects.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mesh_info</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">diagonals</span><span class="p">:</span> <span class="nb">list</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initializes the DiagonalSet with mesh information and an optional list of diagonals.</span>
 
 <span class="sd">        Parameters</span>
@@ -572,12 +572,12 @@
 <span class="sd">            Meta information about the mesh.</span>
 <span class="sd">        diagonals : list, optional</span>
 <span class="sd">            List of Diagonal objects, defaults to an empty list.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mesh_info</span> <span class="o">=</span> <span class="n">mesh_info</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span> <span class="o">=</span> <span class="n">diagonals</span> <span class="k">if</span> <span class="n">diagonals</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">:</span> <span class="n">Diagonal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">append</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">diagonal</span><span class="p">:</span> <span class="n">Diagonal</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Appends a Diagonal to the set.</span>
 
 <span class="sd">        Parameters</span>
@@ -589,81 +589,81 @@
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">diagonal</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">concatenate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other_diagonal_set</span><span class="p">:</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">concatenate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other_diagonal_set</span><span class="p">:</span> <span class="s1">'DiagonalSet'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Concatenates another DiagonalSet to this one.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        other_diagonal_set : &#39;DiagonalSet&#39;</span>
+<span class="sd">        other_diagonal_set : 'DiagonalSet'</span>
 <span class="sd">            The other DiagonalSet to concatenate.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span> <span class="o">+=</span> <span class="n">other_diagonal_set</span><span class="o">.</span><span class="n">diagonals</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_row_nan_bool</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns a boolean array with True where the associated rows have a NaN value.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
 <span class="sd">            Boolean array indicating NaN rows.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_nan_index</span><span class="p">()</span>
         <span class="n">nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">nan_index</span><span class="p">]</span>
         <span class="n">nan_index</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">nan_rows</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">nan_index</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_list_of_nan_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets a list of rows containing NaN values.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
 <span class="sd">            Array of rows with NaN values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_index</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
         <span class="n">nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">nan_index</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">nan_rows</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_list_of_not_nan_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets a list of rows without NaN values.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
 <span class="sd">            Array of rows without NaN values.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_list_of_nan_rows</span><span class="p">()</span>
         <span class="n">non_nan_index</span> <span class="o">=</span> <span class="o">~</span><span class="n">numpy</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">nan_rows</span><span class="p">)</span>
         <span class="n">non_nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">non_nan_index</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">non_nan_rows</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_nan_index</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets a boolean array indicating the indices of NaN values in the triplet.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
 <span class="sd">            Boolean array indicating NaN indices.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_array_from_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the array elements for the specified rows.</span>
 
 <span class="sd">        Parameters</span>
@@ -675,24 +675,24 @@
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
 <span class="sd">            The array elements corresponding to the specified rows.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">rows_index</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">array</span><span class="p">[</span><span class="n">rows_index</span><span class="p">]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">remove_nan_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_nan_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Removes rows containing NaN values from the triplet.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet with NaN rows removed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_row_nan_bool</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">remove_rows</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="n">nan_rows</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">remove_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_rows</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rows</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Removes the specified rows from the triplet.</span>
 
 <span class="sd">        Parameters</span>
@@ -704,25 +704,25 @@
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet with the specified rows removed.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">index_to_remove</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">array</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="n">index_to_remove</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">replace_nan_rows_with</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">replace_nan_rows_with</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s1">'DiagonalSet'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Replaces NaN rows in this DiagonalSet with the equivalent rows from another DiagonalSet.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        other : &#39;DiagonalSet&#39;</span>
+<span class="sd">        other : 'DiagonalSet'</span>
 <span class="sd">            The other DiagonalSet to source non-NaN rows from.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet with NaN rows replaced.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">self_nan_rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_list_of_nan_rows</span><span class="p">()</span>
         <span class="n">other_not_nan_rows</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="n">get_list_of_not_nan_rows</span><span class="p">()</span>
         <span class="n">replace_rows</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">intersect1d</span><span class="p">(</span><span class="n">self_nan_rows</span><span class="p">,</span> <span class="n">other_not_nan_rows</span><span class="p">)</span>
@@ -731,15 +731,15 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">append_array</span><span class="p">(</span><span class="n">add_array</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">initialize_triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initializes the triplet by combining all diagonals in the set.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The initialized DiagonalSet.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">triplet</span> <span class="o">=</span> <span class="n">Triplet</span><span class="p">(</span>
             <span class="n">array</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span>
             <span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mesh_info</span><span class="o">.</span><span class="n">shape</span>
@@ -751,52 +751,52 @@
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_lowest_nan</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets the lowest row index containing a NaN value.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        int</span>
 <span class="sd">            The lowest row index with a NaN value.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_nan_index</span><span class="p">()</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">nan_index</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">rows</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_nan</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Gets the highest row index containing a NaN value.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        int</span>
 <span class="sd">            The highest row index with a NaN value.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">nan_index</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_nan_index</span><span class="p">()</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">nan_index</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">rows</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">&#39;DiagonalSet&#39;</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="s1">'DiagonalSet'</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s1">'DiagonalSet'</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Adds another DiagonalSet to this one.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        other : &#39;DiagonalSet&#39;</span>
+<span class="sd">        other : 'DiagonalSet'</span>
 <span class="sd">            The other DiagonalSet to add.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            The updated DiagonalSet.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">diagonals</span> <span class="o">+=</span> <span class="n">other</span><span class="o">.</span><span class="n">diagonals</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Plots the Triplet instance representing the entire DiagonalSet.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </pre></div>
 
@@ -821,8 +821,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -849,14 +849,13 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

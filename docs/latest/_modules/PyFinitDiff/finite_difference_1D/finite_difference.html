@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 
 
@@ -26,22 +25,22 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=a95f357e85573c9b56d5" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="/opt/hostedtoolcache/Python/3.11.15/x64/lib/python3.11/site-packages/docs/source/_static/default.css" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=fd6457a4" />
+    <link rel="stylesheet" type="text/css" href="/home/runner/work/PyFinitDiff/PyFinitDiff/docs/source/_static/default.css?v=265c6c44" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=265c6c44" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
     <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
@@ -52,6 +51,7 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="2.3.1" />
   
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -166,7 +166,7 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -238,7 +238,7 @@
   
     <div class="navbar-persistent--mobile">
 
-<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
@@ -259,7 +259,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -398,7 +398,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -434,7 +434,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.diagonal</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConstantDiagonal</span><span class="p">,</span> <span class="n">DiagonalSet</span>
 
 <span class="n">config_dict</span> <span class="o">=</span> <span class="n">ConfigDict</span><span class="p">(</span>
-    <span class="n">extra</span><span class="o">=</span><span class="s1">&#39;forbid&#39;</span><span class="p">,</span>
+    <span class="n">extra</span><span class="o">=</span><span class="s1">'forbid'</span><span class="p">,</span>
     <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">arbitrary_types_allowed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -446,7 +446,7 @@
 <a class="viewcode-back" href="../../../code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config_dict</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FiniteDifference</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents a specific finite difference configuration, including the discretization</span>
 <span class="sd">    of the mesh, derivative order, accuracy, and boundary conditions.</span>
 
@@ -475,7 +475,7 @@
 <span class="sd">        Coefficients used for finite difference calculation.</span>
 <span class="sd">    _triplet : tuple or None</span>
 <span class="sd">        The triplet representation of the finite-difference matrix, initialized to None.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">n_x</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">derivative</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
@@ -498,19 +498,19 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Tuple representing the shape of the finite-difference system.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        tuple</span>
 <span class="sd">            The shape of the system, represented by the number of points in the x direction.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_x</span><span class="p">,)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the triplet representation of the non-zero values of the finite-difference configuration.</span>
 <span class="sd">        Constructs the triplet if it has not been initialized.</span>
 
@@ -518,39 +518,39 @@
 <span class="sd">        -------</span>
 <span class="sd">        tuple</span>
 <span class="sd">            The triplet representation of the finite-difference matrix.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">construct_triplet</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_dx</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the scaled infinitesimal displacement for the x direction.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The displacement scaled by the derivative order.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_dy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Returns the scaled infinitesimal displacement for the y direction.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        float</span>
 <span class="sd">            The displacement scaled by the derivative order.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dy</span> <span class="o">**</span> <span class="bp">self</span><span class="o">.</span><span class="n">derivative</span>
 
 <div class="viewcode-block" id="FiniteDifference.iterate_central_coefficient">
 <a class="viewcode-back" href="../../../code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.iterate_central_coefficient">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">iterate_central_coefficient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficients</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">offset_multiplier</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Iterates through the given type of coefficients to provide the offset, value, and boundary type.</span>
 
 <span class="sd">        Parameters</span>
@@ -564,7 +564,7 @@
 <span class="sd">        ------</span>
 <span class="sd">        tuple</span>
 <span class="sd">            A tuple containing the offset, value, and corresponding boundary type.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">:</span>
             <span class="n">offset</span> <span class="o">*=</span> <span class="n">offset_multiplier</span>
 
@@ -574,13 +574,13 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_diagonal_coefficient</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">coefficient_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">offset_multiplier</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DiagonalSet</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Adds a diagonal coefficient to the list of diagonals.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        coefficient_type : str</span>
-<span class="sd">            The type of coefficients to add (e.g., &#39;central&#39;, &#39;forward&#39;, &#39;backward&#39;).</span>
+<span class="sd">            The type of coefficients to add (e.g., 'central', 'forward', 'backward').</span>
 <span class="sd">        offset_multiplier : int</span>
 <span class="sd">            Multiplier applied to the offset for each coefficient.</span>
 <span class="sd">        delta : float</span>
@@ -590,7 +590,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            A set of diagonals representing the finite-difference configuration.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">diagonal_set</span> <span class="o">=</span> <span class="n">DiagonalSet</span><span class="p">(</span><span class="n">mesh_info</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">mesh_info</span><span class="p">)</span>
 
         <span class="n">coefficients</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">finit_coefficient</span><span class="p">,</span> <span class="n">coefficient_type</span><span class="p">)</span>
@@ -617,7 +617,7 @@
 <div class="viewcode-block" id="FiniteDifference.get_diagonal_set_full">
 <a class="viewcode-back" href="../../../code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.get_diagonal_set_full">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_diagonal_set_full</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">offset_multiplier</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DiagonalSet</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructs and returns a complete set of diagonals, including central, forward, and backward coefficients.</span>
 
 <span class="sd">        Parameters</span>
@@ -631,21 +631,21 @@
 <span class="sd">        -------</span>
 <span class="sd">        DiagonalSet</span>
 <span class="sd">            A set of diagonals representing the finite-difference configuration, including adjustments for boundaries.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">central_diagonal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_diagonal_coefficient</span><span class="p">(</span>
-            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">&#39;central&#39;</span><span class="p">,</span>
+            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">'central'</span><span class="p">,</span>
             <span class="n">offset_multiplier</span><span class="o">=</span><span class="n">offset_multiplier</span><span class="p">,</span>
             <span class="n">delta</span><span class="o">=</span><span class="n">delta</span>
         <span class="p">)</span>
 
         <span class="n">forward_diagonal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_diagonal_coefficient</span><span class="p">(</span>
-            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">&#39;forward&#39;</span><span class="p">,</span>
+            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">'forward'</span><span class="p">,</span>
             <span class="n">offset_multiplier</span><span class="o">=</span><span class="n">offset_multiplier</span><span class="p">,</span>
             <span class="n">delta</span><span class="o">=</span><span class="n">delta</span>
         <span class="p">)</span>
 
         <span class="n">backward_diagonal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_diagonal_coefficient</span><span class="p">(</span>
-            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">&#39;backward&#39;</span><span class="p">,</span>
+            <span class="n">coefficient_type</span><span class="o">=</span><span class="s1">'backward'</span><span class="p">,</span>
             <span class="n">offset_multiplier</span><span class="o">=</span><span class="n">offset_multiplier</span><span class="p">,</span>
             <span class="n">delta</span><span class="o">=</span><span class="n">delta</span>
         <span class="p">)</span>
@@ -659,9 +659,9 @@
 <div class="viewcode-block" id="FiniteDifference.construct_triplet">
 <a class="viewcode-back" href="../../../code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.construct_triplet">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">construct_triplet</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructs the triplet representation of the finite-difference matrix for the x direction.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">x_diagonals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_diagonal_set_full</span><span class="p">(</span>
             <span class="n">offset_multiplier</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
             <span class="n">delta</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_dx</span>
@@ -693,8 +693,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=a95f357e85573c9b56d5"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=a95f357e85573c9b56d5"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -721,14 +721,13 @@
 
   <p class="sphinx-version">
     Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
-    <br/>
   </p>
 </div>
       
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.19.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>
