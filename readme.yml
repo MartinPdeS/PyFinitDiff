@@ -1,0 +1,10 @@
+introduction: |-
+  Construct sparse derivative operators from the mesh spacing, derivative order,
+  accuracy, and boundary conditions. Inspect the matrix entries before combining the
+  operator with a potential or solving an eigenvalue problem.
+quickstart:
+  title: Inspect a two-dimensional finite-difference stencil
+  source: docs/examples/triplets/plot_triplets_0.py
+  figure:
+    path: docs/images/triplet_example_0.png
+    caption: Triplet representation of the finite-difference operator.

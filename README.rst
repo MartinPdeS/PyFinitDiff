@@ -1,145 +1,161 @@
 PyFinitDiff
 ===========
 
-|logo|
+.. image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/HEAD/docs/images/logo.png
+   :alt: PyFinitDiff logo
+   :width: 100%
 
 .. list-table::
-   :widths: 10 25 25
-   :header-rows: 0
+   :width: 100%
+   :widths: 35 65
+   :header-rows: 1
 
-   * - Meta
-     - |python|
-     - |docs|
-   * - Testing
-     - |ci/cd|
-     - |coverage|
-   * - PyPi
-     - |PyPi|
-     - |PyPi_download|
-   * - Anaconda
-     - |anaconda|
-     - |anaconda_download|
+   * - Badge
+     - Status
+   * - Python versions
+     - |mps-python|
+   * - Documentation
+     - |mps-docs|
+   * - Coverage
+     - |mps-coverage|
+   * - PyPI
+     - |mps-pypi| |mps-downloads|
+   * - Conda
+     - |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-PyFinitDiff is a robust Python package designed to compute finite-difference matrices with an intuitive API. This package provides an efficient and user-friendly interface for generating finite-difference approximations, making it ideal for numerical analysis and scientific computing.
+A package for generating finite-difference matrices, particularly suited for physics and engineering applications.
 
-
-Features
-********
-- **Intuitive API**: PyFinitDiff offers an easy-to-use interface that allows users to generate finite-difference matrices with minimal effort.
-- **Versatile Applications**: Suitable for a wide range of numerical methods including solving partial differential equations (PDEs), performing numerical differentiation, and more.
-- **Comprehensive Documentation**: Detailed documentation and examples to help users get started quickly.
+Construct sparse derivative operators from the mesh spacing, derivative order,
+accuracy, and boundary conditions. Inspect the matrix entries before combining the
+operator with a potential or solving an eigenvalue problem.
 
 Installation
 ------------
 
-PyFinitDiff requires Python 3.10+ and is available on PyPi for various operating systems including Linux and macOS.
+Requires Python ``>=3.10``.
 
-Install PyFinitDiff via pip:
+.. code-block:: console
 
-.. code-block:: bash
+   $ python -m pip install PyFinitDiff
 
-   pip install PyFinitDiff
+Install from the ``martinpdes`` Conda channel:
 
-Documentation
-*************
-Comprehensive and up-to-date documentation is available online. You can access it `here <https://pyfinitdiff.readthedocs.io/en/latest/>`_ or by clicking the badge below:
+.. code-block:: console
 
-|docs|
+   $ conda install -c martinpdes pyfinitdiff
 
-Usage Example
-*************
+For an editable source installation:
 
-Below is a simple example to illustrate how to use PyFinitDiff:
+.. code-block:: console
+
+   $ git clone https://github.com/MartinPdeS/PyFinitDiff.git
+   $ cd PyFinitDiff
+   $ python -m pip install -e .
+
+Inspect a two-dimensional finite-difference stencil
+---------------------------------------------------
 
 .. code-block:: python
 
-   from PyFinitDiff.finite_difference_1D import FiniteDifference
-   from PyFinitDiff.finite_difference_1D import Boundaries
+   """
+   Example: triplets 0
+   ===================
 
-   boundaries = Boundaries(left='none', right='none')
+   In this example, we generate a finite difference instance and visualize the resulting triplets.
+   The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.
+   """
 
-   n_x = 100
-   fd = FiniteDifference(
-      n_x=n_x,
-      dx=1,
-      derivative=2,
-      accuracy=2,
-      boundaries=boundaries
+   # %%
+   # .. list-table:: Finite-difference parameters
+   #    :widths: 25
+   #    :header-rows: 1
+   #
+   #    * - boundaries: {left: 0, right: 0, top: 0, bottom: 0}
+   #    * - derivative: 2
+   #    * - accuracy: 4
+
+   # %%
+   # Importing required packages
+   # ---------------------------
+   # Here we import the necessary libraries for numerical computations and finite difference operations.
+
+   from PyFinitDiff.finite_difference_2D import FiniteDifference, Boundaries
+   import matplotlib.pyplot as plt
+
+   # %%
+   # Setting up the finite difference instance and boundaries
+   # ---------------------------------------------------------
+   # We define the grid size and set up the finite difference instance with specified boundary conditions.
+
+   sparse_instance = FiniteDifference(
+       n_x=20,
+       n_y=20,
+       dx=1,
+       dy=1,
+       derivative=2,
+       accuracy=2,
+       boundaries=Boundaries()
    )
 
-   fd.triplet.plot()
+   # %%
+   # Visualizing the triplets with matplotlib
+   # -----------------------------------------
+   # We plot the triplets using matplotlib to visualize the finite difference operator.
 
-   dense_matrix = fd.triplet.to_scipy_sparse()
+   sparse_instance.triplet.plot()
 
-   sparse_matrix = fd.triplet.to_scipy_sparse()
+   plt.show()
 
-This would produce the following figure:
+   # -
 
-|example_triplet_0|
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/HEAD/docs/images/triplet_example_0.png
 
-This example demonstrates the creation of a second-order finite-difference matrix with a specified grid spacing and size.
+   Triplet representation of the finite-difference operator.
 
-Testing
-*******
+Documentation
+-------------
 
-To test PyFinitDiff locally, clone the GitHub repository and run the tests with coverage:
+Use the `PyFinitDiff documentation <https://martinpdes.github.io/PyFinitDiff/>`__ to work through
+examples and look up the inputs and return values of individual functions.
 
-.. code-block:: bash
+Contact
+-------
 
-   git clone https://github.com/MartinPdeS/PyFinitDiff.git
-   cd PyFinitDiff
-   pip install PyFinitDiff[testing]
-   pytest
+For questions, contact `Martin Poinsinet de Sivry-Houle <mailto:martin.poinsinet.de.sivry@gmail.com?subject=PyFinitDiff>`__.
 
-Contributing
-************
+License
+-------
 
-As PyFinitDiff is under continuous development, contributions are welcome! If you would like to collaborate or suggest improvements, feel free to fork the repository and submit a pull request. For major changes, please open an issue first to discuss your ideas.
+See the `PyFinitDiff license <https://github.com/MartinPdeS/PyFinitDiff/blob/HEAD/LICENSE>`__ for terms of use.
 
-Contact Information
-********************
-As of 2024, the project is still under development. If you want to collaborate, it would be a pleasure! I encourage you to contact me.
+.. |mps-python| image:: https://img.shields.io/pypi/pyversions/pyfinitdiff.svg
+   :alt: Supported Python versions
+   :target: https://pypi.org/project/pyfinitdiff/
 
-PyFinitDiff was written by `Martin Poinsinet de Sivry-Houle <https://github.com/MartinPdS>`_  .
+.. |mps-pypi| image:: https://img.shields.io/pypi/v/pyfinitdiff.svg
+   :alt: PyPI version
+   :target: https://pypi.org/project/pyfinitdiff/
 
-Email:`martin.poinsinet.de.sivry@gmail.ca <mailto:martin.poinsinet.de.sivry@gmail.ca?subject=PyFinitDiff>`_ .
-
-
-.. |python| image:: https://img.shields.io/pypi/pyversions/pyfinitdiff.svg
-   :alt: Python
-   :target: https://www.python.org/
-
-.. |logo| image:: https://github.com/MartinPdeS/PyFinitDiff/raw/master/docs/images/logo.png
-   :alt: PyFinitDiff logo
-
-.. |docs| image:: https://github.com/martinpdes/pyfinitdiff/actions/workflows/deploy_documentation.yml/badge.svg
-   :target: https://martinpdes.github.io/PyFinitDiff/
-   :alt: Documentation Status
-
-.. |coverage| image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/python-coverage-comment-action-data/badge.svg
-   :alt: Unittest coverage
-   :target: https://htmlpreview.github.io/?https://github.com/MartinPdeS/PyFinitDiff/blob/python-coverage-comment-action-data/htmlcov/index.html
-
-.. |PyPi| image:: https://badge.fury.io/py/PyFinitDiff.svg
-   :alt: PyPi version
-   :target: https://pypi.org/project/PyFinitDiff/
-
-.. |PyPi_download| image:: https://img.shields.io/pypi/dm/pyfinitdiff.svg
-   :alt: PyPi version
+.. |mps-downloads| image:: https://img.shields.io/pypi/dm/pyfinitdiff.svg
+   :alt: Monthly PyPI downloads
    :target: https://pypistats.org/packages/pyfinitdiff
 
-.. |ci/cd| image:: https://github.com/martinpdes/pyfinitdiff/actions/workflows/deploy_coverage.yml/badge.svg
-   :target: https://martinpdes.github.io/PyFinitDiff/actions
-   :alt: Unittest Status
+.. |mps-docs| image:: https://github.com/MartinPdeS/PyFinitDiff/actions/workflows/deploy_documentation.yml/badge.svg
+   :alt: Documentation
+   :target: https://martinpdes.github.io/PyFinitDiff/
 
-.. |example_triplet_0| image:: https://github.com/MartinPdeS/PyFinitDiff/blob/master/docs/images/triplet_example_0.png
-    :target: https://www.python.org/
+.. |mps-coverage| image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/python-coverage-comment-action-data/badge.svg
+   :alt: Test coverage
+   :target: https://htmlpreview.github.io/?https://github.com/MartinPdeS/PyFinitDiff/blob/python-coverage-comment-action-data/htmlcov/index.html
 
-.. |anaconda_download| image:: https://anaconda.org/martinpdes/pyfinitdiff/badges/downloads.svg
+.. |mps-conda| image:: https://anaconda.org/martinpdes/pyfinitdiff/badges/version.svg
+   :alt: Anaconda version
+   :target: https://anaconda.org/martinpdes/pyfinitdiff
+
+.. |mps-conda-downloads| image:: https://anaconda.org/martinpdes/pyfinitdiff/badges/downloads.svg
    :alt: Anaconda downloads
    :target: https://anaconda.org/martinpdes/pyfinitdiff
 
-
-.. |anaconda| image:: https://anaconda.org/martinpdes/pyfinitdiff/badges/version.svg
-   :alt: Anaconda version
+.. |mps-conda-release| image:: https://anaconda.org/martinpdes/pyfinitdiff/badges/latest_release_relative_date.svg
+   :alt: Latest Anaconda release
    :target: https://anaconda.org/martinpdes/pyfinitdiff
