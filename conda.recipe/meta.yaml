@@ -1,61 +1,51 @@
 package:
   name: pyfinitdiff
-  version: {{ GIT_DESCRIBE_TAG | default("0") | replace("v", "") }}
+  version: "2.3.1"
 
 source:
-  git_url: ..
+  path: ..
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
-
-channels:
-  - conda-forge
-  - martinpdes
+  script: "{{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation"
 
 requirements:
   host:
-    - python >=3.10
-    - setuptools >=40.8.0
+    - python {{ PY_VER }}*
+    - setuptools >=77
     - wheel
-    - setuptools-scm >=8.0
     - pip
-    - martinpdes::mpsplots
   run:
     - python >=3.10
-    - martinpdes::mpsplots
+    - pydantic >=2,<3
     - scipy >=1.14
-    - pydantic
-    - numpy
+    - martinpdes::mpsplots
     - tabulate
-
-
-about:
-  home: https://github.com/MartinPdeS/PyFinitDiff
-  license: MIT
-  summary: "A package for refractive index values."
-  description: PyOptik is a library that helps the end-user to build it's own refractive index library.
-  dev_url: https://github.com/MartinPdeS/PyFinitDiff
-  doc_url: https://pyfinitdiff.readthedocs.io
-  license_file: LICENSE
-  keywords:
-    - finite-difference
-    - solving
-    - linear algebra
+    - numpy
 
 test:
   imports:
     - PyFinitDiff
   requires:
-    - pytest >=0.6
-    - pytest-cov >=2.0
+    - pytest >=7.4,<10
+    - pytest-cov >=2,<7
     - pytest-json-report ~=1.5
-    - coverage ~=7.6
+    - coverage >=7.6,<8
   commands:
-    - python -m pytest
+    - python -m pytest --import-mode=importlib --config-file=pytest.ini tests
   source_files:
     - tests
+    - pytest.ini
+    - .coveragerc
+
+about:
+  home: https://github.com/MartinPdeS/PyFinitDiff
+  license: MIT
+  license_file: LICENSE
+  summary: Sparse finite-difference operators on one- and two-dimensional grids.
+  dev_url: https://github.com/MartinPdeS/PyFinitDiff
+  doc_url: https://martinpdes.github.io/PyFinitDiff/docs/latest/
 
 extra:
   recipe-maintainers:

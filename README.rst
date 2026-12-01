@@ -118,6 +118,12 @@ Documentation
 Use the `PyFinitDiff documentation <https://martinpdes.github.io/PyFinitDiff/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
+Contributing
+------------
+
+Bug reports, worked examples, and documentation corrections are welcome.
+To set up a development checkout and run the tests, follow the `contributing guide <https://github.com/MartinPdeS/PyFinitDiff/blob/HEAD/CONTRIBUTING.md>`__.
+
 Contact
 -------
 
@@ -126,7 +132,7 @@ For questions, contact `Martin Poinsinet de Sivry-Houle <mailto:martin.poinsinet
 License
 -------
 
-See the `PyFinitDiff license <https://github.com/MartinPdeS/PyFinitDiff/blob/HEAD/LICENSE>`__ for terms of use.
+PyFinitDiff is licensed under `MIT <https://github.com/MartinPdeS/PyFinitDiff/blob/HEAD/LICENSE>`__.
 
 .. |mps-python| image:: https://img.shields.io/pypi/pyversions/pyfinitdiff.svg
    :alt: Supported Python versions

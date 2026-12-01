@@ -15,6 +15,9 @@ jobs:
       id-token: write
     uses: MartinPdeS/MPSActions/.github/workflows/publish_release.yml@v2
     with:
+      release_validation_command: |
+        python -m pip install "martinpdes-maintenance==0.2.3"
+        python -m martinpdes_maintenance.cli check --version "${GITHUB_REF_NAME}"
       documentation: true
       documentation_package_name: PyFinitDiff
       documentation_apt_package: xvfb jq

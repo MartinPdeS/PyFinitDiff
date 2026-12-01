@@ -1,12 +1,13 @@
 [build-system]
-requires = ["setuptools>=40.8.0", "wheel", "setuptools_scm[toml]>=8.0"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyFinitDiff"
-dynamic = ["version"]
+version = "2.3.1"
 description = "A package for generating finite-difference matrices, particularly suited for physics and engineering applications."
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.rst"
 requires-python = ">=3.10"
 authors = [{ name="Martin Poinsinet de Sivry-Houle", email="martin.poinsinet.de.sivry@gmail.com"}]
@@ -18,7 +19,6 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Development Status :: 4 - Beta",
     "Topic :: Scientific/Engineering :: Physics",
-    "License :: OSI Approved :: MIT License",
     "Intended Audience :: Science/Research"
 ]
 
@@ -26,7 +26,7 @@ keywords = ["finite-difference", "solving", "linear algebra", "physics", "matrix
 
 dependencies = [
     "scipy >=1.14",
-    "pydantic",
+    "pydantic>=2,<3",
     "numpy",
     "MPSPlots",
     "tabulate"
@@ -37,30 +37,27 @@ Homepage = "https://github.com/MartinPdeS/PyFinitDiff"
 Documentation = "https://martinpdes.github.io/PyFinitDiff/"
 Repository = "https://github.com/MartinPdeS/PyFinitDiff.git"
 
-[tool.setuptools_scm]
-write_to = "PyFinitDiff/_version.py"
-version_scheme = "only-version"
-local_scheme = "no-local-version"
+[tool.setuptools.packages.find]
+include = ["PyFinitDiff", "PyFinitDiff.*"]
 
 [project.optional-dependencies]
-testing = [
-    "pytest >=7.4,<9.0",
-    "pytest-cov >=2,<8",
-    "pytest-json-report ~=1.5",
-    "coverage ~=7.6"
-]
+release = ["martinpdes-maintenance==0.2.3"]
+dev = ["martinpdes-maintenance[quality]==0.2.3", "twine>=6,<7", "flake8==7.3.0"]
+testing = ["martinpdes-maintenance[testing]==0.2.3", "pytest>=7.4,<9", "pytest-cov<8", "pytest-json-report~=1.5", "coverage~=7.6"]
+documentation = ["MartinPdeS-docs>=0.4.0,<0.5"]
 
-documentation = [
-    "numpydoc ~=1.8",
-    "sphinx >=6",
-    "sphinx-gallery ~=0.17",
-    "sphinx-rtd-theme ~=3.0",
-    "pydata-sphinx-theme ~=0.15"
-]
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["PyFinitDiff/_version.py", "docs/source/gallery", "build"]
 
-dev = [
-    "flake8 ==7.3.0",
-]
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
 
 [dependency-groups]
 readme = ["martinpdes-maintenance @ git+https://github.com/MartinPdeS/MartinPdeS-maintenance.git@1f47c0ca92f8d6fd7440190aa16c7bea662cd26d"]
+
+[tool.mps-maintenance]
+version-file = "PyFinitDiff/_version.py"
+version-method = "literal"
+conda-recipe = "conda.recipe/meta.yaml"

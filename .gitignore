@@ -33,3 +33,7 @@ docs/source/gallery/
 !/readme.yml
 
 !/Makefile
+
+!/CONTRIBUTING.md
+!/branding/
+docs/source/sg_execution_times.rst

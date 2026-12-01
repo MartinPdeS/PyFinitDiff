@@ -14,5 +14,6 @@ jobs:
     uses: MartinPdeS/MPSActions/.github/workflows/build_documentation.yml@v2
     with:
       python-version: "3.11"
+      fail-on-sphinx-warning: true
       package-name: PyFinitDiff
       apt-package: xvfb jq
