@@ -12,7 +12,7 @@
 !.gitignore
 !.pre-commit-config.yaml
 !LICENSE
-!meta.yaml
+!conda.recipe
 !pyproject.toml
 !README.rst
 !notebook.ipynb

@@ -1,10 +1,9 @@
 package:
   name: pyfinitdiff
-  version: {{ GIT_DESCRIBE_TAG }}
+  version: {{ GIT_DESCRIBE_TAG | default("0") | replace("v", "") }}
 
 source:
-  path: ../
-  git_url: https://github.com/MartinPdeS/PyFinitDiff.git
+  git_url: ..
 
 build:
   noarch: python
@@ -17,13 +16,14 @@ channels:
 
 requirements:
   host:
-    - python >=3.8
+    - python >=3.10
     - setuptools >=40.8.0
     - wheel
     - setuptools-scm >=8.0
     - pip
     - martinpdes::mpsplots
   run:
+    - python >=3.10
     - martinpdes::mpsplots
     - scipy >=1.14
     - pydantic

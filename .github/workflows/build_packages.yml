@@ -1,0 +1,25 @@
+name: Build packages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    uses: MartinPdeS/MPSActions/.github/workflows/build_pure_package.yml@v2
+    with:
+      test_import: PyFinitDiff.finite_difference_1D
+
+  conda:
+    uses: MartinPdeS/MPSActions/.github/workflows/build_conda_package.yml@v2
+    with:
+      os: ubuntu-latest
+      python_version: "3.11"
+      package_name: pyfinitdiff
+      recipe_path: conda.recipe
+      test_import: PyFinitDiff.finite_difference_1D
