@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyFinitDiff"
-version = "2.3.1"
+version = "2.3.2"
 description = "A package for generating finite-difference matrices, particularly suited for physics and engineering applications."
 license = "MIT"
 license-files = ["LICENSE"]
