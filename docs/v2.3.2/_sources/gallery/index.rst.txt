@@ -1,0 +1,447 @@
+:orphan:
+
+.. _examples_gallery:
+
+Examples
+========
+
+A gallery of examples and that showcase how PyFinitDiff can be used. Some examples demonstrate the use of the API in general and some demonstrate specific applications in tutorial form.
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+1-dimensional
+~~~~~~~~~~~~~
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_0_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_0`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 0</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_1_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_2_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_3_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+2-dimensional eigenmodes
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric bottom boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric bottom boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_4_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 4</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_5_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_5`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 5</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_6_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_6`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 6</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_8_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 8</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_examples_7_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/examples_7`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 7</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric left boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric left boundary</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Extras
+~~~~~~
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate the gradient of a 2D array using finite difference methods. We will explore different orders of derivatives and visualize their effects on the input array.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_gradient_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/gradient`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gradient of array</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a Whittle-Matérn field using a finite difference Laplacian operator. We will explore different correlation lengths and observe their effect on the resulting fields.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_plot_WM_field_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/plot_WM_field`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Generating Whittle-Matérn field</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+triplets computation
+~~~~~~~~~~~~~~~~~~~~
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a finite difference instance and visualize the resulting triplets. The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_0_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_0`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: triplets 0</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a finite difference instance and visualize the resulting triplets. The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_1_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: triplets 1</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a finite difference instance and visualize the resulting triplets. The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_2_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: triplets 2</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a finite difference instance and visualize the resulting triplets. The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_3_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: triplets 3</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /gallery//eigenmodes_1d/index.rst
+   /gallery//eigenmodes_2d/index.rst
+   /gallery//extras/index.rst
+   /gallery//triplets/index.rst
+
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_
