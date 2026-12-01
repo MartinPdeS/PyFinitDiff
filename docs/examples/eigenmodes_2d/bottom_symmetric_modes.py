@@ -1,6 +1,6 @@
 """
-Example: eigenmodes 0
-======================
+Eigenmodes with a symmetric bottom boundary
+===========================================
 
 In this example, we calculate and visualize the eigenmodes of a finite difference operator combined
 with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations
@@ -30,15 +30,15 @@ sparse_instance = FiniteDifference(
     dx=1,
     dy=1,
     derivative=2,
-    accuracy=2,
-    boundaries=Boundaries(bottom=BoundaryValue.ANTI_SYMMETRIC)
+    accuracy=4,
+    boundaries=Boundaries(bottom=BoundaryValue.SYMMETRIC)
 )
 
 # %%
 # +-------------+------------+--------------+------------+------------+
 # | Boundaries  |    left    |     right    |    top     |   bottom   |
 # +=============+============+==============+============+============+
-# |      -      |    zero    |     zero     |   zero     |  anti-sym  |
+# |      -      |    zero    |     zero     |   zero     |     sym    |
 # +-------------+------------+--------------+------------+------------+
 
 # %%

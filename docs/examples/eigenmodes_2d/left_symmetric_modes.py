@@ -1,6 +1,6 @@
 """
-Example: eigenmodes 3
-======================
+Eigenmodes with a symmetric left boundary
+=========================================
 
 In this example, we calculate and visualize the eigenmodes of a finite difference operator combined
 with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations

@@ -1,11 +1,18 @@
 """
-Example: eigenmodes 1
-======================
+Eigenmodes with an antisymmetric left boundary
+==============================================
 
 In this example, we calculate and visualize the eigenmodes of a finite difference operator combined
 with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations
 are all set up for demonstration purposes.
 """
+
+# %%
+# +-------------+------------+--------------+------------+------------+
+# | Boundaries  |    left    |     right    |    top     |   bottom   |
+# +=============+============+==============+============+============+
+# |      -      |  anti-sym  |     zero     |   zero     |   zero     |
+# +-------------+------------+--------------+------------+------------+
 
 # %%
 # Importing required packages
@@ -31,15 +38,10 @@ sparse_instance = FiniteDifference(
     dy=1,
     derivative=2,
     accuracy=4,
-    boundaries=Boundaries(bottom=BoundaryValue.SYMMETRIC)
+    boundaries=Boundaries(left=BoundaryValue.ANTI_SYMMETRIC)
 )
 
-# %%
-# +-------------+------------+--------------+------------+------------+
-# | Boundaries  |    left    |     right    |    top     |   bottom   |
-# +=============+============+==============+============+============+
-# |      -      |    zero    |     zero     |   zero     |     sym    |
-# +-------------+------------+--------------+------------+------------+
+triplet = sparse_instance.triplet
 
 # %%
 # Creating the circular mesh potential
@@ -51,8 +53,8 @@ mesh_triplet = get_circular_mesh_triplet(
     n_y=n_y,
     value_out=1.0,
     value_in=1.4444,
-    x_offset=0,
-    y_offset=-100,
+    x_offset=-100,
+    y_offset=0,
     radius=70
 )
 
