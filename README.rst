@@ -16,8 +16,8 @@ PyFinitDiff
      - |mps-python|
    * - Documentation
      - |mps-docs|
-   * - Coverage
-     - |mps-coverage|
+   * - Tests
+     - |mps-ci| |mps-coverage|
    * - PyPI
      - |mps-pypi| |mps-downloads|
    * - Conda
@@ -143,6 +143,10 @@ See the `PyFinitDiff license <https://github.com/MartinPdeS/PyFinitDiff/blob/HEA
 .. |mps-docs| image:: https://github.com/MartinPdeS/PyFinitDiff/actions/workflows/deploy_documentation.yml/badge.svg
    :alt: Documentation
    :target: https://martinpdes.github.io/PyFinitDiff/
+
+.. |mps-ci| image:: https://github.com/MartinPdeS/PyFinitDiff/actions/workflows/tests.yml/badge.svg
+   :alt: Tests
+   :target: https://github.com/MartinPdeS/PyFinitDiff/actions/workflows/tests.yml
 
 .. |mps-coverage| image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/python-coverage-comment-action-data/badge.svg
    :alt: Test coverage
