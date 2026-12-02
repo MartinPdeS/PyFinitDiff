@@ -4,6 +4,8 @@
 from pydantic.dataclasses import dataclass
 from pydantic import ConfigDict
 from dataclasses import field
+from PyFinitDiff._operator import MutableOperator
+from PyFinitDiff.triplet import Triplet
 from PyFinitDiff.coefficients import FiniteCoefficients
 from PyFinitDiff.finite_difference_1D.boundaries import Boundaries
 from PyFinitDiff.finite_difference_1D.utils import MeshInfo
@@ -19,7 +21,7 @@ config_dict = ConfigDict(
 
 
 @dataclass(config=config_dict)
-class FiniteDifference:
+class FiniteDifference(MutableOperator):
     """
     Represents a specific finite difference configuration, including the discretization
     of the mesh, derivative order, accuracy, and boundary conditions.
@@ -93,7 +95,7 @@ class FiniteDifference:
         tuple
             The triplet representation of the finite-difference matrix.
         """
-        if not self._triplet:
+        if self._triplet is None or self._cached_boundary_values != self._boundary_values():
             self.construct_triplet()
         return self._triplet
 
@@ -137,10 +139,11 @@ class FiniteDifference:
         tuple
             A tuple containing the offset, value, and corresponding boundary type.
         """
+        boundaries = self._mesh_boundaries()
         for offset, value in coefficients:
             offset *= offset_multiplier
 
-            boundary = self.boundaries.offset_to_boundary(offset=offset)
+            boundary = boundaries.offset_to_boundary(offset=offset)
 
             yield offset, value, boundary
 
@@ -228,9 +231,9 @@ class FiniteDifference:
         """
         Constructs the triplet representation of the finite-difference matrix for the x direction.
         """
-        x_diagonals = self.get_diagonal_set_full(
-            offset_multiplier=1,
-            delta=self._dx
-        )
-
-        self._triplet = x_diagonals.triplet
+        if self.x_derivative:
+            diagonals = self.get_diagonal_set_full(offset_multiplier=1, delta=self._dx)
+            self._triplet = diagonals.triplet
+        else:
+            self._triplet = Triplet(array=[[0, 0, 0]], shape=self.shape)
+        self._cached_boundary_values = self._boundary_values()

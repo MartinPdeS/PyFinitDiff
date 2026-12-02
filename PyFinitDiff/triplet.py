@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from typing import NoReturn, Tuple, Union
+from typing import Tuple, Union
 import numpy
 from scipy.sparse import coo_matrix
 from dataclasses import dataclass
@@ -258,22 +258,16 @@ class Triplet:
         Triplet
             A new Triplet instance with duplicate entries removed.
         """
-        new_array = self.array
-        index_to_delete = []
-        duplicate = self.get_duplicate_index()
-
-        if duplicate.size == 0:
-            return Triplet(array=self.array, shape=self.shape)
-
-        for duplicate in duplicate:
-            index_to_keep = duplicate[0]
-            for index_to_merge in duplicate[1:]:
-                index_to_delete.append(index_to_merge)
-                new_array[index_to_keep, 2] += new_array[index_to_merge, 2]
-
-        triplet_array = numpy.delete(new_array, index_to_delete, axis=0)
-
-        return Triplet(array=triplet_array, shape=self.shape)
+        _, first, groups = numpy.unique(
+            self.index, axis=0, return_index=True, return_inverse=True
+        )
+        totals = numpy.zeros(len(first), dtype=self.values.dtype)
+        numpy.add.at(totals, groups.ravel(), self.values)
+        # Keep the first occurrence of each coordinate in input order.
+        order = numpy.argsort(first)
+        merged = self.array[first[order]]
+        merged[:, 2] = totals[order]
+        return Triplet(array=merged, shape=self.shape.copy())
 
     def coincide_i(self, mask: 'Triplet') -> None:
         """
@@ -338,13 +332,7 @@ class Triplet:
         """
         Merge duplicate entries by summing their values.
         """
-        duplicates = self.get_duplicate_index()
-        if duplicates.size == 0:
-            return
-        for duplicate in duplicates:
-            first_idx = duplicate[0]
-            self.array[first_idx, 2] = self.array[duplicate, 2].sum()
-            self.delete(duplicate[1:])
+        self.array = self.remove_duplicate().array
 
     def get_duplicate_index(self) -> numpy.ndarray:
         """
@@ -433,7 +421,7 @@ class Triplet:
         Triplet
             A new Triplet instance with the shifted diagonal.
         """
-        diagonal_triplet = DiagonalTriplet(numpy.ones(min(self.max_i, self.max_j)) * value, shape=self.shape)
+        diagonal_triplet = DiagonalTriplet(numpy.full(numpy.prod(self.shape), value), shape=self.shape)
         return self + diagonal_triplet
 
     def update_elements(self, other_triplet: 'Triplet', i_range: slice) -> 'Triplet':
@@ -466,21 +454,46 @@ class Triplet:
         """
         return self.to_scipy_sparse().toarray()
 
-    def plot(self) -> NoReturn:
-        """
-        Plot the dense matrix representation of the triplet.
-        """
-        plt.figure()
-        plt.title('Finite-difference coefficients structure')
-        plt.xlabel('Columns')
-        plt.ylabel('Rows')
+    def plot(self, *, ax=None, show: bool = True):
+        """Plot nonzero matrix entries, colored by their coefficient.
 
-        dense_matrix = numpy.flip(self.to_dense(), axis=0)
-        plt.pcolormesh(dense_matrix, cmap='Blues')
-        plt.gca().set_aspect('equal')
-        plt.grid(True)
-        plt.colorbar()
-        plt.show()
+        Parameters
+        ----------
+        ax : matplotlib.axes.Axes, optional
+            Axes on which to draw the sparse matrix.
+        show : bool, optional
+            Display the figure when true.
+
+        Returns
+        -------
+        matplotlib.figure.Figure
+            Figure containing the matrix and its color scale.
+        """
+        matrix = self.to_scipy_sparse()
+        matrix.sum_duplicates()
+        matrix.eliminate_zeros()
+        owns_figure = ax is None
+        if owns_figure:
+            figure, ax = plt.subplots()
+        else:
+            figure = ax.figure
+        try:
+            limit = max(abs(float(matrix.data.min(initial=0))), float(matrix.data.max(initial=0))) or 1
+            points = ax.scatter(
+                matrix.col, matrix.row, c=matrix.data, cmap="RdBu_r", vmin=-limit,
+                vmax=limit, marker="s", s=5, linewidths=0, rasterized=True,
+            )
+            extent = max(matrix.shape[0], 1) - 0.5
+            ax.set(xlim=(-0.5, extent), ylim=(extent, -0.5), aspect="equal",
+                   xlabel="Columns", ylabel="Rows", title="Finite-difference coefficients")
+            figure.colorbar(points, ax=ax, label="Coefficient")
+            if show:
+                plt.show()
+            return figure
+        except Exception:
+            if owns_figure:
+                plt.close(figure)
+            raise
 
     def to_scipy_sparse(self) -> coo_matrix:
         """

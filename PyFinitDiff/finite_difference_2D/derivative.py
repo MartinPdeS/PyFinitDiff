@@ -13,14 +13,14 @@ def get_array_derivative(
         dy: float = 1,
         x_derivative: bool = True,
         y_derivative: bool = True,
-        boundaries: module.Boundaries = module.Boundaries()) -> np.ndarray:
+        boundaries: module.Boundaries | None = None) -> np.ndarray:
     """
-    Compute the 2D gradient of a given array using finite differences.
+    Compute and sum the selected directional derivatives of a 2D array.
 
     Parameters
     ----------
     array : np.ndarray
-        The array for which to compute the nth derivative.
+        Samples of shape (n_y, n_x), with x along columns and y along rows.
     derivative : int
         The order of the derivative.
     accuracy : int, optional
@@ -39,7 +39,7 @@ def get_array_derivative(
     Returns
     -------
     np.ndarray
-        The 2D gradient array computed using finite differences.
+        Sum of the selected partial derivatives, with the same shape as the input.
 
     Examples
     --------
@@ -47,7 +47,7 @@ def get_array_derivative(
     >>> get_array_derivative(array, derivative=1, dx=0.1, dy=0.1)
     array([[ ... ], [ ... ]])
     """
-    n_x, n_y = array.shape
+    n_y, n_x = array.shape
 
     finite_difference = module.FiniteDifference(
         n_x=n_x,
@@ -56,13 +56,13 @@ def get_array_derivative(
         dy=dy,
         derivative=derivative,
         accuracy=accuracy,
-        boundaries=boundaries,
+        boundaries=module.Boundaries() if boundaries is None else boundaries,
         x_derivative=x_derivative,
         y_derivative=y_derivative
     )
 
     triplet = finite_difference.triplet
 
-    gradient = triplet.to_scipy_sparse() * array.ravel()
+    gradient = triplet.to_scipy_sparse() @ array.ravel()
 
-    return gradient.reshape([n_x, n_y])
+    return gradient.reshape(array.shape)

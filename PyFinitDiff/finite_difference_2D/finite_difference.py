@@ -4,6 +4,7 @@
 from pydantic.dataclasses import dataclass
 from pydantic import ConfigDict
 from dataclasses import field
+from PyFinitDiff._operator import MutableOperator
 from PyFinitDiff.coefficients import FiniteCoefficients
 from PyFinitDiff.triplet import Triplet
 from PyFinitDiff.finite_difference_2D.boundaries import Boundaries
@@ -20,7 +21,7 @@ config_dict = ConfigDict(
 
 
 @dataclass(config=config_dict)
-class FiniteDifference:
+class FiniteDifference(MutableOperator):
     """
     Represents a specific finite difference configuration, defined by the discretization
     of the mesh, derivative order, accuracy, and boundary conditions.
@@ -108,7 +109,7 @@ class FiniteDifference:
         Triplet
             The Triplet instance containing the array and shape.
         """
-        if not self._triplet:
+        if self._triplet is None or self._cached_boundary_values != self._boundary_values():
             self.construct_triplet()
         return self._triplet
 
@@ -152,9 +153,10 @@ class FiniteDifference:
         tuple
             A tuple containing the offset, value, and corresponding boundary type.
         """
+        boundaries = self._mesh_boundaries()
         for offset, value in coefficients:
             offset *= offset_multiplier
-            boundary = self.boundaries.offset_to_boundary(offset=offset)
+            boundary = boundaries.offset_to_boundary(offset=offset)
             yield offset, value, boundary
 
     def _add_diagonal_coefficient(self, coefficient_type: str, offset_multiplier: int, delta: float) -> 'DiagonalSet':
@@ -238,18 +240,20 @@ class FiniteDifference:
         """
         Constructs the Triplet instance for the finite-difference configuration.
         """
-        self._triplet = Triplet(array=[[0, 0, 0]], shape=self.mesh_info.shape)
+        triplet = Triplet(array=[[0, 0, 0]], shape=self.mesh_info.shape)
 
         if self.x_derivative:
             x_diagonals = self.get_diagonal_set_full(
                 offset_multiplier=1,
                 delta=self._dx
             )
-            self._triplet += x_diagonals.triplet
+            triplet += x_diagonals.triplet
 
         if self.y_derivative:
             y_diagonals = self.get_diagonal_set_full(
                 offset_multiplier=self.n_x,
                 delta=self._dy
             )
-            self._triplet += y_diagonals.triplet
+            triplet += y_diagonals.triplet
+        self._triplet = triplet
+        self._cached_boundary_values = self._boundary_values()
