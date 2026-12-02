@@ -19,5 +19,5 @@ function the weighted offsets sum to one, so the stencil recovers the slope.
 At either end of a finite grid some neighbors fall outside the domain.
 Set the corresponding boundary to ``BoundaryValue.NONE`` to use a one-sided
 stencil where the central stencil extends past that end. The
-:doc:`worked example on the home page <index>` applies this choice at
+:doc:`getting-started example <getting_started>` applies this choice at
 both ends.

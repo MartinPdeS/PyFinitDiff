@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PyFinitDiff &#8212; PyFinitDiff 2.3.2 documentation</title>
+    <title>PyFinitDiff &#8212; PyFinitDiff 2.3.3 documentation</title>
   
   
   
@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=1ff57d75" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=5d545b49"></script>
+    <script src="_static/documentation_options.js?v=f4142f2f"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,18 +54,19 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Examples" href="gallery/index.html" />
+    <link rel="next" title="Getting started" href="getting_started.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.2" />
+  <meta name="docsearch:version" content="2.3.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -134,8 +136,8 @@
     
     
     
-    <img src="_static/logo.png" class="logo__image only-dark" alt=""/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt=""/>
+    <img src="_static/icon.png" class="logo__image only-dark" alt=""/>
+    <img src="_static/icon.png" class="logo__image only-light pst-js-only" alt=""/>
   
   
     <p class="title logo__title">PyFinitDiff</p>
@@ -153,6 +155,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery/index.html">
     Examples
   </a>
@@ -161,21 +177,14 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    Source code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Finite differences on a uniform grid
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="references.html">
-    References
+    Resources
   </a>
 </li>
 
@@ -319,6 +328,20 @@
   <ul class="bd-navbar-elements navbar-nav">
     
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery/index.html">
     Examples
   </a>
@@ -327,21 +350,14 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="code.html">
-    Source code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="theory.html">
-    Finite differences on a uniform grid
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="references.html">
-    References
+    Resources
   </a>
 </li>
 
@@ -464,51 +480,9 @@
 <p>Construct sparse finite-difference matrices on one- and two-dimensional grids.
 Choose the derivative order, grid spacing, stencil accuracy, and boundary
 conditions, then apply the matrix to sampled data or use it in an eigenproblem.</p>
-<section id="getting-started">
-<h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h2>
-<p>Install PyFinitDiff with Python 3.10 or later:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">PyFinitDiff</span>
-</pre></div>
-</div>
-<p>To differentiate samples of a quadratic on a uniform grid, use one-sided
-differences at the two ends:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_1D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">FiniteDifference</span>
-
-<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>
-<span class="n">operator</span> <span class="o">=</span> <span class="n">FiniteDifference</span><span class="p">(</span>
-    <span class="n">n_x</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span>
-    <span class="n">dx</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-    <span class="n">derivative</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-    <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">),</span>
-<span class="p">)</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">to_scipy_sparse</span><span class="p">()</span>
-<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">operator</span> <span class="o">@</span> <span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">),</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>See the <a class="reference internal" href="gallery/index.html"><span class="doc">Examples</span></a> for matrix visualizations and eigenmode examples.</p>
+<p>See <a class="reference internal" href="getting_started.html"><span class="doc">Getting started</span></a> to build your first derivative matrix.</p>
 <div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="gallery/index.html">Examples</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="gallery/index.html#dimensional">1-dimensional</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/index.html#dimensional-eigenmodes">2-dimensional eigenmodes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/index.html#extras">Extras</a></li>
-<li class="toctree-l2"><a class="reference internal" href="gallery/index.html#triplets-computation">triplets computation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="code.html">Source code</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="code.html#triplet">Triplet</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code.html#diagonal">Diagonal</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code.html#finitedifference1d">FiniteDifference1D</a></li>
-<li class="toctree-l2"><a class="reference internal" href="code.html#finitedifference2d">FiniteDifference2D</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="theory.html">Finite differences on a uniform grid</a></li>
-<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
-</ul>
 </div>
-</section>
 </section>
 
 
@@ -522,11 +496,11 @@ differences at the two ends:</p>
                   
 <div class="prev-next-area">
     <a class="right-next"
-       href="gallery/index.html"
+       href="getting_started.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Examples</p>
+        <p class="prev-next-title">Getting started</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -542,22 +516,10 @@ differences at the two ends:</p>
 
 
   <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a></li>
-</ul>
-  </nav></div>
-
-  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.2/docs/source/index.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

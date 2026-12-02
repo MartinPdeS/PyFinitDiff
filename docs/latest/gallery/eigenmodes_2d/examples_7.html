@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Example: eigenmodes 7 &#8212; PyFinitDiff 2.3.2 documentation</title>
+    <title>Example: eigenmodes 7 &#8212; PyFinitDiff 2.3.3 documentation</title>
   
   
   
@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=1ff57d75" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -44,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=5d545b49"></script>
+    <script src="../../_static/documentation_options.js?v=f4142f2f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,11 +54,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Eigenmodes with an antisymmetric left boundary" href="left_antisymmetric_modes.html" />
@@ -65,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.2" />
+  <meta name="docsearch:version" content="2.3.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -135,8 +137,8 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt=""/>
-    <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt=""/>
+    <img src="../../_static/icon.png" class="logo__image only-dark" alt=""/>
+    <img src="../../_static/icon.png" class="logo__image only-light pst-js-only" alt=""/>
   
   
     <p class="title logo__title">PyFinitDiff</p>
@@ -153,6 +155,20 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Guide
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
     Examples
@@ -162,21 +178,14 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../code.html">
-    Source code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../theory.html">
-    Finite differences on a uniform grid
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../references.html">
-    References
+    Resources
   </a>
 </li>
 
@@ -317,6 +326,20 @@
 <nav>
   <ul class="bd-navbar-elements navbar-nav">
     
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../theory.html">
+    Guide
+  </a>
+</li>
+
+
 <li class="nav-item current active">
   <a class="nav-link nav-internal" href="../index.html">
     Examples
@@ -326,21 +349,14 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../code.html">
-    Source code
-  </a>
-</li>
-
-
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../theory.html">
-    Finite differences on a uniform grid
+    API
   </a>
 </li>
 
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../references.html">
-    References
+    Resources
   </a>
 </li>
 
@@ -642,7 +658,7 @@ are all set up for demonstration purposes.</p>
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_examples_7_001.png" srcset="../../_images/sphx_glr_examples_7_001.png" alt="eigenvalue: 1.427+0.000j, eigenvalue: 1.414+0.000j, eigenvalue: 1.397+0.000j, eigenvalue: 1.387+0.000j" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.037 seconds)</p>
+<img src="../../_images/sphx_glr_examples_7_001.png" srcset="../../_images/sphx_glr_examples_7_001.png" alt="eigenvalue: 1.427+0.000j, eigenvalue: 1.414+0.000j, eigenvalue: 1.397+0.000j, eigenvalue: 1.387+0.000j" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.031 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-eigenmodes-2d-examples-7-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/1fe902dd4a52720f8719f306d324c180/examples_7.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">examples_7.ipynb</span></code></a></p>
@@ -718,7 +734,7 @@ are all set up for demonstration purposes.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.2/docs/source/gallery/eigenmodes_2d/examples_7.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/gallery/eigenmodes_2d/examples_7.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

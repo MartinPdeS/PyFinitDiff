@@ -1,0 +1,191 @@
+
+
+.. _sphx_glr_gallery_eigenmodes_2d:
+
+2-dimensional eigenmodes
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric bottom boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric bottom boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_4_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 4</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_5_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_5`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 5</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_6_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_6`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 6</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_8_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 8</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_examples_7_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/examples_7`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Example: eigenmodes 7</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric left boundary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric left boundary</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/eigenmodes_2d/bottom_antisymmetric_modes
+   /gallery/eigenmodes_2d/bottom_symmetric_modes
+   /gallery/eigenmodes_2d/example_4
+   /gallery/eigenmodes_2d/example_5
+   /gallery/eigenmodes_2d/example_6
+   /gallery/eigenmodes_2d/example_8
+   /gallery/eigenmodes_2d/examples_7
+   /gallery/eigenmodes_2d/left_antisymmetric_modes
+   /gallery/eigenmodes_2d/left_symmetric_modes
+

@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:08.044** total execution time for 9 files **from gallery/eigenmodes_2d**:
+**00:08.019** total execution time for 9 files **from gallery/eigenmodes_2d**:
 
 .. container::
 
@@ -32,30 +32,30 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_antisymmetric_modes.py` (``left_antisymmetric_modes.py``)
+     - 00:01.039
+     - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_5.py` (``example_5.py``)
-     - 00:01.041
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_symmetric_modes.py` (``left_symmetric_modes.py``)
-     - 00:01.037
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_examples_7.py` (``examples_7.py``)
      - 00:01.037
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_symmetric_modes.py` (``bottom_symmetric_modes.py``)
-     - 00:01.036
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_6.py` (``example_6.py``)
      - 00:01.034
      - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_antisymmetric_modes.py` (``left_antisymmetric_modes.py``)
-     - 00:01.033
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_symmetric_modes.py` (``left_symmetric_modes.py``)
+     - 00:01.034
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_examples_7.py` (``examples_7.py``)
+     - 00:01.031
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_6.py` (``example_6.py``)
+     - 00:01.030
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_4.py` (``example_4.py``)
-     - 00:00.721
+     - 00:00.718
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_antisymmetric_modes.py` (``bottom_antisymmetric_modes.py``)
-     - 00:00.711
+     - 00:00.708
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_8.py` (``example_8.py``)
-     - 00:00.393
+     - 00:00.389
      - 0.0
