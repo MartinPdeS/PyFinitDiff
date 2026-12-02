@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><title>PyFinitDiff five-point stencil</title><path fill="#142d47" d="M56 3Q64 -1 72 3L119 29Q126 33 126 41V85Q126 93 119 97L72 124Q64 129 56 124L9 97Q2 93 2 85V41Q2 33 9 29Z"/>
+<g fill="none" stroke="#52cbbb" stroke-width="5" stroke-linecap="round"><path d="M29 40L99 80M99 40L29 80"/></g>
+<g fill="#80e1d2"><ellipse cx="29" cy="40" rx="10" ry="7"/><ellipse cx="99" cy="40" rx="10" ry="7"/><ellipse cx="29" cy="80" rx="10" ry="7"/><ellipse cx="99" cy="80" rx="10" ry="7"/></g>
+<path fill="#ae4e40" d="M46 57L64 47L82 57V65L64 76L46 65Z"/>
+<path fill="#ff906f" d="M46 57L64 46L82 57L64 68Z"/></svg>

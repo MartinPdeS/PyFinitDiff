@@ -1,0 +1,1 @@
+Pair a continuous vermilion curve with a cobalt staircase to show a function and its discrete approximation. Use Georgia Italic lettering with PyFinit in cobalt and Diff in vermilion. Keep the two open strokes recognizable at browser-tab size, with a transparent background.
