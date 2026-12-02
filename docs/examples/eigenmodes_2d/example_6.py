@@ -1,33 +1,16 @@
 """
-Example: eigenmodes 6
-======================
+Even reflection at the right edge
+=================================
 
-In this example, we calculate and visualize the eigenmodes of a finite difference operator combined
-with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations
-are all set up for demonstration purposes.
+Compute four modes of a circular step potential with even reflection at the
+right edge. Inspect how each mode approaches the reflection plane.
 """
-
-# %%
-# +-------------+------------+--------------+------------+------------+
-# | Boundaries  |    left    |     right    |    top     |   bottom   |
-# +=============+============+==============+============+============+
-# |      -      |    zero    |     sym      |   zero     |   zero     |
-# +-------------+------------+--------------+------------+------------+
-
-# %%
-# Importing required packages
-# ---------------------------
-# Here we import the necessary libraries for numerical computations, rendering, and finite difference operations.
 
 from scipy.sparse import linalg
 from PyFinitDiff.finite_difference_2D import FiniteDifference, get_circular_mesh_triplet, Boundaries
 import matplotlib.pyplot as plt
+import numpy as np
 from PyFinitDiff import BoundaryValue
-
-# %%
-# Setting up the finite difference instance and boundaries
-# ---------------------------------------------------------
-# We define the grid size and set up the finite difference instance with specified boundary conditions.
 
 n_y = n_x = 80
 
@@ -42,9 +25,7 @@ sparse_instance = FiniteDifference(
 )
 
 # %%
-# Creating the circular mesh potential
-# -------------------------------------
-# We create a circular mesh triplet, specifying the inner and outer values, and offset parameters.
+# The diagonal potential has value 1 outside the step and 1.4444 inside.
 
 mesh_triplet = get_circular_mesh_triplet(
     n_x=n_x,
@@ -56,39 +37,28 @@ mesh_triplet = get_circular_mesh_triplet(
     radius=70
 )
 
-# %%
-# Combining the finite difference and mesh triplets
-# --------------------------------------------------
-# We add the circular mesh triplet to the finite difference Laplacian to form the dynamic triplet.
-
 dynamic_triplet = sparse_instance.triplet + mesh_triplet
 
 # %%
-# Calculating the eigenmodes
-# ---------------------------
-# We compute the first four eigenmodes of the combined operator using the scipy sparse linear algebra package.
-
-eigen_values, eigen_vectors = linalg.eigs(
-    dynamic_triplet.to_scipy_sparse(),
-    k=4,
-    which='LM',
-    sigma=1.4444
+# Shift-invert selects modes near the interior potential. A seeded starting
+# vector makes the example repeatable. An overall sign change of an
+# eigenvector represents the same mode.
+operator = dynamic_triplet.to_scipy_sparse().tocsc()
+eigenvalues, modes = linalg.eigs(
+    operator, k=4, sigma=1.4444, v0=np.random.default_rng(42).standard_normal(operator.shape[0])
 )
-
-shape = [sparse_instance.n_y, sparse_instance.n_x]
+order = np.argsort(np.abs(eigenvalues - 1.4444))
+np.testing.assert_allclose(operator @ modes, modes * eigenvalues, atol=1e-8)
 
 # %%
-# Visualizing the eigenmodes with matplotlib
-# -------------------------------------------
-# We visualize the first four eigenmodes by reshaping the eigenvectors and plotting them using matplotlib.
-
-fig, axes = plt.subplots(1, 4, figsize=(16, 4), constrained_layout=True)
-
-for i, ax in enumerate(axes):
-    vector = eigen_vectors[:, i].real.reshape(shape)
-    mesh = ax.pcolormesh(vector, shading='auto', cmap='viridis')
-    ax.set_title(f'eigenvalue: {eigen_values[i]:.3f}')
-    ax.set_aspect('equal')
-    plt.colorbar(mesh, ax=ax)
-
+# Center the color scale at zero to reveal nodal lines. The peak absolute
+# amplitude of each panel is one. Columns follow x, rows follow y.
+figure, axes = plt.subplots(2, 2, figsize=(7, 6), sharex=True, sharey=True, layout="constrained")
+for axis, index in zip(axes.flat, order):
+    mode = modes[:, index].real.reshape(n_y, n_x)
+    peak = mode.flat[np.argmax(np.abs(mode))]
+    image = axis.imshow(mode / peak, origin="lower", cmap="RdBu_r", vmin=-1, vmax=1)
+    axis.set(title=f"λ = {eigenvalues[index].real:.5f}", xlabel="x index", ylabel="y index")
+    axis.label_outer()
+figure.colorbar(image, ax=axes, label="Relative amplitude", shrink=0.8)
 plt.show()
