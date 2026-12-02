@@ -12,8 +12,9 @@
 | PyFinitDiff/finite\_difference\_1D/utils.py              |       15 |        5 |        0 |        0 |     66.67% |     67-72 |
 | PyFinitDiff/finite\_difference\_2D/boundaries.py         |       82 |       15 |       40 |        3 |     75.41% |59-60, 91-\>96, 140-141, 152, 204-\>exit, 219-224, 235-240 |
 | PyFinitDiff/finite\_difference\_2D/finite\_difference.py |       70 |        1 |       10 |        0 |     98.75% |        99 |
+| PyFinitDiff/finite\_difference\_3D/operator.py           |       98 |        3 |       30 |        3 |     95.31% |61, 76, 151 |
 | PyFinitDiff/triplet.py                                   |      133 |       29 |       12 |        2 |     75.86% |39, 42, 114, 130-131, 147-148, 164-165, 181-182, 193, 204, 281-282, 298-299, 310, 328-329, 346-348, 443-444, 493-496 |
-| **TOTAL**                                                |  **598** |   **90** |  **110** |   **10** | **82.77%** |           |
+| **TOTAL**                                                |  **696** |   **93** |  **140** |   **13** | **84.69%** |           |
 
 6 files skipped due to complete coverage.
 
