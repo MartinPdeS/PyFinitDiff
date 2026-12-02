@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyFinitDiff.finite_difference_1D.finite_difference &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>PyFinitDiff.finite_difference_1D.finite_difference &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="../../../_static/documentation_options.js?v=31bb8259"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -503,6 +503,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic.dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfigDict</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">field</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff._operator</span><span class="w"> </span><span class="kn">import</span> <span class="n">MutableOperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.triplet</span><span class="w"> </span><span class="kn">import</span> <span class="n">Triplet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.coefficients</span><span class="w"> </span><span class="kn">import</span> <span class="n">FiniteCoefficients</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_1D.boundaries</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_1D.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeshInfo</span>
@@ -520,7 +522,7 @@
 <div class="viewcode-block" id="FiniteDifference">
 <a class="viewcode-back" href="../../../code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config_dict</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">FiniteDifference</span><span class="p">:</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FiniteDifference</span><span class="p">(</span><span class="n">MutableOperator</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents a specific finite difference configuration, including the discretization</span>
 <span class="sd">    of the mesh, derivative order, accuracy, and boundary conditions.</span>
@@ -594,7 +596,7 @@
 <span class="sd">        tuple</span>
 <span class="sd">            The triplet representation of the finite-difference matrix.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cached_boundary_values</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_boundary_values</span><span class="p">():</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">construct_triplet</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span>
 
@@ -640,10 +642,11 @@
 <span class="sd">        tuple</span>
 <span class="sd">            A tuple containing the offset, value, and corresponding boundary type.</span>
 <span class="sd">        """</span>
+        <span class="n">boundaries</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mesh_boundaries</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">offset</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">coefficients</span><span class="p">:</span>
             <span class="n">offset</span> <span class="o">*=</span> <span class="n">offset_multiplier</span>
 
-            <span class="n">boundary</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">boundaries</span><span class="o">.</span><span class="n">offset_to_boundary</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+            <span class="n">boundary</span> <span class="o">=</span> <span class="n">boundaries</span><span class="o">.</span><span class="n">offset_to_boundary</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
 
             <span class="k">yield</span> <span class="n">offset</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">boundary</span></div>
 
@@ -737,12 +740,12 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Constructs the triplet representation of the finite-difference matrix for the x direction.</span>
 <span class="sd">        """</span>
-        <span class="n">x_diagonals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_diagonal_set_full</span><span class="p">(</span>
-            <span class="n">offset_multiplier</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">delta</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_dx</span>
-        <span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span> <span class="o">=</span> <span class="n">x_diagonals</span><span class="o">.</span><span class="n">triplet</span></div>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">x_derivative</span><span class="p">:</span>
+            <span class="n">diagonals</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_diagonal_set_full</span><span class="p">(</span><span class="n">offset_multiplier</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_dx</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span> <span class="o">=</span> <span class="n">diagonals</span><span class="o">.</span><span class="n">triplet</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_triplet</span> <span class="o">=</span> <span class="n">Triplet</span><span class="p">(</span><span class="n">array</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="n">shape</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_cached_boundary_values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_boundary_values</span><span class="p">()</span></div>
 </div>
 
 </pre></div>

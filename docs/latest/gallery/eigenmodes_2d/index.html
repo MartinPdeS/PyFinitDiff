@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2-dimensional eigenmodes &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>Modes on a plane &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="../../_static/documentation_options.js?v=31bb8259"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Eigenmodes with an antisymmetric bottom boundary" href="bottom_antisymmetric_modes.html" />
-    <link rel="prev" title="Example: 1D eigenmodes 2" href="../eigenmodes_1d/example_3.html" />
+    <link rel="next" title="Odd reflection at the bottom edge" href="bottom_antisymmetric_modes.html" />
+    <link rel="prev" title="Predict the harmonics of a fixed string" href="../eigenmodes_1d/vibrating_string.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -460,35 +460,45 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">1-dimensional</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Example: 1D eigenmodes 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Example: 1D eigenmodes 2</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">Modes on a line</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Modes of a centered step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Reflect a left-edge potential evenly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Reflect a left-edge potential oddly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Move the step potential to the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/vibrating_string.html">Predict the harmonics of a fixed string</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">2-dimensional eigenmodes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="bottom_antisymmetric_modes.html">Eigenmodes with an antisymmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="bottom_symmetric_modes.html">Eigenmodes with a symmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example_4.html">Example: eigenmodes 4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example_5.html">Example: eigenmodes 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example_6.html">Example: eigenmodes 6</a></li>
-<li class="toctree-l2"><a class="reference internal" href="example_8.html">Example: eigenmodes 8</a></li>
-<li class="toctree-l2"><a class="reference internal" href="examples_7.html">Example: eigenmodes 7</a></li>
-<li class="toctree-l2"><a class="reference internal" href="left_antisymmetric_modes.html">Eigenmodes with an antisymmetric left boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="left_symmetric_modes.html">Eigenmodes with a symmetric left boundary</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Modes on a plane</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="bottom_antisymmetric_modes.html">Odd reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bottom_symmetric_modes.html">Even reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example_4.html">Modes of a circular step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example_5.html">Odd reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example_6.html">Even reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="example_8.html">Even reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples_7.html">Odd reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="left_antisymmetric_modes.html">Odd reflection at the left edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="left_symmetric_modes.html">Even reflection at the left edge</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../extras/index.html">Extras</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extras/gradient.html">Gradient of array</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extras/plot_WM_field.html">Generating Whittle-Matérn field</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../extras/index.html">Fields, diffusion and accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../extras/box_mode_3d.html">Find the fundamental mode of a rectangular box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/cooling_plate.html">How fast does a rectangular plate cool?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/derivative_convergence.html">How much accuracy does a finer grid buy?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/gradient.html">Find the steepest slopes of an elliptical Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/plot_WM_field.html">Smooth the same random field at three length scales</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">triplets computation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Example: triplets 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Example: triplets 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Example: triplets 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Example: triplets 3</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">Inside a sparse stencil</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Inspect the sparse pattern of a five-point stencil</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Read a fourth-order Laplacian one row at a time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Inspect the weights at an even reflection plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Inspect the weights at an odd reflection plane</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../volumes/index.html">Working with 3D fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/inspect_volume_stencil.html">Read the seven-point Laplacian in physical space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/insulated_block.html">Track heat redistribution in an insulated block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/tilted_spot_gradient.html">Measure the gradient of a tilted 3D spot</a></li>
 </ul>
 </details></li>
 </ul>
@@ -534,7 +544,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">2-dimensional eigenmodes</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Modes on a plane</span></li>
   </ul>
 </nav>
 </div>
@@ -551,35 +561,37 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="dimensional-eigenmodes">
-<span id="sphx-glr-gallery-eigenmodes-2d"></span><h1>2-dimensional eigenmodes<a class="headerlink" href="#dimensional-eigenmodes" title="Link to this heading">#</a></h1>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_bottom_antisymmetric_modes_thumb.png" />
-<p><a class="reference internal" href="bottom_antisymmetric_modes.html"><span class="doc">Eigenmodes with an antisymmetric bottom boundary</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric bottom boundary</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_bottom_symmetric_modes_thumb.png" />
-<p><a class="reference internal" href="bottom_symmetric_modes.html"><span class="doc">Eigenmodes with a symmetric bottom boundary</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric bottom boundary</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_example_4_thumb.png" />
-<p><a class="reference internal" href="example_4.html"><span class="doc">Example: eigenmodes 4</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Example: eigenmodes 4</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_example_5_thumb.png" />
-<p><a class="reference internal" href="example_5.html"><span class="doc">Example: eigenmodes 5</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Example: eigenmodes 5</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_example_6_thumb.png" />
-<p><a class="reference internal" href="example_6.html"><span class="doc">Example: eigenmodes 6</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Example: eigenmodes 6</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_example_8_thumb.png" />
-<p><a class="reference internal" href="example_8.html"><span class="doc">Example: eigenmodes 8</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Example: eigenmodes 8</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_examples_7_thumb.png" />
-<p><a class="reference internal" href="examples_7.html"><span class="doc">Example: eigenmodes 7</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Example: eigenmodes 7</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_left_antisymmetric_modes_thumb.png" />
-<p><a class="reference internal" href="left_antisymmetric_modes.html"><span class="doc">Eigenmodes with an antisymmetric left boundary</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Eigenmodes with an antisymmetric left boundary</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes."><img alt="" src="../../_images/sphx_glr_left_symmetric_modes_thumb.png" />
-<p><a class="reference internal" href="left_symmetric_modes.html"><span class="doc">Eigenmodes with a symmetric left boundary</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Eigenmodes with a symmetric left boundary</div>
+  <section id="modes-on-a-plane">
+<span id="sphx-glr-gallery-eigenmodes-2d"></span><h1>Modes on a plane<a class="headerlink" href="#modes-on-a-plane" title="Link to this heading">#</a></h1>
+<p>Compare nodal patterns for a circular potential. Choose an edge and compare
+even and odd reflection there to see how parity shapes the computed modes.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the bottom edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_bottom_antisymmetric_modes_thumb.png" />
+<p><a class="reference internal" href="bottom_antisymmetric_modes.html"><span class="doc">Odd reflection at the bottom edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Odd reflection at the bottom edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the bottom edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_bottom_symmetric_modes_thumb.png" />
+<p><a class="reference internal" href="bottom_symmetric_modes.html"><span class="doc">Even reflection at the bottom edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Even reflection at the bottom edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Place a circular step inside a square domain and solve for four modes near the interior potential. Compare their nodal patterns across the disk."><img alt="" src="../../_images/sphx_glr_example_4_thumb.png" />
+<p><a class="reference internal" href="example_4.html"><span class="doc">Modes of a circular step potential</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Modes of a circular step potential</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the right edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_example_5_thumb.png" />
+<p><a class="reference internal" href="example_5.html"><span class="doc">Odd reflection at the right edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Odd reflection at the right edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the right edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_example_6_thumb.png" />
+<p><a class="reference internal" href="example_6.html"><span class="doc">Even reflection at the right edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Even reflection at the right edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the top edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_example_8_thumb.png" />
+<p><a class="reference internal" href="example_8.html"><span class="doc">Even reflection at the top edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Even reflection at the top edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the top edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_examples_7_thumb.png" />
+<p><a class="reference internal" href="examples_7.html"><span class="doc">Odd reflection at the top edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Odd reflection at the top edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the left edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_left_antisymmetric_modes_thumb.png" />
+<p><a class="reference internal" href="left_antisymmetric_modes.html"><span class="doc">Odd reflection at the left edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Odd reflection at the left edge</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the left edge. Inspect how each mode approaches the reflection plane."><img alt="" src="../../_images/sphx_glr_left_symmetric_modes_thumb.png" />
+<p><a class="reference internal" href="left_symmetric_modes.html"><span class="doc">Even reflection at the left edge</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Even reflection at the left edge</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -595,12 +607,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../eigenmodes_1d/example_3.html"
+       href="../eigenmodes_1d/vibrating_string.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Example: 1D eigenmodes 2</p>
+        <p class="prev-next-title">Predict the harmonics of a fixed string</p>
       </div>
     </a>
     <a class="right-next"
@@ -608,7 +620,7 @@
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Eigenmodes with an antisymmetric bottom boundary</p>
+        <p class="prev-next-title">Odd reflection at the bottom edge</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -627,7 +639,7 @@
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/gallery/eigenmodes_2d/index.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.0/docs/source/gallery/eigenmodes_2d/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

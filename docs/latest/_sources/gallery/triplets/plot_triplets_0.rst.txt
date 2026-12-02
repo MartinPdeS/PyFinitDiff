@@ -18,92 +18,19 @@
 .. _sphx_glr_gallery_triplets_plot_triplets_0.py:
 
 
-Example: triplets 0
-===================
+Inspect the sparse pattern of a five-point stencil
+==================================================
 
-In this example, we generate a finite difference instance and visualize the resulting triplets.
-The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.
+On a square grid the second-order Laplacian couples each interior sample
+to its four nearest neighbors. Plot its matrix entries to see how those
+neighbors become five bands when the grid is flattened into a vector.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
-
-.. list-table:: Finite-difference parameters
-   :widths: 25
-   :header-rows: 1
-
-   * - boundaries: {left: 0, right: 0, top: 0, bottom: 0}
-   * - derivative: 2
-   * - accuracy: 4
-
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
-
-Importing required packages
----------------------------
-Here we import the necessary libraries for numerical computations and finite difference operations.
-
-.. GENERATED FROM PYTHON SOURCE LINES 22-26
-
-.. code-block:: Python
-
-
-    from PyFinitDiff.finite_difference_2D import FiniteDifference, Boundaries
-    import matplotlib.pyplot as plt
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 27-30
-
-Setting up the finite difference instance and boundaries
----------------------------------------------------------
-We define the grid size and set up the finite difference instance with specified boundary conditions.
-
-.. GENERATED FROM PYTHON SOURCE LINES 30-41
-
-.. code-block:: Python
-
-
-    sparse_instance = FiniteDifference(
-        n_x=20,
-        n_y=20,
-        dx=1,
-        dy=1,
-        derivative=2,
-        accuracy=2,
-        boundaries=Boundaries()
-    )
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 42-45
-
-Visualizing the triplets with matplotlib
------------------------------------------
-We plot the triplets using matplotlib to visualize the finite difference operator.
-
-.. GENERATED FROM PYTHON SOURCE LINES 45-51
-
-.. code-block:: Python
-
-
-    sparse_instance.triplet.plot()
-
-    plt.show()
-
-    # -
+.. GENERATED FROM PYTHON SOURCE LINES 9-16
 
 
 
 .. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
-   :alt: Finite-difference coefficients structure
+   :alt: Finite-difference coefficients
    :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
    :class: sphx-glr-single-img
 
@@ -111,10 +38,20 @@ We plot the triplets using matplotlib to visualize the finite difference operato
 
 
 
+.. code-block:: Python
+
+
+    from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
+
+    laplacian = FiniteDifference(
+        n_x=20, n_y=20, dx=1, dy=1, derivative=2, accuracy=2, boundaries=Boundaries()
+    )
+    laplacian.triplet.plot()
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.107 seconds)
+   **Total running time of the script:** (0 minutes 0.072 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_0.py:

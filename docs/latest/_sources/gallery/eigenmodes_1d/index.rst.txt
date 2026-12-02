@@ -2,8 +2,12 @@
 
 .. _sphx_glr_gallery_eigenmodes_1d:
 
-1-dimensional
-~~~~~~~~~~~~~
+Modes on a line
+~~~~~~~~~~~~~~~
+
+Start with the fixed string to check frequencies against an exact solution.
+Then move a step potential or change the symmetry at the ends.
+
 
 .. raw:: html
 
@@ -18,7 +22,7 @@
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Find the four modes closest to the interior potential using a second-order curvature operator and one-sided stencils at both ends.">
 
 .. only:: html
 
@@ -29,13 +33,13 @@
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 0</div>
+      <div class="sphx-glr-thumbnail-title">Modes of a centered step potential</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Use even reflection at both ends and place the high-potential region at the left edge. Inspect the mode amplitude where the potential meets the boundary.">
 
 .. only:: html
 
@@ -46,13 +50,13 @@
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+      <div class="sphx-glr-thumbnail-title">Reflect a left-edge potential evenly</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Impose odd reflection and place the high-potential region at the left edge. Compare the boundary amplitudes with the even-reflection example.">
 
 .. only:: html
 
@@ -63,13 +67,13 @@
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+      <div class="sphx-glr-thumbnail-title">Reflect a left-edge potential oddly</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate and visualize the eigenmodes of a 1D finite difference operator combined with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations are all set up for demonstration purposes.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Keep odd reflection at both ends and move the potential from the left edge to the right. Look for the mirrored envelope of each mode.">
 
 .. only:: html
 
@@ -80,7 +84,24 @@
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Example: 1D eigenmodes 2</div>
+      <div class="sphx-glr-thumbnail-title">Move the step potential to the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Predict the first three resonant frequencies of a 65 cm string. A fixed string has a node at each end and frequencies in the ratio 1 : 2 : 3. How closely do the modes of a finite grid follow that pattern?">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_vibrating_string_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/vibrating_string`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predict the harmonics of a fixed string</div>
     </div>
 
 
@@ -98,4 +119,5 @@
    /gallery/eigenmodes_1d/example_1
    /gallery/eigenmodes_1d/example_2
    /gallery/eigenmodes_1d/example_3
+   /gallery/eigenmodes_1d/vibrating_string
 

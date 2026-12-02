@@ -1,63 +1,44 @@
 """
-Gradient of array
-==================
+Find the steepest slopes of an elliptical Gaussian
+==================================================
 
-In this example, we calculate the gradient of a 2D array using finite difference methods.
-We will explore different orders of derivatives and visualize their effects on the input array.
+Where is a smooth spot steepest, and which way is uphill? Compute its two
+partial derivatives separately. The narrow direction has the larger peak
+slope, and the gradient vanishes at the center.
 """
 
-# %%
-# Importing required packages
-# ---------------------------
-# Here we import the necessary libraries for numerical computations, rendering, and finite difference operations.
-
-import numpy as np
-from PyFinitDiff.finite_difference_2D import get_array_derivative, Boundaries
 import matplotlib.pyplot as plt
-from PyFinitDiff import BoundaryValue
+import numpy as np
+from PyFinitDiff.finite_difference_2D import get_array_derivative
 
 # %%
-# Creating the input mesh
-# ------------------------
-# We define a 2D Gaussian mesh using two 1D exponential arrays.
-
-idx = np.linspace(-5, 5, 100)
-x_array = np.exp(-idx**2)
-y_array = np.exp(-idx**2)
-
-y_array, x_array = np.meshgrid(x_array, y_array)
-
-mesh = x_array * y_array
-
-# %%
-# Setting boundary conditions
-# ---------------------------
-# Define boundary conditions for the gradient calculation. Here, we use 'none' for all boundaries.
-
-boundaries = Boundaries(top=BoundaryValue.NONE, bottom=BoundaryValue.NONE, left=BoundaryValue.NONE, right=BoundaryValue.NONE)
+# Use a square array with different physical spacing along its two axes.
+# Columns measure x and rows measure y. The spot has unit peak amplitude.
+x = np.linspace(-4, 4, 81)  # mm
+y = np.linspace(-6, 6, 81)  # mm
+grid_x, grid_y = np.meshgrid(x, y)
+sigma_x, sigma_y = 0.8, 1.6  # mm
+spot = np.exp(-0.5 * ((grid_x / sigma_x)**2 + (grid_y / sigma_y)**2))
+settings = dict(array=spot, derivative=1, accuracy=4, dx=x[1] - x[0], dy=y[1] - y[0])
+slope_x = get_array_derivative(**settings, x_derivative=True, y_derivative=False)
+slope_y = get_array_derivative(**settings, x_derivative=False, y_derivative=True)
 
 # %%
-# Visualizing the gradient for different derivatives
-# ---------------------------------------------------
-# We compute the gradient for first, second, and third derivatives and visualize them.
+# Compare with the exact partial derivatives inside the centered-stencil
+# region. The two outer layers use the prescribed exterior values.
+interior = np.s_[2:-2, 2:-2]
+np.testing.assert_allclose(slope_x[interior], (-grid_x * spot / sigma_x**2)[interior], atol=1e-4)
+np.testing.assert_allclose(slope_y[interior], (-grid_y * spot / sigma_y**2)[interior], atol=1e-4)
 
-
-figure, axes = plt.subplots(1, 3, figsize=(12, 4), constrained_layout=True)
-axes = axes.flatten()
-
-for ax, derivative in zip(axes, [1, 2, 3]):
-    gradient = get_array_derivative(
-        array=mesh,
-        accuracy=6,
-        derivative=derivative,
-        x_derivative=True,
-        y_derivative=True,
-        boundaries=boundaries
-    )
-
-    image = ax.pcolormesh(gradient.real, shading='auto', cmap='viridis')
-    ax.set_title(f'Derivative: {derivative}')
-    ax.set_aspect('equal')
-    plt.colorbar(image, ax=ax)
-
+figure, axes = plt.subplots(1, 2, figsize=(8, 5), sharey=True, layout="constrained")
+intensity = axes[0].pcolormesh(x, y, spot, cmap="viridis")
+figure.colorbar(intensity, ax=axes[0], label="Relative amplitude")
+slope = axes[1].pcolormesh(x, y, np.hypot(slope_x, slope_y), cmap="magma")
+figure.colorbar(slope, ax=axes[1], label="Slope magnitude (1/mm)")
+samples = np.s_[4:-4:6, 4:-4:6]
+axes[1].quiver(grid_x[samples], grid_y[samples], slope_x[samples], slope_y[samples], color="white")
+axes[0].set(title="Gaussian spot", ylabel="y (mm)")
+axes[1].set_title("Local uphill direction")
+for axis in axes:
+    axis.set(xlabel="x (mm)", aspect="equal")
 plt.show()

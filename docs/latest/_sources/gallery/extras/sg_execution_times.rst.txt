@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:04.584** total execution time for 2 files **from gallery/extras**:
+**00:01.234** total execution time for 5 files **from gallery/extras**:
 
 .. container::
 
@@ -32,9 +32,18 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
+   * - :ref:`sphx_glr_gallery_extras_cooling_plate.py` (``cooling_plate.py``)
+     - 00:00.306
+     - 0.0
    * - :ref:`sphx_glr_gallery_extras_gradient.py` (``gradient.py``)
-     - 00:04.321
+     - 00:00.282
      - 0.0
    * - :ref:`sphx_glr_gallery_extras_plot_WM_field.py` (``plot_WM_field.py``)
-     - 00:00.262
+     - 00:00.272
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_derivative_convergence.py` (``derivative_convergence.py``)
+     - 00:00.209
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_box_mode_3d.py` (``box_mode_3d.py``)
+     - 00:00.164
      - 0.0

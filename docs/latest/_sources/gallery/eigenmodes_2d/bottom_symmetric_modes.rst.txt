@@ -18,20 +18,13 @@
 .. _sphx_glr_gallery_eigenmodes_2d_bottom_symmetric_modes.py:
 
 
-Eigenmodes with a symmetric bottom boundary
-===========================================
+Even reflection at the bottom edge
+==================================
 
-In this example, we calculate and visualize the eigenmodes of a finite difference operator combined
-with a circular mesh potential. The boundary conditions, mesh properties, and eigenmode calculations
-are all set up for demonstration purposes.
+Compute four modes of a circular step potential with even reflection at the
+bottom edge. Inspect how each mode approaches the reflection plane.
 
-.. GENERATED FROM PYTHON SOURCE LINES 11-14
-
-Importing required packages
----------------------------
-Here we import the necessary libraries for numerical computations, rendering, and finite difference operations.
-
-.. GENERATED FROM PYTHON SOURCE LINES 14-20
+.. GENERATED FROM PYTHON SOURCE LINES 8-27
 
 .. code-block:: Python
 
@@ -39,25 +32,8 @@ Here we import the necessary libraries for numerical computations, rendering, an
     from scipy.sparse import linalg
     from PyFinitDiff.finite_difference_2D import FiniteDifference, get_circular_mesh_triplet, Boundaries
     import matplotlib.pyplot as plt
+    import numpy as np
     from PyFinitDiff import BoundaryValue
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 21-24
-
-Setting up the finite difference instance and boundaries
----------------------------------------------------------
-We define the grid size and set up the finite difference instance with specified boundary conditions.
-
-.. GENERATED FROM PYTHON SOURCE LINES 24-37
-
-.. code-block:: Python
-
 
     n_y = n_x = 80
 
@@ -78,21 +54,11 @@ We define the grid size and set up the finite difference instance with specified
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 38-43
+.. GENERATED FROM PYTHON SOURCE LINES 28-29
 
-+-------------+------------+--------------+------------+------------+
-| Boundaries  |    left    |     right    |    top     |   bottom   |
-+=============+============+==============+============+============+
-|      -      |    zero    |     zero     |   zero     |     sym    |
-+-------------+------------+--------------+------------+------------+
+The diagonal potential has value 1 outside the step and 1.4444 inside.
 
-.. GENERATED FROM PYTHON SOURCE LINES 45-48
-
-Creating the circular mesh potential
--------------------------------------
-We create a circular mesh triplet, specifying the inner and outer values, and offset parameters.
-
-.. GENERATED FROM PYTHON SOURCE LINES 48-59
+.. GENERATED FROM PYTHON SOURCE LINES 29-42
 
 .. code-block:: Python
 
@@ -107,24 +73,6 @@ We create a circular mesh triplet, specifying the inner and outer values, and of
         radius=70
     )
 
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 60-63
-
-Combining the finite difference and mesh triplets
---------------------------------------------------
-We add the circular mesh triplet to the finite difference Laplacian to form the dynamic triplet.
-
-.. GENERATED FROM PYTHON SOURCE LINES 63-66
-
-.. code-block:: Python
-
-
     dynamic_triplet = sparse_instance.triplet + mesh_triplet
 
 
@@ -134,59 +82,53 @@ We add the circular mesh triplet to the finite difference Laplacian to form the 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 67-70
+.. GENERATED FROM PYTHON SOURCE LINES 43-46
 
-Calculating the eigenmodes
----------------------------
-We compute the first four eigenmodes of the combined operator using the scipy sparse linear algebra package.
+Shift-invert selects modes near the interior potential. A seeded starting
+vector makes the example repeatable. An overall sign change of an
+eigenvector represents the same mode.
 
-.. GENERATED FROM PYTHON SOURCE LINES 70-80
+.. GENERATED FROM PYTHON SOURCE LINES 46-53
 
 .. code-block:: Python
 
-
-    eigen_values, eigen_vectors = linalg.eigs(
-        dynamic_triplet.to_scipy_sparse(),
-        k=4,
-        which='LM',
-        sigma=1.4444
+    operator = dynamic_triplet.to_scipy_sparse().tocsc()
+    eigenvalues, modes = linalg.eigs(
+        operator, k=4, sigma=1.4444, v0=np.random.default_rng(42).standard_normal(operator.shape[0])
     )
-
-    shape = [sparse_instance.n_x, sparse_instance.n_y]
-
-
+    order = np.argsort(np.abs(eigenvalues - 1.4444))
+    np.testing.assert_allclose(operator @ modes, modes * eigenvalues, atol=1e-8)
 
 
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-84
 
-Visualizing the eigenmodes with matplotlib
--------------------------------------------
-We visualize the first four eigenmodes by reshaping the eigenvectors and plotting them using matplotlib.
 
-.. GENERATED FROM PYTHON SOURCE LINES 84-95
+.. GENERATED FROM PYTHON SOURCE LINES 54-56
+
+Center the color scale at zero to reveal nodal lines. The peak absolute
+amplitude of each panel is one. Columns follow x, rows follow y.
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-65
 
 .. code-block:: Python
 
-
-    fig, axes = plt.subplots(1, 4, figsize=(16, 4), constrained_layout=True)
-
-    for i, ax in enumerate(axes):
-        vector = eigen_vectors[:, i].real.reshape(shape)
-        mesh = ax.pcolormesh(vector, shading='auto', cmap='viridis')
-        ax.set_title(f'eigenvalue: {eigen_values[i]:.3f}')
-        ax.set_aspect('equal')
-        plt.colorbar(mesh, ax=ax)
-
+    figure, axes = plt.subplots(2, 2, figsize=(7, 6), sharex=True, sharey=True, layout="constrained")
+    for axis, index in zip(axes.flat, order):
+        mode = modes[:, index].real.reshape(n_y, n_x)
+        peak = mode.flat[np.argmax(np.abs(mode))]
+        image = axis.imshow(mode / peak, origin="lower", cmap="RdBu_r", vmin=-1, vmax=1)
+        axis.set(title=f"λ = {eigenvalues[index].real:.5f}", xlabel="x index", ylabel="y index")
+        axis.label_outer()
+    figure.colorbar(image, ax=axes, label="Relative amplitude", shrink=0.8)
     plt.show()
 
 
 
 .. image-sg:: /gallery/eigenmodes_2d/images/sphx_glr_bottom_symmetric_modes_001.png
-   :alt: eigenvalue: 1.438+0.000j, eigenvalue: 1.427+0.000j, eigenvalue: 1.414+0.000j, eigenvalue: 1.409+0.000j
+   :alt: λ = 1.43771, λ = 1.42732, λ = 1.41389, λ = 1.40918
    :srcset: /gallery/eigenmodes_2d/images/sphx_glr_bottom_symmetric_modes_001.png
    :class: sphx-glr-single-img
 
@@ -197,7 +139,7 @@ We visualize the first four eigenmodes by reshaping the eigenvectors and plottin
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.034 seconds)
+   **Total running time of the script:** (0 minutes 0.492 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_2d_bottom_symmetric_modes.py:

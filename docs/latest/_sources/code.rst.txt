@@ -53,3 +53,14 @@ FiniteDifference2D
      :members:
      :inherited-members:
      :member-order: bysource
+
+
+Cartesian volumes
+~~~~~~~~~~~~~~~~~
+
+.. autoclass:: PyFinitDiff.finite_difference_3D.FiniteDifference
+   :members: triplet, shape, construct_triplet
+
+.. autoclass:: PyFinitDiff.finite_difference_3D.Boundaries
+
+.. autofunction:: PyFinitDiff.finite_difference_3D.get_array_derivative

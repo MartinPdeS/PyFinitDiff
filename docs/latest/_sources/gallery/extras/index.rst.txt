@@ -2,8 +2,12 @@
 
 .. _sphx_glr_gallery_extras:
 
-Extras
-~~~~~~
+Fields, diffusion and accuracy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use sparse operators to predict cooling, measure a local slope, test
+convergence under refinement, or filter spatial noise.
+
 
 .. raw:: html
 
@@ -18,7 +22,58 @@ Extras
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate the gradient of a 2D array using finite difference methods. We will explore different orders of derivatives and visualize their effects on the input array.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A scalar field with fixed boundaries vanishes on the six walls of a 3D box. Its lowest Dirichlet Laplacian eigenmode has a single antinode at the center. Compute the mode and compare its eigenvalue with the analytical prediction.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_box_mode_3d_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/box_mode_3d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the fundamental mode of a rectangular box</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Watch two temperature patterns decay on a copper plate with its edges held at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution lets us measure the error of the spatial discretization at each snapshot.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_cooling_plate_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/cooling_plate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How fast does a rectangular plate cool?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Differentiate one wavelength of a sine wave, then halve the spacing three times. Compare the maximum interior error of second- and fourth-order stencils against the exact slope.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_derivative_convergence_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/derivative_convergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much accuracy does a finer grid buy?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where is a smooth spot steepest, and which way is uphill? Compute its two partial derivatives separately. The narrow direction has the larger peak slope, and the gradient vanishes at the center.">
 
 .. only:: html
 
@@ -29,13 +84,13 @@ Extras
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Gradient of array</div>
+      <div class="sphx-glr-thumbnail-title">Find the steepest slopes of an elliptical Gaussian</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a Whittle-Matérn field using a finite difference Laplacian operator. We will explore different correlation lengths and observe their effect on the resulting fields.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A sparse elliptic solve turns white noise into a spatially correlated field. Use one seeded noise realization for all three panels so that changes in texture come from the filter length alone.">
 
 .. only:: html
 
@@ -46,7 +101,7 @@ Extras
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Generating Whittle-Matérn field</div>
+      <div class="sphx-glr-thumbnail-title">Smooth the same random field at three length scales</div>
     </div>
 
 
@@ -60,6 +115,9 @@ Extras
 .. toctree::
    :hidden:
 
+   /gallery/extras/box_mode_3d
+   /gallery/extras/cooling_plate
+   /gallery/extras/derivative_convergence
    /gallery/extras/gradient
    /gallery/extras/plot_WM_field
 

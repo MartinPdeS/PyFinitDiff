@@ -18,29 +18,13 @@
 .. _sphx_glr_gallery_triplets_plot_triplets_2.py:
 
 
-Example: triplets 2
-===================
+Inspect the weights at an even reflection plane
+===============================================
 
-In this example, we generate a finite difference instance and visualize the resulting triplets.
-The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.
+Plot the fourth-order Laplacian with even reflection on the left. Reflected
+stencil contributions change the weights near that edge.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-17
-
-.. list-table:: Finite-difference parameters
-   :widths: 25
-   :header-rows: 1
-
-   * - boundaries: {left: 1, right: 0, top: 0, bottom: 0}
-   * - derivative: 2
-   * - accuracy: 4
-
-.. GENERATED FROM PYTHON SOURCE LINES 19-22
-
-Importing required packages
----------------------------
-Here we import the necessary libraries for numerical computations and finite difference operations.
-
-.. GENERATED FROM PYTHON SOURCE LINES 22-27
+.. GENERATED FROM PYTHON SOURCE LINES 8-13
 
 .. code-block:: Python
 
@@ -56,13 +40,13 @@ Here we import the necessary libraries for numerical computations and finite dif
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-31
+.. GENERATED FROM PYTHON SOURCE LINES 14-17
 
 Setting up the finite difference instance and boundaries
 ---------------------------------------------------------
 We define the grid size and set up the finite difference instance with specified boundary conditions.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-42
+.. GENERATED FROM PYTHON SOURCE LINES 17-28
 
 .. code-block:: Python
 
@@ -84,13 +68,13 @@ We define the grid size and set up the finite difference instance with specified
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 29-32
 
 Visualizing the triplets with matplotlib
 -----------------------------------------
 We plot the triplets using matplotlib to visualize the finite difference operator.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-52
+.. GENERATED FROM PYTHON SOURCE LINES 32-38
 
 .. code-block:: Python
 
@@ -104,7 +88,7 @@ We plot the triplets using matplotlib to visualize the finite difference operato
 
 
 .. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_2_001.png
-   :alt: Finite-difference coefficients structure
+   :alt: Finite-difference coefficients
    :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_2_001.png
    :class: sphx-glr-single-img
 
@@ -115,7 +99,7 @@ We plot the triplets using matplotlib to visualize the finite difference operato
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.069 seconds)
+   **Total running time of the script:** (0 minutes 0.068 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_2.py:

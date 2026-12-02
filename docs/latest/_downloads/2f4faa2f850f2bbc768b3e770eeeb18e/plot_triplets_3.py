@@ -1,24 +1,10 @@
 """
-Example: triplets 3
-===================
+Inspect the weights at an odd reflection plane
+==============================================
 
-In this example, we generate a finite difference instance and visualize the resulting triplets.
-The boundary conditions, derivative, and accuracy settings are specified for demonstration purposes.
+Plot the fourth-order Laplacian with odd reflection on the left. Reflected
+stencil contributions change the weights near that edge.
 """
-
-# %%
-# .. list-table:: Finite-difference parameters
-#    :widths: 25
-#    :header-rows: 1
-#
-#    * - boundaries: {left: -1, right: 0, top: 0, bottom: 0}
-#    * - derivative: 2
-#    * - accuracy: 4
-
-# %%
-# Importing required packages
-# ---------------------------
-# Here we import the necessary libraries for numerical computations and finite difference operations.
 
 from PyFinitDiff.finite_difference_2D import FiniteDifference, Boundaries
 import matplotlib.pyplot as plt

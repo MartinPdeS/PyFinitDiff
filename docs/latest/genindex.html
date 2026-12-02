@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>Index &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="_static/documentation_options.js?v=31bb8259"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -481,6 +481,7 @@
  | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
  | <a href="#I"><strong>I</strong></a>
+ | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
  | <a href="#O"><strong>O</strong></a>
@@ -492,12 +493,13 @@
  | <a href="#V"><strong>V</strong></a>
  | <a href="#X"><strong>X</strong></a>
  | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
  
 </div>
 <h2 id="A">A</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.accuracy">accuracy (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.accuracy">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.accuracy">accuracy (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.accuracy">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.accuracy">[2]</a>
 </li>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.add_extra_column">add_extra_column (Triplet attribute)</a>
 </li>
@@ -521,16 +523,22 @@
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.boundaries">boundaries (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.boundaries">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.back">back (Boundaries attribute)</a>
 </li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.bottom">bottom (Boundaries attribute)</a>
+</li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries">Boundaries (class in PyFinitDiff.finite_difference_3D)</a>
+</li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.boundaries">boundaries (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.boundaries">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.boundaries">[2]</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.finite_difference_1D.boundaries.Boundary">Boundary (class in PyFinitDiff.finite_difference_1D.boundaries)</a>
 
       <ul>
         <li><a href="code.html#PyFinitDiff.finite_difference_2D.boundaries.Boundary">(class in PyFinitDiff.finite_difference_2D.boundaries)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.diagonal.ConstantDiagonal.boundary">boundary (ConstantDiagonal attribute)</a>
 
       <ul>
@@ -557,7 +565,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.diagonal.ConstantDiagonal">ConstantDiagonal (class in PyFinitDiff.diagonal)</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.construct_triplet">construct_triplet() (FiniteDifference method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.construct_triplet">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.construct_triplet">construct_triplet() (FiniteDifference method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.construct_triplet">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.construct_triplet">[2]</a>
 </li>
   </ul></td>
 </tr></table>
@@ -567,7 +575,7 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.delete">delete() (Triplet method)</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.derivative">derivative (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.derivative">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.derivative">derivative (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.derivative">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.derivative">[2]</a>
 </li>
       <li><a href="code.html#PyFinitDiff.diagonal.Diagonal">Diagonal (class in PyFinitDiff.diagonal)</a>
 </li>
@@ -575,9 +583,11 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.diagonal">diagonal (Triplet property)</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.dx">dx (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.dx">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.dx">dx (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.dx">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.dx">[2]</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.dy">dy (FiniteDifference attribute)</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.dy">dy (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.dy">[1]</a>
+</li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.dz">dz (FiniteDifference attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -598,19 +608,27 @@
       <ul>
         <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference">(class in PyFinitDiff.finite_difference_2D.finite_difference)</a>
 </li>
+        <li><a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference">(class in PyFinitDiff.finite_difference_3D)</a>
+</li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.front">front (Boundaries attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.get_diagonal_set_full">get_diagonal_set_full() (FiniteDifference method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.get_diagonal_set_full">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.get_array_derivative">get_array_derivative() (in module PyFinitDiff.finite_difference_3D)</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.triplet.Triplet.get_duplicate_index">get_duplicate_index() (Triplet method)</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.get_diagonal_set_full">get_diagonal_set_full() (FiniteDifference method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.get_diagonal_set_full">[1]</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PyFinitDiff.triplet.Triplet.get_duplicate_index">get_duplicate_index() (Triplet method)</a>
+</li>
       <li><a href="code.html#PyFinitDiff.finite_difference_1D.boundaries.Boundary.get_factor">get_factor() (Boundary method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.boundaries.Boundary.get_factor">[1]</a>
 </li>
       <li><a href="code.html#PyFinitDiff.finite_difference_1D.boundaries.Boundary.get_shift_vector">get_shift_vector() (Boundary method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.boundaries.Boundary.get_shift_vector">[1]</a>
@@ -626,6 +644,14 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.iterate_central_coefficient">iterate_central_coefficient() (FiniteDifference method)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.iterate_central_coefficient">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.left">left (Boundaries attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -657,11 +683,13 @@
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.n_x">n_x (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.n_x">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.n_x">n_x (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.n_x">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.n_x">[2]</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.n_y">n_y (FiniteDifference attribute)</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.n_y">n_y (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.n_y">[1]</a>
+</li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.n_z">n_z (FiniteDifference attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -707,6 +735,8 @@
 </li>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.remove_duplicate">remove_duplicate() (Triplet method)</a>
 </li>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.right">right (Boundaries attribute)</a>
+</li>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.rows">rows (Triplet property)</a>
 </li>
   </ul></td>
@@ -715,7 +745,7 @@
 <h2 id="S">S</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.shape">shape (FiniteDifference property)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.shape">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.shape">shape (FiniteDifference property)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.shape">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.shape">[2]</a>
 
       <ul>
         <li><a href="code.html#PyFinitDiff.triplet.Triplet.shape">(Triplet attribute)</a>
@@ -737,16 +767,18 @@
 </li>
       <li><a href="code.html#PyFinitDiff.triplet.Triplet.to_scipy_sparse">to_scipy_sparse() (Triplet method)</a>
 </li>
-      <li><a href="code.html#PyFinitDiff.triplet.Triplet">Triplet (class in PyFinitDiff.triplet)</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.Boundaries.top">top (Boundaries attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PyFinitDiff.triplet.Triplet">Triplet (class in PyFinitDiff.triplet)</a>
+</li>
       <li><a href="code.html#PyFinitDiff.diagonal.ConstantDiagonal.triplet">triplet (ConstantDiagonal property)</a>
 
       <ul>
         <li><a href="code.html#PyFinitDiff.diagonal.Diagonal.triplet">(Diagonal property)</a>
 </li>
-        <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.triplet">(FiniteDifference property)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.triplet">[1]</a>
+        <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.triplet">(FiniteDifference property)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.triplet">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.triplet">[2]</a>
 </li>
       </ul></li>
   </ul></td>
@@ -785,7 +817,7 @@
 <h2 id="X">X</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.x_derivative">x_derivative (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.x_derivative">[1]</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference.x_derivative">x_derivative (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.x_derivative">[1]</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.x_derivative">[2]</a>
 </li>
   </ul></td>
 </tr></table>
@@ -793,7 +825,15 @@
 <h2 id="Y">Y</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.y_derivative">y_derivative (FiniteDifference attribute)</a>
+      <li><a href="code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.y_derivative">y_derivative (FiniteDifference attribute)</a>, <a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.y_derivative">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code.html#PyFinitDiff.finite_difference_3D.FiniteDifference.z_derivative">z_derivative (FiniteDifference attribute)</a>
 </li>
   </ul></td>
 </tr></table>

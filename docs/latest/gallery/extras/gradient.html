@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Gradient of array &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>Find the steepest slopes of an elliptical Gaussian &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="../../_static/documentation_options.js?v=31bb8259"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Generating Whittle-Matérn field" href="plot_WM_field.html" />
-    <link rel="prev" title="Extras" href="index.html" />
+    <link rel="next" title="Smooth the same random field at three length scales" href="plot_WM_field.html" />
+    <link rel="prev" title="How much accuracy does a finer grid buy?" href="derivative_convergence.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -460,35 +460,45 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">1-dimensional</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Example: 1D eigenmodes 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Example: 1D eigenmodes 2</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">Modes on a line</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Modes of a centered step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Reflect a left-edge potential evenly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Reflect a left-edge potential oddly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Move the step potential to the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/vibrating_string.html">Predict the harmonics of a fixed string</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_2d/index.html">2-dimensional eigenmodes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_antisymmetric_modes.html">Eigenmodes with an antisymmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_symmetric_modes.html">Eigenmodes with a symmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_4.html">Example: eigenmodes 4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_5.html">Example: eigenmodes 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_6.html">Example: eigenmodes 6</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_8.html">Example: eigenmodes 8</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/examples_7.html">Example: eigenmodes 7</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_antisymmetric_modes.html">Eigenmodes with an antisymmetric left boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_symmetric_modes.html">Eigenmodes with a symmetric left boundary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_2d/index.html">Modes on a plane</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_antisymmetric_modes.html">Odd reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_symmetric_modes.html">Even reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_4.html">Modes of a circular step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_5.html">Odd reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_6.html">Even reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_8.html">Even reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/examples_7.html">Odd reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_antisymmetric_modes.html">Odd reflection at the left edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_symmetric_modes.html">Even reflection at the left edge</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Extras</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Gradient of array</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_WM_field.html">Generating Whittle-Matérn field</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Fields, diffusion and accuracy</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="box_mode_3d.html">Find the fundamental mode of a rectangular box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cooling_plate.html">How fast does a rectangular plate cool?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="derivative_convergence.html">How much accuracy does a finer grid buy?</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Find the steepest slopes of an elliptical Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_WM_field.html">Smooth the same random field at three length scales</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">triplets computation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Example: triplets 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Example: triplets 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Example: triplets 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Example: triplets 3</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">Inside a sparse stencil</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Inspect the sparse pattern of a five-point stencil</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Read a fourth-order Laplacian one row at a time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Inspect the weights at an even reflection plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Inspect the weights at an odd reflection plane</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../volumes/index.html">Working with 3D fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/inspect_volume_stencil.html">Read the seven-point Laplacian in physical space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/insulated_block.html">Track heat redistribution in an insulated block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/tilted_spot_gradient.html">Measure the gradient of a tilted 3D spot</a></li>
 </ul>
 </details></li>
 </ul>
@@ -535,9 +545,9 @@
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
     
-    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Extras</a></li>
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Fields, diffusion and accuracy</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Gradient of array</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Find the steepest slopes of an elliptical Gaussian</span></li>
   </ul>
 </nav>
 </div>
@@ -559,61 +569,46 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-extras-gradient-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="gradient-of-array">
-<span id="sphx-glr-gallery-extras-gradient-py"></span><h1>Gradient of array<a class="headerlink" href="#gradient-of-array" title="Link to this heading">#</a></h1>
-<p>In this example, we calculate the gradient of a 2D array using finite difference methods.
-We will explore different orders of derivatives and visualize their effects on the input array.</p>
-<section id="importing-required-packages">
-<h2>Importing required packages<a class="headerlink" href="#importing-required-packages" title="Link to this heading">#</a></h2>
-<p>Here we import the necessary libraries for numerical computations, rendering, and finite difference operations.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_array_derivative</span><span class="p">,</span> <span class="n">Boundaries</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span><span class="w">
+<section class="sphx-glr-example-title" id="find-the-steepest-slopes-of-an-elliptical-gaussian">
+<span id="sphx-glr-gallery-extras-gradient-py"></span><h1>Find the steepest slopes of an elliptical Gaussian<a class="headerlink" href="#find-the-steepest-slopes-of-an-elliptical-gaussian" title="Link to this heading">#</a></h1>
+<p>Where is a smooth spot steepest, and which way is uphill? Compute its two
+partial derivatives separately. The narrow direction has the larger peak
+slope, and the gradient vanishes at the center.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_array_derivative</span><span class="w">
 </span></pre></div></div>
-</section>
-<section id="creating-the-input-mesh">
-<h2>Creating the input mesh<a class="headerlink" href="#creating-the-input-mesh" title="Link to this heading">#</a></h2>
-<p>We define a 2D Gaussian mesh using two 1D exponential arrays.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="w">
-</span><span class="n">x_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">idx</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
-</span><span class="n">y_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">idx</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">y_array</span><span class="p">,</span> <span class="n">x_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x_array</span><span class="p">,</span> <span class="n">y_array</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">mesh</span> <span class="o">=</span> <span class="n">x_array</span> <span class="o">*</span> <span class="n">y_array</span><span class="w">
+<p>Use a square array with different physical spacing along its two axes.
+Columns measure x and rows measure y. The spot has unit peak amplitude.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>  <span class="c1"># mm</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">81</span><span class="p">)</span>  <span class="c1"># mm</span><span class="w">
+</span><span class="n">grid_x</span><span class="p">,</span> <span class="n">grid_y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span><span class="w">
+</span><span class="n">sigma_x</span><span class="p">,</span> <span class="n">sigma_y</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mf">1.6</span>  <span class="c1"># mm</span><span class="w">
+</span><span class="n">spot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="p">(</span><span class="n">grid_x</span> <span class="o">/</span> <span class="n">sigma_x</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">grid_y</span> <span class="o">/</span> <span class="n">sigma_y</span><span class="p">)</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">settings</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">array</span><span class="o">=</span><span class="n">spot</span><span class="p">,</span> <span class="n">derivative</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">slope_x</span> <span class="o">=</span> <span class="n">get_array_derivative</span><span class="p">(</span><span class="o">*</span><span class="o">*</span><span class="n">settings</span><span class="p">,</span> <span class="n">x_derivative</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">y_derivative</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">slope_y</span> <span class="o">=</span> <span class="n">get_array_derivative</span><span class="p">(</span><span class="o">*</span><span class="o">*</span><span class="n">settings</span><span class="p">,</span> <span class="n">x_derivative</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">y_derivative</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-</section>
-<section id="setting-boundary-conditions">
-<h2>Setting boundary conditions<a class="headerlink" href="#setting-boundary-conditions" title="Link to this heading">#</a></h2>
-<p>Define boundary conditions for the gradient calculation. Here, we use ‘none’ for all boundaries.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">boundaries</span> <span class="o">=</span> <span class="n">Boundaries</span><span class="p">(</span><span class="n">top</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">)</span><span class="w">
-</span></pre></div></div>
-</section>
-<section id="visualizing-the-gradient-for-different-derivatives">
-<h2>Visualizing the gradient for different derivatives<a class="headerlink" href="#visualizing-the-gradient-for-different-derivatives" title="Link to this heading">#</a></h2>
-<p>We compute the gradient for first, second, and third derivatives and visualize them.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="p">,</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="w">
-</span><span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="p">)</span><span class="w">
+<p>Compare with the exact partial derivatives inside the centered-stencil
+region. The two outer layers use the prescribed exterior values.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">interior</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">s_</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">slope_x</span><span class="p">[</span><span class="n">interior</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="n">grid_x</span> <span class="o">*</span> <span class="n">spot</span> <span class="o">/</span> <span class="n">sigma_x</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">[</span><span class="n">interior</span><span class="p">]</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">slope_y</span><span class="p">[</span><span class="n">interior</span><span class="p">]</span><span class="p">,</span> <span class="p">(</span><span class="o">-</span><span class="n">grid_y</span> <span class="o">*</span> <span class="n">spot</span> <span class="o">/</span> <span class="n">sigma_y</span><span class="o">*</span><span class="o">*</span><span class="mi">2</span><span class="p">)</span><span class="p">[</span><span class="n">interior</span><span class="p">]</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-4</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">derivative</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span><span class="p">)</span><span class="p">:</span><span class="w">
-</span>    <span class="n">gradient</span> <span class="o">=</span> <span class="n">get_array_derivative</span><span class="p">(</span><span class="w">
-</span>        <span class="n">array</span><span class="o">=</span><span class="n">mesh</span><span class="p">,</span><span class="w">
-</span>        <span class="n">accuracy</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span><span class="w">
-</span>        <span class="n">derivative</span><span class="o">=</span><span class="n">derivative</span><span class="p">,</span><span class="w">
-</span>        <span class="n">x_derivative</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>        <span class="n">y_derivative</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
-</span>        <span class="n">boundaries</span><span class="o">=</span><span class="n">boundaries</span><span class="w">
-</span>    <span class="p">)</span><span class="w">
-</span><span class="w">
-</span>    <span class="n">image</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">gradient</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s1">'</span><span class="s1">auto</span><span class="s1">'</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'</span><span class="s1">viridis</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="s1">Derivative: </span><span class="si">{</span><span class="n">derivative</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s1">'</span><span class="s1">equal</span><span class="s1">'</span><span class="p">)</span><span class="w">
-</span>    <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span><span class="w">
-</span><span class="w">
+</span><span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">intensity</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">spot</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">viridis</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">intensity</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Relative amplitude</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">slope</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">slope_x</span><span class="p">,</span> <span class="n">slope_y</span><span class="p">)</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">magma</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Slope magnitude (1/mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">s_</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="o">-</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span><span class="o">-</span><span class="mi">4</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">quiver</span><span class="p">(</span><span class="n">grid_x</span><span class="p">[</span><span class="n">samples</span><span class="p">]</span><span class="p">,</span> <span class="n">grid_y</span><span class="p">[</span><span class="n">samples</span><span class="p">]</span><span class="p">,</span> <span class="n">slope_x</span><span class="p">[</span><span class="n">samples</span><span class="p">]</span><span class="p">,</span> <span class="n">slope_y</span><span class="p">[</span><span class="n">samples</span><span class="p">]</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">white</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Gaussian spot</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y (mm)</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Local uphill direction</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">axes</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x (mm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_gradient_001.png" srcset="../../_images/sphx_glr_gradient_001.png" alt="Derivative: 1, Derivative: 2, Derivative: 3" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 4.321 seconds)</p>
+<img src="../../_images/sphx_glr_gradient_001.png" srcset="../../_images/sphx_glr_gradient_001.png" alt="Gaussian spot, Local uphill direction" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.282 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extras-gradient-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/f83e8b3a0ad38e1be2f2508808fd0cf6/gradient.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">gradient.ipynb</span></code></a></p>
@@ -627,7 +622,6 @@ We will explore different orders of derivatives and visualize their effects on t
 </div>
 <p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
 </section>
-</section>
 
 
                 </article>
@@ -640,12 +634,12 @@ We will explore different orders of derivatives and visualize their effects on t
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="index.html"
+       href="derivative_convergence.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Extras</p>
+        <p class="prev-next-title">How much accuracy does a finer grid buy?</p>
       </div>
     </a>
     <a class="right-next"
@@ -653,7 +647,7 @@ We will explore different orders of derivatives and visualize their effects on t
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Generating Whittle-Matérn field</p>
+        <p class="prev-next-title">Smooth the same random field at three length scales</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -669,25 +663,10 @@ We will explore different orders of derivatives and visualize their effects on t
 
 
   <div class="sidebar-secondary-item">
-<div
-    id="pst-page-navigation-heading-2"
-    class="page-toc tocsection onthispage">
-    <i class="fa-solid fa-list"></i> On this page
-  </div>
-  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
-    <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-required-packages">Importing required packages</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-the-input-mesh">Creating the input mesh</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setting-boundary-conditions">Setting boundary conditions</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizing-the-gradient-for-different-derivatives">Visualizing the gradient for different derivatives</a></li>
-</ul>
-  </nav></div>
-
-  <div class="sidebar-secondary-item">
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/gallery/extras/gradient.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.0/docs/source/gallery/extras/gradient.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

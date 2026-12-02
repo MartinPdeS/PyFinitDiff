@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Extras &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>Fields, diffusion and accuracy &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="../../_static/documentation_options.js?v=31bb8259"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Gradient of array" href="gradient.html" />
-    <link rel="prev" title="Eigenmodes with a symmetric left boundary" href="../eigenmodes_2d/left_symmetric_modes.html" />
+    <link rel="next" title="Find the fundamental mode of a rectangular box" href="box_mode_3d.html" />
+    <link rel="prev" title="Even reflection at the left edge" href="../eigenmodes_2d/left_symmetric_modes.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -460,35 +460,45 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">1-dimensional</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Example: 1D eigenmodes 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Example: 1D eigenmodes 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Example: 1D eigenmodes 2</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_1d/index.html">Modes on a line</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_0.html">Modes of a centered step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Reflect a left-edge potential evenly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Reflect a left-edge potential oddly</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Move the step potential to the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/vibrating_string.html">Predict the harmonics of a fixed string</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_2d/index.html">2-dimensional eigenmodes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_antisymmetric_modes.html">Eigenmodes with an antisymmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_symmetric_modes.html">Eigenmodes with a symmetric bottom boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_4.html">Example: eigenmodes 4</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_5.html">Example: eigenmodes 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_6.html">Example: eigenmodes 6</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_8.html">Example: eigenmodes 8</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/examples_7.html">Example: eigenmodes 7</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_antisymmetric_modes.html">Eigenmodes with an antisymmetric left boundary</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_symmetric_modes.html">Eigenmodes with a symmetric left boundary</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../eigenmodes_2d/index.html">Modes on a plane</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_antisymmetric_modes.html">Odd reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/bottom_symmetric_modes.html">Even reflection at the bottom edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_4.html">Modes of a circular step potential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_5.html">Odd reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_6.html">Even reflection at the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/example_8.html">Even reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/examples_7.html">Odd reflection at the top edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_antisymmetric_modes.html">Odd reflection at the left edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_2d/left_symmetric_modes.html">Even reflection at the left edge</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Extras</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="gradient.html">Gradient of array</a></li>
-<li class="toctree-l2"><a class="reference internal" href="plot_WM_field.html">Generating Whittle-Matérn field</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Fields, diffusion and accuracy</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="box_mode_3d.html">Find the fundamental mode of a rectangular box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cooling_plate.html">How fast does a rectangular plate cool?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="derivative_convergence.html">How much accuracy does a finer grid buy?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gradient.html">Find the steepest slopes of an elliptical Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plot_WM_field.html">Smooth the same random field at three length scales</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">triplets computation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Example: triplets 0</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Example: triplets 1</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Example: triplets 2</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Example: triplets 3</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../triplets/index.html">Inside a sparse stencil</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_0.html">Inspect the sparse pattern of a five-point stencil</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_1.html">Read a fourth-order Laplacian one row at a time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_2.html">Inspect the weights at an even reflection plane</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../triplets/plot_triplets_3.html">Inspect the weights at an odd reflection plane</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../volumes/index.html">Working with 3D fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/inspect_volume_stencil.html">Read the seven-point Laplacian in physical space</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/insulated_block.html">Track heat redistribution in an insulated block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/tilted_spot_gradient.html">Measure the gradient of a tilted 3D spot</a></li>
 </ul>
 </details></li>
 </ul>
@@ -534,7 +544,7 @@
     
     <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Extras</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fields, diffusion and accuracy</span></li>
   </ul>
 </nav>
 </div>
@@ -551,14 +561,25 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="extras">
-<span id="sphx-glr-gallery-extras"></span><h1>Extras<a class="headerlink" href="#extras" title="Link to this heading">#</a></h1>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="In this example, we calculate the gradient of a 2D array using finite difference methods. We will explore different orders of derivatives and visualize their effects on the input array."><img alt="" src="../../_images/sphx_glr_gradient_thumb.png" />
-<p><a class="reference internal" href="gradient.html"><span class="doc">Gradient of array</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Gradient of array</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="In this example, we generate a Whittle-Matérn field using a finite difference Laplacian operator. We will explore different correlation lengths and observe their effect on the resulting fields."><img alt="" src="../../_images/sphx_glr_plot_WM_field_thumb.png" />
-<p><a class="reference internal" href="plot_WM_field.html"><span class="doc">Generating Whittle-Matérn field</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Generating Whittle-Matérn field</div>
+  <section id="fields-diffusion-and-accuracy">
+<span id="sphx-glr-gallery-extras"></span><h1>Fields, diffusion and accuracy<a class="headerlink" href="#fields-diffusion-and-accuracy" title="Link to this heading">#</a></h1>
+<p>Use sparse operators to predict cooling, measure a local slope, test
+convergence under refinement, or filter spatial noise.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A scalar field with fixed boundaries vanishes on the six walls of a 3D box. Its lowest Dirichlet Laplacian eigenmode has a single antinode at the center. Compute the mode and compare its eigenvalue with the analytical prediction."><img alt="" src="../../_images/sphx_glr_box_mode_3d_thumb.png" />
+<p><a class="reference internal" href="box_mode_3d.html"><span class="doc">Find the fundamental mode of a rectangular box</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Find the fundamental mode of a rectangular box</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Watch two temperature patterns decay on a copper plate with its edges held at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution lets us measure the error of the spatial discretization at each snapshot."><img alt="" src="../../_images/sphx_glr_cooling_plate_thumb.png" />
+<p><a class="reference internal" href="cooling_plate.html"><span class="doc">How fast does a rectangular plate cool?</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How fast does a rectangular plate cool?</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Differentiate one wavelength of a sine wave, then halve the spacing three times. Compare the maximum interior error of second- and fourth-order stencils against the exact slope."><img alt="" src="../../_images/sphx_glr_derivative_convergence_thumb.png" />
+<p><a class="reference internal" href="derivative_convergence.html"><span class="doc">How much accuracy does a finer grid buy?</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How much accuracy does a finer grid buy?</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Where is a smooth spot steepest, and which way is uphill? Compute its two partial derivatives separately. The narrow direction has the larger peak slope, and the gradient vanishes at the center."><img alt="" src="../../_images/sphx_glr_gradient_thumb.png" />
+<p><a class="reference internal" href="gradient.html"><span class="doc">Find the steepest slopes of an elliptical Gaussian</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Find the steepest slopes of an elliptical Gaussian</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A sparse elliptic solve turns white noise into a spatially correlated field. Use one seeded noise realization for all three panels so that changes in texture come from the filter length alone."><img alt="" src="../../_images/sphx_glr_plot_WM_field_thumb.png" />
+<p><a class="reference internal" href="plot_WM_field.html"><span class="doc">Smooth the same random field at three length scales</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Smooth the same random field at three length scales</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -579,15 +600,15 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Eigenmodes with a symmetric left boundary</p>
+        <p class="prev-next-title">Even reflection at the left edge</p>
       </div>
     </a>
     <a class="right-next"
-       href="gradient.html"
+       href="box_mode_3d.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Gradient of array</p>
+        <p class="prev-next-title">Find the fundamental mode of a rectangular box</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -606,7 +627,7 @@
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/gallery/extras/index.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.0/docs/source/gallery/extras/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

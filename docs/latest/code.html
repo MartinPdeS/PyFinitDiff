@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Source code &#8212; PyFinitDiff 2.3.3 documentation</title>
+    <title>Source code &#8212; PyFinitDiff 2.4.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f4142f2f"></script>
+    <script src="_static/documentation_options.js?v=31bb8259"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.3.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="References" href="references.html" />
-    <link rel="prev" title="Example: triplets 3" href="gallery/triplets/plot_triplets_3.html" />
+    <link rel="prev" title="Measure the gradient of a tilted 3D spot" href="gallery/volumes/tilted_spot_gradient.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.3.3" />
+  <meta name="docsearch:version" content="2.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -922,11 +922,20 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyFinitDiff.triplet.Triplet.plot">
-<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/triplet.html#Triplet.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.triplet.Triplet.plot" title="Link to this definition">#</a></dt>
-<dd><p>Plot the dense matrix representation of the triplet.</p>
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/triplet.html#Triplet.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.triplet.Triplet.plot" title="Link to this definition">#</a></dt>
+<dd><p>Plot nonzero matrix entries, colored by their coefficient.</p>
 <dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ax</strong> (<em>matplotlib.axes.Axes</em><em>, </em><em>optional</em>) – Axes on which to draw the sparse matrix.</p></li>
+<li><p><strong>show</strong> (<em>bool</em><em>, </em><em>optional</em>) – Display the figure when true.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Figure containing the matrix and its color scale.</p>
+</dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>NoReturn</em></p>
+<dd class="field-odd"><p>matplotlib.figure.Figure</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1211,7 +1220,7 @@ a negative sign is added. If it is zero, the value becomes zero.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteDifference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_1D/finite_difference.html#FiniteDifference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MutableOperator</span></code></p>
 <p>Represents a specific finite difference configuration, including the discretization
 of the mesh, derivative order, accuracy, and boundary conditions.</p>
 <dl class="field-list simple">
@@ -1402,7 +1411,7 @@ Constructs the triplet if it has not been initialized.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteDifference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_2D/finite_difference.html#FiniteDifference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MutableOperator</span></code></p>
 <p>Represents a specific finite difference configuration, defined by the discretization
 of the mesh, derivative order, accuracy, and boundary conditions.</p>
 <dl class="field-list simple">
@@ -1554,6 +1563,199 @@ Constructs the triplet if it has not been initialized.</p>
 
 </div></blockquote>
 </section>
+<section id="cartesian-volumes">
+<h2>Cartesian volumes<a class="headerlink" href="#cartesian-volumes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FiniteDifference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_3D/operator.html#FiniteDifference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Construct the sum of selected Cartesian partial derivatives on a uniform grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_x</strong> (<em>int</em>) – Positive sample counts along x, y and z.</p></li>
+<li><p><strong>n_y</strong> (<em>int</em>) – Positive sample counts along x, y and z.</p></li>
+<li><p><strong>n_z</strong> (<em>int</em>) – Positive sample counts along x, y and z.</p></li>
+<li><p><strong>dx</strong> (<em>float</em>) – Positive finite sample spacings in the same length units.</p></li>
+<li><p><strong>dy</strong> (<em>float</em>) – Positive finite sample spacings in the same length units.</p></li>
+<li><p><strong>dz</strong> (<em>float</em>) – Positive finite sample spacings in the same length units.</p></li>
+<li><p><strong>derivative</strong> (<em>{1</em><em>, </em><em>2</em><em>, </em><em>3}</em>) – Derivative order along each enabled axis. Order two on all axes
+gives the Laplacian.</p></li>
+<li><p><strong>accuracy</strong> (<em>{2</em><em>, </em><em>4</em><em>, </em><em>6</em><em>, </em><em>8}</em>) – Stencil accuracy. Eighth order is available for first derivatives
+and centered second derivatives.</p></li>
+<li><p><strong>boundaries</strong> (<a class="reference internal" href="#PyFinitDiff.finite_difference_3D.Boundaries" title="PyFinitDiff.finite_difference_3D.Boundaries"><em>Boundaries</em></a>) – Face conditions. The default uses zero exterior values.</p></li>
+<li><p><strong>x_derivative</strong> (<em>bool</em>) – Directions to include in the sum.</p></li>
+<li><p><strong>y_derivative</strong> (<em>bool</em>) – Directions to include in the sum.</p></li>
+<li><p><strong>z_derivative</strong> (<em>bool</em>) – Directions to include in the sum.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Multiply the sparse matrix by a C-flattened volume of shape
+(n_z, n_y, n_x). The result has units of field / length**derivative.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.accuracy">
+<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">4</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">6</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">8</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.accuracy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.boundaries">
+<span class="sig-name descname"><span class="pre">boundaries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.finite_difference_3D.Boundaries" title="PyFinitDiff.finite_difference_3D.operator.Boundaries"><span class="pre">Boundaries</span></a></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.boundaries" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.construct_triplet">
+<span class="sig-name descname"><span class="pre">construct_triplet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_3D/operator.html#FiniteDifference.construct_triplet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.construct_triplet" title="Link to this definition">#</a></dt>
+<dd><p>Rebuild the sparse volume operator from its one-dimensional factors.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.derivative">
+<span class="sig-name descname"><span class="pre">derivative</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">1</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">2</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="m"><span class="pre">3</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.derivative" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.dx">
+<span class="sig-name descname"><span class="pre">dx</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">AllowInfNan</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">allow_inf_nan</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">False</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dx" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.dy">
+<span class="sig-name descname"><span class="pre">dy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">AllowInfNan</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">allow_inf_nan</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">False</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.dz">
+<span class="sig-name descname"><span class="pre">dz</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">AllowInfNan</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">allow_inf_nan</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">False</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dz" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.n_x">
+<span class="sig-name descname"><span class="pre">n_x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Strict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_x" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.n_y">
+<span class="sig-name descname"><span class="pre">n_y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Strict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_y" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.n_z">
+<span class="sig-name descname"><span class="pre">n_z</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Annotated</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">FieldInfo</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">annotation</span></span><span class="o"><span class="pre">=</span></span><span class="pre">NoneType</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">required</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="p"><span class="pre">[</span></span><span class="pre">Strict</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="k"><span class="pre">True</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_z" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.shape" title="Link to this definition">#</a></dt>
+<dd><p>Grid dimensions (n_x, n_y, n_z), in operator parameter order.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.triplet">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">triplet</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.triplet" title="Link to this definition">#</a></dt>
+<dd><p>Return the cached Triplet, rebuilding after configuration changes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.x_derivative">
+<span class="sig-name descname"><span class="pre">x_derivative</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.x_derivative" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.y_derivative">
+<span class="sig-name descname"><span class="pre">y_derivative</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.y_derivative" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.FiniteDifference.z_derivative">
+<span class="sig-name descname"><span class="pre">z_derivative</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.z_derivative" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Boundaries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">front</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">back</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_3D/operator.html#Boundaries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Boundary conditions at the six faces of a Cartesian grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>left</strong> (<em>BoundaryValue</em>) – Low and high x faces.</p></li>
+<li><p><strong>right</strong> (<em>BoundaryValue</em>) – Low and high x faces.</p></li>
+<li><p><strong>bottom</strong> (<em>BoundaryValue</em>) – Low and high y faces.</p></li>
+<li><p><strong>top</strong> (<em>BoundaryValue</em>) – Low and high y faces.</p></li>
+<li><p><strong>front</strong> (<em>BoundaryValue</em>) – Low and high z faces.</p></li>
+<li><p><strong>back</strong> (<em>BoundaryValue</em>) – Low and high z faces.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>ZERO uses zero exterior samples. SYMMETRIC and ANTI_SYMMETRIC reflect
+samples about the endpoint with even and odd parity, respectively.
+NONE uses a one-sided stencil wherever a centered row crosses that face.
+The active axis must contain each one-sided or reflected stencil it uses.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.back">
+<span class="sig-name descname"><span class="pre">back</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.back" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.bottom">
+<span class="sig-name descname"><span class="pre">bottom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.bottom" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.front">
+<span class="sig-name descname"><span class="pre">front</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.front" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.left" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.right" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.Boundaries.top">
+<span class="sig-name descname"><span class="pre">top</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BoundaryValue</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.Boundaries.top" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PyFinitDiff.finite_difference_3D.get_array_derivative">
+<span class="sig-name descname"><span class="pre">get_array_derivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">array</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_derivative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/finite_difference_3D/operator.html#get_array_derivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.finite_difference_3D.get_array_derivative" title="Link to this definition">#</a></dt>
+<dd><p>Apply the sum of selected derivatives to a Cartesian volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>array</strong> (<em>array_like</em>) – Real or complex field with shape (n_z, n_y, n_x).</p></li>
+<li><p><strong>derivative</strong> (<em>int</em>) – Derivative order and stencil accuracy.</p></li>
+<li><p><strong>accuracy</strong> (<em>int</em>) – Derivative order and stencil accuracy.</p></li>
+<li><p><strong>dx</strong> (<em>float</em>) – Sample spacings along the three physical axes.</p></li>
+<li><p><strong>dy</strong> (<em>float</em>) – Sample spacings along the three physical axes.</p></li>
+<li><p><strong>dz</strong> (<em>float</em>) – Sample spacings along the three physical axes.</p></li>
+<li><p><strong>x_derivative</strong> (<em>bool</em>) – Select the partial derivatives to sum.</p></li>
+<li><p><strong>y_derivative</strong> (<em>bool</em>) – Select the partial derivatives to sum.</p></li>
+<li><p><strong>z_derivative</strong> (<em>bool</em>) – Select the partial derivatives to sum.</p></li>
+<li><p><strong>boundaries</strong> (<a class="reference internal" href="#PyFinitDiff.finite_difference_3D.Boundaries" title="PyFinitDiff.finite_difference_3D.Boundaries"><em>Boundaries</em></a><em>, </em><em>optional</em>) – Face conditions for the volume.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Derivative sum with the input shape, in field / length**derivative.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>numpy.ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -1567,12 +1769,12 @@ Constructs the triplet if it has not been initialized.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="gallery/triplets/plot_triplets_3.html"
+       href="gallery/volumes/tilted_spot_gradient.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Example: triplets 3</p>
+        <p class="prev-next-title">Measure the gradient of a tilted 3D spot</p>
       </div>
     </a>
     <a class="right-next"
@@ -1713,6 +1915,37 @@ Constructs the triplet if it has not been initialized.</p>
 </li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cartesian-volumes">Cartesian volumes</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference"><code class="docutils literal notranslate"><span class="pre">FiniteDifference</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.accuracy"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.accuracy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.boundaries"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.boundaries</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.construct_triplet"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.construct_triplet()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.derivative"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.derivative</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dx"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.dx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dy"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.dy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.dz"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.dz</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_x"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.n_x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_y"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.n_y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.n_z"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.n_z</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.shape"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.shape</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.triplet"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.triplet</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.x_derivative"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.x_derivative</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.y_derivative"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.y_derivative</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.FiniteDifference.z_derivative"><code class="docutils literal notranslate"><span class="pre">FiniteDifference.z_derivative</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries"><code class="docutils literal notranslate"><span class="pre">Boundaries</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.back"><code class="docutils literal notranslate"><span class="pre">Boundaries.back</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.bottom"><code class="docutils literal notranslate"><span class="pre">Boundaries.bottom</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.front"><code class="docutils literal notranslate"><span class="pre">Boundaries.front</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.left"><code class="docutils literal notranslate"><span class="pre">Boundaries.left</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.right"><code class="docutils literal notranslate"><span class="pre">Boundaries.right</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.Boundaries.top"><code class="docutils literal notranslate"><span class="pre">Boundaries.top</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.finite_difference_3D.get_array_derivative"><code class="docutils literal notranslate"><span class="pre">get_array_derivative()</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -1720,7 +1953,7 @@ Constructs the triplet if it has not been initialized.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.3.3/docs/source/code.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.0/docs/source/code.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
