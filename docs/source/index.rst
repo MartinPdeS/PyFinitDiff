@@ -1,7 +1,7 @@
 PyFinitDiff
 ===========
 
-Construct sparse finite-difference matrices on one- and two-dimensional grids.
+Construct sparse finite-difference matrices on one-, two-, and three-dimensional Cartesian grids.
 Choose the derivative order, grid spacing, stencil accuracy, and boundary
 conditions, then apply the matrix to sampled data or use it in an eigenproblem.
 

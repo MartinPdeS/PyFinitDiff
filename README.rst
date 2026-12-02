@@ -25,7 +25,7 @@ PyFinitDiff
 
 A package for generating finite-difference matrices, particularly suited for physics and engineering applications.
 
-Construct sparse derivative operators from the mesh spacing, derivative order,
+Construct 1D, 2D and 3D sparse derivative operators from the mesh spacing, derivative order,
 accuracy, and boundary conditions. Inspect the matrix entries before combining the
 operator with a potential or solving an eigenvalue problem.
 

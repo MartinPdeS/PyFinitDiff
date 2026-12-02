@@ -13,3 +13,8 @@ Choose a problem to explore. Each example includes runnable code and its figures
   shows exactly which grid points contribute to a single row.
 * **Measure accuracy.** :ref:`sphx_glr_gallery_extras_derivative_convergence.py`
   measures how quickly slope errors fall as the spacing shrinks.
+* **Explore a volume.** :ref:`sphx_glr_gallery_extras_box_mode_3d.py`
+  checks a three-dimensional box eigenmode against its analytical eigenvalue.
+* **Work with 3D fields.** :ref:`sphx_glr_gallery_volumes_inspect_volume_stencil.py`
+  maps the Laplacian onto its seven samples. Continue with the tilted spot
+  and insulated block below to apply directional derivatives and face conditions.
