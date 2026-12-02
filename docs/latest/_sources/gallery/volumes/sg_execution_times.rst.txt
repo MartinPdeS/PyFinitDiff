@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:00.718** total execution time for 3 files **from gallery/volumes**:
+**00:00.644** total execution time for 3 files **from gallery/volumes**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_volumes_insulated_block.py` (``insulated_block.py``)
-     - 00:00.366
+     - 00:00.327
      - 0.0
    * - :ref:`sphx_glr_gallery_volumes_tilted_spot_gradient.py` (``tilted_spot_gradient.py``)
-     - 00:00.196
+     - 00:00.182
      - 0.0
    * - :ref:`sphx_glr_gallery_volumes_inspect_volume_stencil.py` (``inspect_volume_stencil.py``)
-     - 00:00.157
+     - 00:00.136
      - 0.0
