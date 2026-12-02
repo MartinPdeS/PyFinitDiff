@@ -44,7 +44,7 @@ include = ["PyFinitDiff", "PyFinitDiff.*"]
 release = ["martinpdes-maintenance==0.2.3"]
 dev = ["martinpdes-maintenance[quality]==0.2.3", "twine>=6,<7", "flake8==7.3.0"]
 testing = ["martinpdes-maintenance[testing]==0.2.3", "pytest>=7.4,<9", "pytest-cov<8", "pytest-json-report~=1.5", "coverage~=7.6"]
-documentation = ["MartinPdeS-docs>=0.4.0,<0.5"]
+documentation = ["MartinPdeS-docs>=0.5.1,<0.6"]
 
 [tool.ruff]
 target-version = "py310"
