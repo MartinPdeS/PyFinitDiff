@@ -14,6 +14,7 @@
 !LICENSE
 !conda.recipe
 !pyproject.toml
+!/ruff.toml
 !README.rst
 !notebook.ipynb
 !CMakeLists.txt

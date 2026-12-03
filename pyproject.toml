@@ -46,14 +46,6 @@ dev = ["martinpdes-maintenance[quality]==0.2.4", "twine>=6,<7", "flake8==7.3.0"]
 testing = ["martinpdes-maintenance[testing]==0.2.4"]
 documentation = ["MartinPdeS-docs>=0.5.1,<0.6"]
 
-[tool.ruff]
-target-version = "py310"
-line-length = 100
-extend-exclude = ["PyFinitDiff/_version.py", "docs/source/gallery", "build"]
-
-[tool.ruff.lint]
-select = ["E9", "F63", "F7", "F82"]
-
 [dependency-groups]
 readme = ["martinpdes-maintenance @ git+https://github.com/MartinPdeS/MartinPdeS-maintenance.git@1f47c0ca92f8d6fd7440190aa16c7bea662cd26d"]
 
