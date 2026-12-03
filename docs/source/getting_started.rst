@@ -93,5 +93,5 @@ Explore a worked problem
   gain by refining the grid or increasing the stencil accuracy.
 * :ref:`sphx_glr_gallery_extras_cooling_plate.py` uses a 2D Laplacian to
   predict how a hot spot spreads over time.
-* :ref:`sphx_glr_gallery_extras_box_mode_3d.py` passes a 3D sparse matrix
-  to a SciPy eigensolver to find the lowest mode of a box.
+* :ref:`sphx_glr_gallery_extras_spherical_harmonic_3d.py` uses a 3D Laplacian and a radial
+  potential to compute the oscillator’s :math:`p_z` state and check its angular profile.
