@@ -44,10 +44,10 @@ include = ["PyFinitDiff", "PyFinitDiff.*"]
 release = ["martinpdes-maintenance==0.2.4"]
 dev = ["martinpdes-maintenance[quality]==0.2.4", "twine>=6,<7", "flake8==7.3.0"]
 testing = ["martinpdes-maintenance[testing]==0.2.4"]
-documentation = ["MartinPdeS-docs>=0.5.1,<0.6"]
+documentation = ["MartinPdeS-docs==0.6.1"]
 
 [dependency-groups]
-readme = ["martinpdes-maintenance @ git+https://github.com/MartinPdeS/MartinPdeS-maintenance.git@1f47c0ca92f8d6fd7440190aa16c7bea662cd26d"]
+readme = ["martinpdes-maintenance==0.2.4"]
 
 [tool.mps-maintenance]
 version-file = "PyFinitDiff/_version.py"
