@@ -6,5 +6,5 @@ quickstart:
   title: Inspect a two-dimensional finite-difference stencil
   source: docs/examples/triplets/plot_triplets_0.py
   figure:
-    path: docs/images/triplet_example_0.png
-    caption: Triplet representation of the finite-difference operator.
+    path: docs/source/_static/homepage-stencil.png
+    caption: Five-point stencil and the corresponding sparse Laplacian.
