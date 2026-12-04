@@ -2,6 +2,13 @@
 .bd-container .bd-container__inner { width: 100%; }
 .bd-main .bd-content .bd-article-container { flex: 1 1 0; min-width: 0; max-width: none; padding: clamp(1rem, 2.5vw, 3rem); }
 .bd-main .bd-content .bd-article-container .bd-article { max-width: 78rem; margin-inline: auto; padding: 0; line-height: 1.65; overflow-wrap: break-word; }
+.admonition.sphx-glr-download-link-note,
+.sphx-glr-footer-example .sphx-glr-download-python,
+.sphx-glr-footer-example .sphx-glr-download-zip,
+.search-button-field > .search-button__kbd-shortcut,
+.bd-search .search-button__kbd-shortcut {
+    display: none;
+}
 
 @media (min-width: 768px) {
   .bd-header .navbar-nav { align-items: center; gap: 1.2rem; }
