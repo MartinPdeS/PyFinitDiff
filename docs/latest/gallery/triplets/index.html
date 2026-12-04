@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inside a sparse stencil &#8212; PyFinitDiff 2.4.1 documentation</title>
+    <title>Inside a sparse stencil &#8212; PyFinitDiff 2.4.2 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=a8cc01cd" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=b723c947" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=1ff57d75" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=98fbf63f"></script>
+    <script src="../../_static/documentation_options.js?v=b84a6cd4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -63,11 +63,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Inspect the sparse pattern of a five-point stencil" href="plot_triplets_0.html" />
-    <link rel="prev" title="Smooth the same random field at three length scales" href="../extras/plot_WM_field.html" />
+    <link rel="prev" title="Find a spherical harmonic in a radial potential" href="../extras/spherical_harmonic_3d.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.4.1" />
+  <meta name="docsearch:version" content="2.4.2" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -465,6 +465,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_1.html">Reflect a left-edge potential evenly</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_2.html">Reflect a left-edge potential oddly</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/example_3.html">Move the step potential to the right edge</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/hydrogen_radial.html">Where is the electron in hydrogen’s 1s state?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../eigenmodes_1d/vibrating_string.html">Predict the harmonics of a fixed string</a></li>
 </ul>
 </details></li>
@@ -481,11 +482,12 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../extras/index.html">Fields, diffusion and accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../extras/box_mode_3d.html">Find the fundamental mode of a rectangular box</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/cooling_plate.html">How fast does a rectangular plate cool?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/derivative_convergence.html">How much accuracy does a finer grid buy?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/gradient.html">Find the steepest slopes of an elliptical Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/grounded_enclosure.html">Find the voltage inside a grounded enclosure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/plot_WM_field.html">Smooth the same random field at three length scales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/spherical_harmonic_3d.html">Find a spherical harmonic in a radial potential</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Inside a sparse stencil</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -498,6 +500,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../volumes/index.html">Working with 3D fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../volumes/inspect_volume_stencil.html">Read the seven-point Laplacian in physical space</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../volumes/insulated_block.html">Track heat redistribution in an insulated block</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../volumes/oscillator_dxy.html">Resolve the four lobes of a d orbital</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../volumes/tilted_spot_gradient.html">Measure the gradient of a tilted 3D spot</a></li>
 </ul>
 </details></li>
@@ -600,7 +603,7 @@ weights for zero exterior values and reflected samples.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.1/docs/source/gallery/triplets/index.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.2/docs/source/gallery/triplets/index.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
@@ -640,7 +643,8 @@ weights for zero exterior values and reflected samples.</p>
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -653,7 +657,6 @@ weights for zero exterior values and reflected samples.</p>
 </div>
       
     </div>
-  
   
   
 </div>

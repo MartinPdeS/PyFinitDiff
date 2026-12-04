@@ -15,11 +15,17 @@ Choose a problem to explore. Each example includes runnable code and its figures
   shows exactly which grid points contribute to a single row.
 * **Measure accuracy.** :ref:`sphx_glr_gallery_extras_derivative_convergence.py`
   measures how quickly slope errors fall as the spacing shrinks.
-* **Explore a volume.** :ref:`sphx_glr_gallery_extras_box_mode_3d.py`
-  checks a three-dimensional box eigenmode against its analytical eigenvalue.
+* **Explore a volume.** :ref:`sphx_glr_gallery_extras_spherical_harmonic_3d.py`
+  recovers the two lobes of a spherical harmonic in a radial potential.
 * **Work with 3D fields.** :ref:`sphx_glr_gallery_volumes_inspect_volume_stencil.py`
   maps the Laplacian onto its seven samples. Continue with the tilted spot
   and insulated block below to apply directional derivatives and face conditions.
+* :ref:`sphx_glr_gallery_eigenmodes_1d_hydrogen_radial.py` predicts the most
+  probable electron radius from the Coulomb potential.
+* :ref:`sphx_glr_gallery_extras_grounded_enclosure.py` solves for the voltage
+  produced by charge inside grounded walls.
+* :ref:`sphx_glr_gallery_volumes_oscillator_dxy.py` uses two nodal planes
+  to select a four-lobed oscillator state.
 
 
 .. raw:: html
@@ -122,6 +128,23 @@ Then move a step potential or change the symmetry at the ends.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Move the step potential to the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The 1s wavefunction is largest at the nucleus, yet the most probable radius is one Bohr radius. Recover this peak by solving for the reduced radial wavefunction u(r)=rR(r). For a normalized spherical harmonic, |u(r)|^2\,dr is the probability in a spherical shell of thickness dr, integrated over all directions.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_hydrogen_radial_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/hydrogen_radial`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where is the electron in hydrogen's 1s state?</div>
     </div>
 
 
@@ -345,23 +368,6 @@ convergence under refinement, or filter spatial noise.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A scalar field with fixed boundaries vanishes on the six walls of a 3D box. Its lowest Dirichlet Laplacian eigenmode has a single antinode at the center. Compute the mode and compare its eigenvalue with the analytical prediction.">
-
-.. only:: html
-
-  .. image:: /gallery/extras/images/thumb/sphx_glr_box_mode_3d_thumb.png
-    :alt:
-
-  :doc:`/gallery/extras/box_mode_3d`
-
-.. raw:: html
-
-      <div class="sphx-glr-thumbnail-title">Find the fundamental mode of a rectangular box</div>
-    </div>
-
-
-.. raw:: html
-
     <div class="sphx-glr-thumbcontainer" tooltip="Watch two temperature patterns decay on a copper plate with its edges held at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution lets us measure the error of the spatial discretization at each snapshot.">
 
 .. only:: html
@@ -413,6 +419,23 @@ convergence under refinement, or filter spatial noise.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="A long conducting enclosure has a rectangular cross section and grounded walls. A charge density uniform along its length produces a two-dimensional potential. Solve Poisson&#x27;s equation -\nabla^2 V=\rho/\epsilon_0 in the cross section, then check the voltage against an exact solution.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_grounded_enclosure_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/grounded_enclosure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the voltage inside a grounded enclosure</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A sparse elliptic solve turns white noise into a spatially correlated field. Use one seeded noise realization for all three panels so that changes in texture come from the filter length alone.">
 
 .. only:: html
@@ -425,6 +448,23 @@ convergence under refinement, or filter spatial noise.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Smooth the same random field at three length scales</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a spherically symmetric potential, a bound state separates into a radial factor and a spherical harmonic, \psi=R(r)Y_\ell^m(\theta,\phi). Use the 3D finite-difference Laplacian to find the p_z state of the isotropic harmonic oscillator. In oscillator units (length in \sqrt{\hbar/(m\omega)}, energy in \hbar\omega), its Hamiltonian and exact solution are">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_spherical_harmonic_3d_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/spherical_harmonic_3d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find a spherical harmonic in a radial potential</div>
     </div>
 
 
@@ -575,6 +615,23 @@ tilted spot, and follow heat flow through a block with reflecting faces.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Track heat redistribution in an insulated block</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The d_{xy} orbital of an isotropic harmonic oscillator changes sign across both the x = 0 and y = 0 planes. Select that symmetry on a Cartesian grid and compare the result with \psi\propto xy\exp(-r^2/2). Its angular factor xy/r^2 is a real combination of the \ell=2,\ m=\pm2 spherical harmonics.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_oscillator_dxy_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/oscillator_dxy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve the four lobes of a d orbital</div>
     </div>
 
 

@@ -56,6 +56,23 @@ tilted spot, and follow heat flow through a block with reflecting faces.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The d_{xy} orbital of an isotropic harmonic oscillator changes sign across both the x = 0 and y = 0 planes. Select that symmetry on a Cartesian grid and compare the result with \psi\propto xy\exp(-r^2/2). Its angular factor xy/r^2 is a real combination of the \ell=2,\ m=\pm2 spherical harmonics.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_oscillator_dxy_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/oscillator_dxy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve the four lobes of a d orbital</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="A Gaussian spot tilts toward increasing x as z increases. Even in the central xy slice, its z derivative changes sign. Recover all three gradient components and compare them with the derivatives of the continuous field.">
 
 .. only:: html
@@ -83,5 +100,6 @@ tilted spot, and follow heat flow through a block with reflecting faces.
 
    /gallery/volumes/inspect_volume_stencil
    /gallery/volumes/insulated_block
+   /gallery/volumes/oscillator_dxy
    /gallery/volumes/tilted_spot_gradient
 

@@ -90,6 +90,23 @@ Then move a step potential or change the symmetry at the ends.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The 1s wavefunction is largest at the nucleus, yet the most probable radius is one Bohr radius. Recover this peak by solving for the reduced radial wavefunction u(r)=rR(r). For a normalized spherical harmonic, |u(r)|^2\,dr is the probability in a spherical shell of thickness dr, integrated over all directions.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_hydrogen_radial_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/hydrogen_radial`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where is the electron in hydrogen's 1s state?</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Predict the first three resonant frequencies of a 65 cm string. A fixed string has a node at each end and frequencies in the ratio 1 : 2 : 3. How closely do the modes of a finite grid follow that pattern?">
 
 .. only:: html
@@ -119,5 +136,6 @@ Then move a step potential or change the symmetry at the ends.
    /gallery/eigenmodes_1d/example_1
    /gallery/eigenmodes_1d/example_2
    /gallery/eigenmodes_1d/example_3
+   /gallery/eigenmodes_1d/hydrogen_radial
    /gallery/eigenmodes_1d/vibrating_string
 

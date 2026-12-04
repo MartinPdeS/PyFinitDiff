@@ -1,0 +1,679 @@
+:orphan:
+
+.. _examples_gallery:
+
+Examples
+========
+
+Choose a problem to explore. Each example includes runnable code and its figures.
+
+* **Predict a frequency.** :ref:`sphx_glr_gallery_eigenmodes_1d_vibrating_string.py`
+  compares the first three resonances with the fixed-string solution.
+* **Follow heat flow.** :ref:`sphx_glr_gallery_extras_cooling_plate.py`
+  tracks the loss of a short-wavelength hot spot on a rectangular plate.
+* **Choose a stencil.** :ref:`sphx_glr_gallery_triplets_plot_triplets_1.py`
+  shows exactly which grid points contribute to a single row.
+* **Measure accuracy.** :ref:`sphx_glr_gallery_extras_derivative_convergence.py`
+  measures how quickly slope errors fall as the spacing shrinks.
+* **Explore a volume.** :ref:`sphx_glr_gallery_extras_spherical_harmonic_3d.py`
+  recovers the two lobes of a spherical harmonic in a radial potential.
+* **Work with 3D fields.** :ref:`sphx_glr_gallery_volumes_inspect_volume_stencil.py`
+  maps the Laplacian onto its seven samples. Continue with the tilted spot
+  and insulated block below to apply directional derivatives and face conditions.
+* :ref:`sphx_glr_gallery_eigenmodes_1d_hydrogen_radial.py` predicts the most
+  probable electron radius from the Coulomb potential.
+* :ref:`sphx_glr_gallery_extras_grounded_enclosure.py` solves for the voltage
+  produced by charge inside grounded walls.
+* :ref:`sphx_glr_gallery_volumes_oscillator_dxy.py` uses two nodal planes
+  to select a four-lobed oscillator state.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Modes on a line
+~~~~~~~~~~~~~~~
+
+Start with the fixed string to check frequencies against an exact solution.
+Then move a step potential or change the symmetry at the ends.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Find the four modes closest to the interior potential using a second-order curvature operator and one-sided stencils at both ends.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_0_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_0`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Modes of a centered step potential</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Use even reflection at both ends and place the high-potential region at the left edge. Inspect the mode amplitude where the potential meets the boundary.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_1_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reflect a left-edge potential evenly</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Impose odd reflection and place the high-potential region at the left edge. Compare the boundary amplitudes with the even-reflection example.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_2_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reflect a left-edge potential oddly</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Keep odd reflection at both ends and move the potential from the left edge to the right. Look for the mirrored envelope of each mode.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_example_3_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/example_3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Move the step potential to the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The 1s wavefunction is largest at the nucleus, yet the most probable radius is one Bohr radius. Recover this peak by solving for the reduced radial wavefunction u(r)=rR(r). For a normalized spherical harmonic, |u(r)|^2\,dr is the probability in a spherical shell of thickness dr, integrated over all directions.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_hydrogen_radial_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/hydrogen_radial`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where is the electron in hydrogen's 1s state?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Predict the first three resonant frequencies of a 65 cm string. A fixed string has a node at each end and frequencies in the ratio 1 : 2 : 3. How closely do the modes of a finite grid follow that pattern?">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_1d/images/thumb/sphx_glr_vibrating_string_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_1d/vibrating_string`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Predict the harmonics of a fixed string</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Modes on a plane
+~~~~~~~~~~~~~~~~
+
+Compare nodal patterns for a circular potential. Choose an edge and compare
+even and odd reflection there to see how parity shapes the computed modes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the bottom edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the bottom edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the bottom edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the bottom edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Place a circular step inside a square domain and solve for four modes near the interior potential. Compare their nodal patterns across the disk.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_4_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Modes of a circular step potential</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the right edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_5_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_5`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the right edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_6_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_6`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the top edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_8_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the top edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the top edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_examples_7_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/examples_7`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the top edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the left edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the left edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the left edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the left edge</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Fields, diffusion and accuracy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use sparse operators to predict cooling, measure a local slope, test
+convergence under refinement, or filter spatial noise.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Watch two temperature patterns decay on a copper plate with its edges held at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution lets us measure the error of the spatial discretization at each snapshot.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_cooling_plate_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/cooling_plate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How fast does a rectangular plate cool?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Differentiate one wavelength of a sine wave, then halve the spacing three times. Compare the maximum interior error of second- and fourth-order stencils against the exact slope.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_derivative_convergence_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/derivative_convergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much accuracy does a finer grid buy?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where is a smooth spot steepest, and which way is uphill? Compute its two partial derivatives separately. The narrow direction has the larger peak slope, and the gradient vanishes at the center.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_gradient_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/gradient`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the steepest slopes of an elliptical Gaussian</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A long conducting enclosure has a rectangular cross section and grounded walls. A charge density uniform along its length produces a two-dimensional potential. Solve Poisson&#x27;s equation -\nabla^2 V=\rho/\epsilon_0 in the cross section, then check the voltage against an exact solution.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_grounded_enclosure_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/grounded_enclosure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the voltage inside a grounded enclosure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A sparse elliptic solve turns white noise into a spatially correlated field. Use one seeded noise realization for all three panels so that changes in texture come from the filter length alone.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_plot_WM_field_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/plot_WM_field`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Smooth the same random field at three length scales</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a spherically symmetric potential, a bound state separates into a radial factor and a spherical harmonic, \psi=R(r)Y_\ell^m(\theta,\phi). Use the 3D finite-difference Laplacian to find the p_z state of the isotropic harmonic oscillator. In oscillator units (length in \sqrt{\hbar/(m\omega)}, energy in \hbar\omega), its Hamiltonian and exact solution are">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_spherical_harmonic_3d_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/spherical_harmonic_3d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find a spherical harmonic in a radial potential</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Inside a sparse stencil
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Map a row of the Laplacian back onto the grid, then compare the sparse
+weights for zero exterior values and reflected samples.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="On a square grid the second-order Laplacian couples each interior sample to its four nearest neighbors. Plot its matrix entries to see how those neighbors become five bands when the grid is flattened into a vector.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_0_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_0`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect the sparse pattern of a five-point stencil</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which samples determine the curvature at one point? Reshape a single row of the sparse Laplacian onto the grid. The interior row reaches two points in each direction, while the corner row omits neighbors outside the domain.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_1_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_1`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read a fourth-order Laplacian one row at a time</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Plot the fourth-order Laplacian with even reflection on the left. Reflected stencil contributions change the weights near that edge.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_2_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_2`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect the weights at an even reflection plane</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Plot the fourth-order Laplacian with odd reflection on the left. Reflected stencil contributions change the weights near that edge.">
+
+.. only:: html
+
+  .. image:: /gallery/triplets/images/thumb/sphx_glr_plot_triplets_3_thumb.png
+    :alt:
+
+  :doc:`/gallery/triplets/plot_triplets_3`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Inspect the weights at an odd reflection plane</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Working with 3D fields
+~~~~~~~~~~~~~~~~~~~~~~
+
+Read a single row of a volume operator, recover directional gradients in a
+tilted spot, and follow heat flow through a block with reflecting faces.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which six samples influence the curvature at a voxel? Read an interior matrix row and map its indices back to physical offsets. Unequal voxel spacings make the directional weights visibly different.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_inspect_volume_stencil_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/inspect_volume_stencil`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Read the seven-point Laplacian in physical space</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Insulate all six faces of a block initially warmer near one corner. Diffusion smooths the temperature differences while preserving the mean. Compare the sparse time evolution with a closed-form solution.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_insulated_block_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/insulated_block`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Track heat redistribution in an insulated block</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The d_{xy} orbital of an isotropic harmonic oscillator changes sign across both the x = 0 and y = 0 planes. Select that symmetry on a Cartesian grid and compare the result with \psi\propto xy\exp(-r^2/2). Its angular factor xy/r^2 is a real combination of the \ell=2,\ m=\pm2 spherical harmonics.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_oscillator_dxy_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/oscillator_dxy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Resolve the four lobes of a d orbital</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A Gaussian spot tilts toward increasing x as z increases. Even in the central xy slice, its z derivative changes sign. Recover all three gradient components and compare them with the derivatives of the continuous field.">
+
+.. only:: html
+
+  .. image:: /gallery/volumes/images/thumb/sphx_glr_tilted_spot_gradient_thumb.png
+    :alt:
+
+  :doc:`/gallery/volumes/tilted_spot_gradient`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Measure the gradient of a tilted 3D spot</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /gallery//eigenmodes_1d/index.rst
+   /gallery//eigenmodes_2d/index.rst
+   /gallery//extras/index.rst
+   /gallery//triplets/index.rst
+   /gallery//volumes/index.rst
+
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_
