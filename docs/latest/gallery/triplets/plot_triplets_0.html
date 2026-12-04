@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inspect the sparse pattern of a five-point stencil &#8212; PyFinitDiff 2.4.2 documentation</title>
+    <title>Inspect the sparse pattern of a five-point stencil &#8212; PyFinitDiff 2.4.3 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=b723c947" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=1ff57d75" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=aadfb7dd" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b84a6cd4"></script>
+    <script src="../../_static/documentation_options.js?v=110a18b2"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.4.2" />
+  <meta name="docsearch:version" content="2.4.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,11 +137,9 @@
     
     
     
-    <img src="../../_static/icon.png" class="logo__image only-dark" alt=""/>
-    <img src="../../_static/icon.png" class="logo__image only-light pst-js-only" alt=""/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark" alt="PyFinitDiff home"/>
+    <img src="../../_static/logo.svg" class="logo__image only-light pst-js-only" alt="PyFinitDiff home"/>
   
-  
-    <p class="title logo__title">PyFinitDiff</p>
   
 </a></div>
     
@@ -575,16 +573,56 @@ to download the full example code.</p>
 <section class="sphx-glr-example-title" id="inspect-the-sparse-pattern-of-a-five-point-stencil">
 <span id="sphx-glr-gallery-triplets-plot-triplets-0-py"></span><h1>Inspect the sparse pattern of a five-point stencil<a class="headerlink" href="#inspect-the-sparse-pattern-of-a-five-point-stencil" title="Link to this heading">#</a></h1>
 <p>On a square grid the second-order Laplacian couples each interior sample
-to its four nearest neighbors. Plot its matrix entries to see how those
-neighbors become five bands when the grid is flattened into a vector.</p>
-<img src="../../_images/sphx_glr_plot_triplets_0_001.png" srcset="../../_images/sphx_glr_plot_triplets_0_001.png" alt="Finite-difference coefficients" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="w">
+to its four nearest neighbors. The five stencil weights become five
+bands of nonzero entries when the grid is flattened into a vector.</p>
+<img src="../../_images/sphx_glr_plot_triplets_0_001.png" srcset="../../_images/sphx_glr_plot_triplets_0_001.png" alt="Five-point stencil, Sparse Laplacian" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">laplacian</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">n_x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">n_y</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">derivative</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">n_x</span> <span class="o">=</span> <span class="n">n_y</span> <span class="o">=</span> <span class="mi">9</span><span class="w">
+</span><span class="n">laplacian</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">n_x</span><span class="o">=</span><span class="n">n_x</span><span class="p">,</span> <span class="n">n_y</span><span class="o">=</span><span class="n">n_y</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">derivative</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">to_scipy_sparse</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">center</span> <span class="o">=</span> <span class="n">n_y</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_x</span> <span class="o">+</span> <span class="n">n_x</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="w">
+</span><span class="n">stencil</span> <span class="o">=</span> <span class="n">laplacian</span><span class="o">.</span><span class="n">getrow</span><span class="p">(</span><span class="n">center</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">n_y</span><span class="p">,</span> <span class="n">n_x</span><span class="p">)</span><span class="w">
+</span><span class="n">neighbor_y</span><span class="p">,</span> <span class="n">neighbor_x</span> <span class="o">=</span> <span class="n">stencil</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix_rows</span><span class="p">,</span> <span class="n">matrix_columns</span> <span class="o">=</span> <span class="n">laplacian</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_array_equal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">stencil</span><span class="p">[</span><span class="n">neighbor_y</span><span class="p">,</span> <span class="n">neighbor_x</span><span class="p">]</span><span class="p">)</span><span class="p">,</span> <span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="w">
+</span><span class="n">figure</span><span class="p">,</span> <span class="p">(</span><span class="n">grid_axis</span><span class="p">,</span> <span class="n">matrix_axis</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.6</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">constrained</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">grid_y</span><span class="p">,</span> <span class="n">grid_x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">indices</span><span class="p">(</span><span class="n">stencil</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span><span class="n">grid_axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">grid_x</span><span class="p">,</span> <span class="n">grid_y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#dbe4ef</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">17</span><span class="p">)</span><span class="w">
+</span><span class="n">grid_axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">neighbor_x</span><span class="p">,</span> <span class="n">neighbor_y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#006fc7</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="w">
+</span><span class="n">grid_axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">n_x</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n_y</span> <span class="o">/</span><span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#101d46</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">250</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">neighbor_y</span><span class="p">,</span> <span class="n">neighbor_x</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">grid_axis</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">stencil</span><span class="p">[</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">]</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">center</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span><span class="n">grid_axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="w">
+</span>    <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Five-point stencil</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">x index</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">y index</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">n_x</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">n_y</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">yticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-property reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.triplet" title="PyFinitDiff.finite_difference_2D.FiniteDifference.triplet"><span class="n">laplacian</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix_axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">matrix_columns</span><span class="p">,</span> <span class="n">matrix_rows</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#006fc7</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">linewidths</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix_axis</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">laplacian</span><span class="o">.</span><span class="n">getrow</span><span class="p">(</span><span class="n">center</span><span class="p">)</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">neighbor_x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">center</span><span class="p">)</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">#101d46</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span><span class="w">
+</span><span class="n">matrix_axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="w">
+</span>    <span class="n">aspect</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">equal</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Sparse Laplacian</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Column</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Row</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xlim</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="n">laplacian</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">ylim</span><span class="o">=</span><span class="p">(</span><span class="n">laplacian</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">laplacian</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span>    <span class="n">yticks</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">laplacian</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="n">grid_axis</span><span class="p">,</span> <span class="n">matrix_axis</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="n">axis</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">top</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">right</span><span class="s2">&quot;</span><span class="p">]</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.102 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.058 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-triplets-plot-triplets-0-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/0d1a6b13a7f6e642149332fd576081d2/plot_triplets_0.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_triplets_0.ipynb</span></code></a></p>
@@ -618,7 +656,7 @@ neighbors become five bands when the grid is flattened into a vector.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.2/docs/source/gallery/triplets/plot_triplets_0.rst">
+    <a href="https://github.com/MartinPdeS/PyFinitDiff/edit/v2.4.3/docs/source/gallery/triplets/plot_triplets_0.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

@@ -120,7 +120,7 @@ z-derivative map. Positive values indicate a rise in amplitude with z.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.283 seconds)
+   **Total running time of the script:** (0 minutes 0.133 seconds)
 
 
 .. _sphx_glr_download_gallery_volumes_tilted_spot_gradient.py:

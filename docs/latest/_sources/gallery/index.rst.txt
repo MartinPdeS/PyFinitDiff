@@ -494,7 +494,7 @@ weights for zero exterior values and reflected samples.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="On a square grid the second-order Laplacian couples each interior sample to its four nearest neighbors. Plot its matrix entries to see how those neighbors become five bands when the grid is flattened into a vector.">
+    <div class="sphx-glr-thumbcontainer" tooltip="On a square grid the second-order Laplacian couples each interior sample to its four nearest neighbors. The five stencil weights become five bands of nonzero entries when the grid is flattened into a vector.">
 
 .. only:: html
 

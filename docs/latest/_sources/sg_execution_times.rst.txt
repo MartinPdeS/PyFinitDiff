@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:11.993** total execution time for 29 files **from all galleries**:
+**00:05.739** total execution time for 29 files **from all galleries**:
 
 .. container::
 
@@ -33,89 +33,89 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extras_spherical_harmonic_3d.py` (``../examples/extras/spherical_harmonic_3d.py``)
-     - 00:00.910
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_symmetric_modes.py` (``../examples/eigenmodes_2d/bottom_symmetric_modes.py``)
-     - 00:00.706
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_5.py` (``../examples/eigenmodes_2d/example_5.py``)
-     - 00:00.659
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_examples_7.py` (``../examples/eigenmodes_2d/examples_7.py``)
-     - 00:00.655
+     - 00:00.483
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_antisymmetric_modes.py` (``../examples/eigenmodes_2d/left_antisymmetric_modes.py``)
-     - 00:00.651
+     - 00:00.323
      - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_antisymmetric_modes.py` (``../examples/eigenmodes_2d/bottom_antisymmetric_modes.py``)
-     - 00:00.648
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_examples_7.py` (``../examples/eigenmodes_2d/examples_7.py``)
+     - 00:00.321
      - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_symmetric_modes.py` (``../examples/eigenmodes_2d/left_symmetric_modes.py``)
-     - 00:00.645
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_5.py` (``../examples/eigenmodes_2d/example_5.py``)
+     - 00:00.321
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_6.py` (``../examples/eigenmodes_2d/example_6.py``)
-     - 00:00.641
+     - 00:00.321
      - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_4.py` (``../examples/eigenmodes_2d/example_4.py``)
-     - 00:00.551
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_symmetric_modes.py` (``../examples/eigenmodes_2d/bottom_symmetric_modes.py``)
+     - 00:00.320
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_left_symmetric_modes.py` (``../examples/eigenmodes_2d/left_symmetric_modes.py``)
+     - 00:00.320
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_bottom_antisymmetric_modes.py` (``../examples/eigenmodes_2d/bottom_antisymmetric_modes.py``)
+     - 00:00.272
      - 0.0
    * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_0.py` (``../examples/eigenmodes_1d/example_0.py``)
-     - 00:00.531
+     - 00:00.264
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_4.py` (``../examples/eigenmodes_2d/example_4.py``)
+     - 00:00.251
      - 0.0
    * - :ref:`sphx_glr_gallery_volumes_insulated_block.py` (``../examples/volumes/insulated_block.py``)
-     - 00:00.524
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_cooling_plate.py` (``../examples/extras/cooling_plate.py``)
-     - 00:00.435
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_8.py` (``../examples/eigenmodes_2d/example_8.py``)
-     - 00:00.404
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_gradient.py` (``../examples/extras/gradient.py``)
-     - 00:00.375
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_plot_WM_field.py` (``../examples/extras/plot_WM_field.py``)
-     - 00:00.367
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_1d_hydrogen_radial.py` (``../examples/eigenmodes_1d/hydrogen_radial.py``)
-     - 00:00.324
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_1d_vibrating_string.py` (``../examples/eigenmodes_1d/vibrating_string.py``)
-     - 00:00.295
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_3.py` (``../examples/eigenmodes_1d/example_3.py``)
-     - 00:00.289
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_1.py` (``../examples/eigenmodes_1d/example_1.py``)
-     - 00:00.285
-     - 0.0
-   * - :ref:`sphx_glr_gallery_volumes_tilted_spot_gradient.py` (``../examples/volumes/tilted_spot_gradient.py``)
-     - 00:00.283
-     - 0.0
-   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_2.py` (``../examples/eigenmodes_1d/example_2.py``)
-     - 00:00.283
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_derivative_convergence.py` (``../examples/extras/derivative_convergence.py``)
-     - 00:00.265
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_grounded_enclosure.py` (``../examples/extras/grounded_enclosure.py``)
-     - 00:00.259
-     - 0.0
-   * - :ref:`sphx_glr_gallery_triplets_plot_triplets_1.py` (``../examples/triplets/plot_triplets_1.py``)
-     - 00:00.247
-     - 0.0
-   * - :ref:`sphx_glr_gallery_volumes_oscillator_dxy.py` (``../examples/volumes/oscillator_dxy.py``)
      - 00:00.246
      - 0.0
+   * - :ref:`sphx_glr_gallery_extras_cooling_plate.py` (``../examples/extras/cooling_plate.py``)
+     - 00:00.197
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_2d_example_8.py` (``../examples/eigenmodes_2d/example_8.py``)
+     - 00:00.195
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_plot_WM_field.py` (``../examples/extras/plot_WM_field.py``)
+     - 00:00.177
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_gradient.py` (``../examples/extras/gradient.py``)
+     - 00:00.177
+     - 0.0
+   * - :ref:`sphx_glr_gallery_volumes_oscillator_dxy.py` (``../examples/volumes/oscillator_dxy.py``)
+     - 00:00.166
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_1d_hydrogen_radial.py` (``../examples/eigenmodes_1d/hydrogen_radial.py``)
+     - 00:00.162
+     - 0.0
+   * - :ref:`sphx_glr_gallery_volumes_tilted_spot_gradient.py` (``../examples/volumes/tilted_spot_gradient.py``)
+     - 00:00.133
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_derivative_convergence.py` (``../examples/extras/derivative_convergence.py``)
+     - 00:00.122
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_2.py` (``../examples/eigenmodes_1d/example_2.py``)
+     - 00:00.121
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_3.py` (``../examples/eigenmodes_1d/example_3.py``)
+     - 00:00.121
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_1d_example_1.py` (``../examples/eigenmodes_1d/example_1.py``)
+     - 00:00.121
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_grounded_enclosure.py` (``../examples/extras/grounded_enclosure.py``)
+     - 00:00.120
+     - 0.0
+   * - :ref:`sphx_glr_gallery_eigenmodes_1d_vibrating_string.py` (``../examples/eigenmodes_1d/vibrating_string.py``)
+     - 00:00.118
+     - 0.0
+   * - :ref:`sphx_glr_gallery_triplets_plot_triplets_1.py` (``../examples/triplets/plot_triplets_1.py``)
+     - 00:00.113
+     - 0.0
    * - :ref:`sphx_glr_gallery_volumes_inspect_volume_stencil.py` (``../examples/volumes/inspect_volume_stencil.py``)
-     - 00:00.226
+     - 00:00.106
      - 0.0
    * - :ref:`sphx_glr_gallery_triplets_plot_triplets_0.py` (``../examples/triplets/plot_triplets_0.py``)
-     - 00:00.102
-     - 0.0
-   * - :ref:`sphx_glr_gallery_triplets_plot_triplets_3.py` (``../examples/triplets/plot_triplets_3.py``)
-     - 00:00.095
+     - 00:00.058
      - 0.0
    * - :ref:`sphx_glr_gallery_triplets_plot_triplets_2.py` (``../examples/triplets/plot_triplets_2.py``)
-     - 00:00.094
+     - 00:00.046
+     - 0.0
+   * - :ref:`sphx_glr_gallery_triplets_plot_triplets_3.py` (``../examples/triplets/plot_triplets_3.py``)
+     - 00:00.046
      - 0.0
