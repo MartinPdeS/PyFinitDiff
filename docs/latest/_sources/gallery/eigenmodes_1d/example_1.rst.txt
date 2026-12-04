@@ -119,7 +119,7 @@ eigenvector represents the same mode.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.142 seconds)
+   **Total running time of the script:** (0 minutes 0.141 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_1d_example_1.py:

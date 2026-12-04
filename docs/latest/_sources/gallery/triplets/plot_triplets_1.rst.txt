@@ -64,7 +64,7 @@ each direction, while the corner row omits neighbors outside the domain.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.139 seconds)
+   **Total running time of the script:** (0 minutes 0.131 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_1.py:

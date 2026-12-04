@@ -1,0 +1,195 @@
+
+
+.. _sphx_glr_gallery_eigenmodes_2d:
+
+Modes on a plane
+~~~~~~~~~~~~~~~~
+
+Compare nodal patterns for a circular potential. Choose an edge and compare
+even and odd reflection there to see how parity shapes the computed modes.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the bottom edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the bottom edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the bottom edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_bottom_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/bottom_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the bottom edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Place a circular step inside a square domain and solve for four modes near the interior potential. Compare their nodal patterns across the disk.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_4_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_4`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Modes of a circular step potential</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the right edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_5_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_5`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the right edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_6_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_6`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the right edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the top edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_example_8_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/example_8`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the top edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the top edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_examples_7_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/examples_7`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the top edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with odd reflection at the left edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_antisymmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_antisymmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Odd reflection at the left edge</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compute four modes of a circular step potential with even reflection at the left edge. Inspect how each mode approaches the reflection plane.">
+
+.. only:: html
+
+  .. image:: /gallery/eigenmodes_2d/images/thumb/sphx_glr_left_symmetric_modes_thumb.png
+    :alt:
+
+  :doc:`/gallery/eigenmodes_2d/left_symmetric_modes`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Even reflection at the left edge</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/eigenmodes_2d/bottom_antisymmetric_modes
+   /gallery/eigenmodes_2d/bottom_symmetric_modes
+   /gallery/eigenmodes_2d/example_4
+   /gallery/eigenmodes_2d/example_5
+   /gallery/eigenmodes_2d/example_6
+   /gallery/eigenmodes_2d/example_8
+   /gallery/eigenmodes_2d/examples_7
+   /gallery/eigenmodes_2d/left_antisymmetric_modes
+   /gallery/eigenmodes_2d/left_symmetric_modes
+
