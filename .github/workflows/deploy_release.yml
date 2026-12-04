@@ -16,7 +16,7 @@ jobs:
     uses: MartinPdeS/MPSActions/.github/workflows/publish_release.yml@v2
     with:
       release_validation_command: |
-        python -m pip install "martinpdes-maintenance==0.2.4"
+        python -m pip install "martinpdes-maintenance"
         python -m martinpdes_maintenance.cli check --version "${GITHUB_REF_NAME}"
       documentation: true
       documentation_package_name: PyFinitDiff

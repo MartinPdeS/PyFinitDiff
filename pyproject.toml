@@ -41,13 +41,13 @@ Repository = "https://github.com/MartinPdeS/PyFinitDiff.git"
 include = ["PyFinitDiff", "PyFinitDiff.*"]
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.4"]
-dev = ["martinpdes-maintenance[quality]==0.2.4", "twine>=6,<7", "flake8==7.3.0"]
-testing = ["martinpdes-maintenance[testing]==0.2.4"]
-documentation = ["MartinPdeS-docs==0.6.1"]
+release = ["martinpdes-maintenance"]
+dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
+testing = ["martinpdes-maintenance[testing]"]
+documentation = ["MartinPdeS-docs"]
 
 [dependency-groups]
-readme = ["martinpdes-maintenance==0.2.4"]
+readme = ["martinpdes-maintenance"]
 
 [tool.mps-maintenance]
 version-file = "PyFinitDiff/_version.py"
