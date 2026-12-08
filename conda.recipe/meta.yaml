@@ -20,7 +20,7 @@ requirements:
     - python >=3.10
     - pydantic >=2,<3
     - scipy >=1.14
-    - martinpdes::mpsplots
+    - matplotlib-base
     - tabulate
     - numpy
 

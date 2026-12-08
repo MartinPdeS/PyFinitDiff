@@ -28,7 +28,7 @@ dependencies = [
     "scipy >=1.14",
     "pydantic>=2,<3",
     "numpy",
-    "MPSPlots",
+    "matplotlib",
     "tabulate"
 ]
 
