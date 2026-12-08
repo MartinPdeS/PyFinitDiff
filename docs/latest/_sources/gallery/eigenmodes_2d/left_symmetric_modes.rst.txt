@@ -139,7 +139,7 @@ amplitude of each panel is one. Columns follow x, rows follow y.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.381 seconds)
+   **Total running time of the script:** (0 minutes 0.529 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_2d_left_symmetric_modes.py:

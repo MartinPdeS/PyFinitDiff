@@ -1,5 +1,16 @@
-PyFinitDiff
-===========
+.. title:: PyFinitDiff
+
+.. image:: _static/logo.svg
+   :alt: PyFinitDiff — Sparse finite-difference matrices
+   :align: center
+   :width: 520px
+   :class: only-light
+
+.. image:: _static/logo-dark.svg
+   :alt: PyFinitDiff — Sparse finite-difference matrices
+   :align: center
+   :width: 520px
+   :class: only-dark
 
 Construct sparse finite-difference matrices on one-, two-, and three-dimensional Cartesian grids.
 Choose the derivative order, grid spacing, stencil accuracy, and boundary

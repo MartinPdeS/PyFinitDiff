@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:01.524** total execution time for 6 files **from gallery/extras**:
+**00:02.052** total execution time for 6 files **from gallery/extras**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_extras_spherical_harmonic_3d.py` (``spherical_harmonic_3d.py``)
-     - 00:00.562
+     - 00:00.733
      - 0.0
    * - :ref:`sphx_glr_gallery_extras_cooling_plate.py` (``cooling_plate.py``)
-     - 00:00.238
-     - 0.0
-   * - :ref:`sphx_glr_gallery_extras_plot_WM_field.py` (``plot_WM_field.py``)
-     - 00:00.216
+     - 00:00.322
      - 0.0
    * - :ref:`sphx_glr_gallery_extras_gradient.py` (``gradient.py``)
-     - 00:00.211
+     - 00:00.304
      - 0.0
-   * - :ref:`sphx_glr_gallery_extras_derivative_convergence.py` (``derivative_convergence.py``)
-     - 00:00.154
+   * - :ref:`sphx_glr_gallery_extras_plot_WM_field.py` (``plot_WM_field.py``)
+     - 00:00.295
      - 0.0
    * - :ref:`sphx_glr_gallery_extras_grounded_enclosure.py` (``grounded_enclosure.py``)
-     - 00:00.144
+     - 00:00.204
+     - 0.0
+   * - :ref:`sphx_glr_gallery_extras_derivative_convergence.py` (``derivative_convergence.py``)
+     - 00:00.195
      - 0.0
