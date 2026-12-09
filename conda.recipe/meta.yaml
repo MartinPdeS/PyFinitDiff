@@ -28,7 +28,7 @@ test:
   imports:
     - PyFinitDiff
   requires:
-    - martinpdes::martinpdes-maintenance-testing 0.2.4
+    - martinpdes::martinpdes-maintenance-testing
   commands:
     - python -m pytest --import-mode=importlib --config-file=pytest.ini tests
   source_files:
