@@ -48,7 +48,7 @@ Hold the physical wavelength fixed. Use the same interior interval for
 both stencils at each resolution, excluding the two outer samples on each
 side so that one-sided boundary formulas do not enter the comparison.
 
-.. GENERATED FROM PYTHON SOURCE LINES 19-42
+.. GENERATED FROM PYTHON SOURCE LINES 19-25
 
 .. code-block:: Python
 
@@ -57,6 +57,18 @@ side so that one-sided boundary formulas do not enter the comparison.
     intervals = np.array([16, 32, 64, 128])
     spacings = wavelength / intervals
     boundaries = Boundaries(left=BoundaryValue.NONE, right=BoundaryValue.NONE)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 26-44
+
+.. code-block:: Python
+
     figure, axis = plt.subplots(figsize=(7, 4.5), layout="constrained")
     for accuracy in (2, 4):
         errors = []
@@ -97,7 +109,7 @@ side so that one-sided boundary formulas do not enter the comparison.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.283 seconds)
+   **Total running time of the script:** (0 minutes 0.268 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_derivative_convergence.py:

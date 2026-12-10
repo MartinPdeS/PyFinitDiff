@@ -46,6 +46,7 @@ eigenvalues, modes = linalg.eigs(
 order = np.argsort(np.abs(eigenvalues - 1.4444))
 np.testing.assert_allclose(operator @ modes, modes * eigenvalues, atol=1e-8)
 
+# %%
 figure, axes = plt.subplots(2, 2, figsize=(8, 5), sharex=True, sharey=True, layout="constrained")
 for axis, index in zip(axes.flat, order):
     mode = modes[:, index].real

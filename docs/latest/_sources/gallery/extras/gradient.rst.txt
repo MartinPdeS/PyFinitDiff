@@ -71,13 +71,24 @@ Columns measure x and rows measure y. The spot has unit peak amplitude.
 Compare with the exact partial derivatives inside the centered-stencil
 region. The two outer layers use the prescribed exterior values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-45
+.. GENERATED FROM PYTHON SOURCE LINES 29-33
 
 .. code-block:: Python
 
     interior = np.s_[2:-2, 2:-2]
     np.testing.assert_allclose(slope_x[interior], (-grid_x * spot / sigma_x**2)[interior], atol=1e-4)
     np.testing.assert_allclose(slope_y[interior], (-grid_y * spot / sigma_y**2)[interior], atol=1e-4)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 34-46
+
+.. code-block:: Python
 
     figure, axes = plt.subplots(1, 2, figsize=(8, 5), sharey=True, layout="constrained")
     intensity = axes[0].pcolormesh(x, y, spot, cmap="viridis")
@@ -106,7 +117,7 @@ region. The two outer layers use the prescribed exterior values.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.389 seconds)
+   **Total running time of the script:** (0 minutes 0.375 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_gradient.py:

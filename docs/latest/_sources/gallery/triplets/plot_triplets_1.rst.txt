@@ -25,18 +25,7 @@ Which samples determine the curvature at one point? Reshape a single row of
 the sparse Laplacian onto the grid. The interior row reaches two points in
 each direction, while the corner row omits neighbors outside the domain.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-29
-
-
-
-.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_1_001.png
-   :alt: Row 3, column 4 · 9 weights, Row 0, column 0 · 5 weights
-   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_1_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 9-19
 
 .. code-block:: Python
 
@@ -49,6 +38,18 @@ each direction, while the corner row omits neighbors outside the domain.
     operator = FiniteDifference(
         n_x=n_x, n_y=n_y, dx=1, dy=1, derivative=2, accuracy=4, boundaries=Boundaries()
     ).triplet.to_scipy_sparse().tocsr()
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 20-31
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
     for axis, (row, column) in zip(axes, [(3, 4), (0, 0)]):
         weights = operator.getrow(row * n_x + column).toarray().reshape(n_y, n_x)
@@ -62,9 +63,20 @@ each direction, while the corner row omits neighbors outside the domain.
     plt.show()
 
 
+
+.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_1_001.png
+   :alt: Row 3, column 4 · 9 weights, Row 0, column 0 · 5 weights
+   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_1_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.256 seconds)
+   **Total running time of the script:** (0 minutes 0.248 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_1.py:

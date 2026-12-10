@@ -56,6 +56,8 @@ quadrant /= quadrant.max()
 upper = np.concatenate((-quadrant[:, ::-1], np.zeros_like(quadrant[:, :1]), quadrant), axis=1)
 section = np.concatenate((-upper[::-1], np.zeros_like(upper[:1]), upper))
 coordinate = np.concatenate((-positive[::-1], [0.0], positive))
+
+# %%
 figure, axis = plt.subplots(figsize=(5.4, 4.2), layout="constrained")
 image = axis.pcolormesh(coordinate, coordinate, section, cmap="RdBu_r", vmin=-1, vmax=1)
 axis.set(aspect="equal", xlabel="x (oscillator lengths)", ylabel="y (oscillator lengths)", title=r"$d_{xy}$ wavefunction at $z=0$")

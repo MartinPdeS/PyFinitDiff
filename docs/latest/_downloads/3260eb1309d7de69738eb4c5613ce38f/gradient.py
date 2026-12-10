@@ -30,6 +30,7 @@ interior = np.s_[2:-2, 2:-2]
 np.testing.assert_allclose(slope_x[interior], (-grid_x * spot / sigma_x**2)[interior], atol=1e-4)
 np.testing.assert_allclose(slope_y[interior], (-grid_y * spot / sigma_y**2)[interior], atol=1e-4)
 
+# %%
 figure, axes = plt.subplots(1, 2, figsize=(8, 5), sharey=True, layout="constrained")
 intensity = axes[0].pcolormesh(x, y, spot, cmap="viridis")
 figure.colorbar(intensity, ax=axes[0], label="Relative amplitude")

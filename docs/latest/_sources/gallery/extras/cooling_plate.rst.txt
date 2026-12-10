@@ -78,7 +78,7 @@ Both patterns vanish at the four edges. Their continuum decay rates are
 diffusivity times the squared spatial wave number. Applying the exponential
 of the sparse operator evolves the discrete model directly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-58
+.. GENERATED FROM PYTHON SOURCE LINES 36-45
 
 .. code-block:: Python
 
@@ -90,6 +90,17 @@ of the sparse operator evolves the discrete model directly.
     snapshots = expm_multiply(
         diffusivity * laplacian, (broad + narrow).ravel(), start=0, stop=6, num=len(times)
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 46-59
+
+.. code-block:: Python
 
     figure, axes = plt.subplots(2, 2, figsize=(8, 5.5), sharex=True, sharey=True, layout="constrained")
     for axis, time, values in zip(axes.flat, times, snapshots):
@@ -119,7 +130,7 @@ of the sparse operator evolves the discrete model directly.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.444 seconds)
+   **Total running time of the script:** (0 minutes 0.433 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_cooling_plate.py:

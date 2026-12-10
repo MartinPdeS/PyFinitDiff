@@ -42,6 +42,7 @@ snapshots = expm_multiply(
     diffusivity * laplacian, (broad + narrow).ravel(), start=0, stop=6, num=len(times)
 )
 
+# %%
 figure, axes = plt.subplots(2, 2, figsize=(8, 5.5), sharex=True, sharey=True, layout="constrained")
 for axis, time, values in zip(axes.flat, times, snapshots):
     temperature = values.reshape(n_y, n_x)

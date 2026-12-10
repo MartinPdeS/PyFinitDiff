@@ -53,6 +53,8 @@ for computed, exact in zip(partials, reference):
 # The arrows show the in-plane gradient on the same slice as the signed
 # z-derivative map. Positive values indicate a rise in amplitude with z.
 middle = len(z) // 2
+
+# %%
 figure, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
 image = axes[0].pcolormesh(x, y, field[middle], cmap="viridis")
 axes[0].quiver(

@@ -65,6 +65,8 @@ for coordinates in (x, y, z):
     weight[[0, -1]] = 0.5
     weights.append(weight)
 volume_weights = weights[2][:, None, None] * weights[1][:, None] * weights[0]
+
+# %%
 figure, axes = plt.subplots(
     2, 2, figsize=(8, 5), sharex=True, sharey=True, layout="constrained"
 )

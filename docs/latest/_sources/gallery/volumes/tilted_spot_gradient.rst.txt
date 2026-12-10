@@ -84,11 +84,23 @@ components and compare them with the derivatives of the continuous field.
 The arrows show the in-plane gradient on the same slice as the signed
 z-derivative map. Positive values indicate a rise in amplitude with z.
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-72
+.. GENERATED FROM PYTHON SOURCE LINES 55-57
 
 .. code-block:: Python
 
     middle = len(z) // 2
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 58-74
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
     image = axes[0].pcolormesh(x, y, field[middle], cmap="viridis")
     axes[0].quiver(
@@ -120,7 +132,7 @@ z-derivative map. Positive values indicate a rise in amplitude with z.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.298 seconds)
+   **Total running time of the script:** (0 minutes 0.283 seconds)
 
 
 .. _sphx_glr_download_gallery_volumes_tilted_spot_gradient.py:

@@ -21,6 +21,7 @@ neighbor_y, neighbor_x = stencil.nonzero()
 matrix_rows, matrix_columns = laplacian.nonzero()
 np.testing.assert_array_equal(np.sort(stencil[neighbor_y, neighbor_x]), [-4, 1, 1, 1, 1])
 
+# %%
 figure, (grid_axis, matrix_axis) = plt.subplots(1, 2, figsize=(7.6, 3.6), layout="constrained")
 grid_y, grid_x = np.indices(stencil.shape)
 grid_axis.scatter(grid_x, grid_y, color="#dbe4ef", s=17)

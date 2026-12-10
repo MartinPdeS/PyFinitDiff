@@ -25,18 +25,7 @@ On a square grid the second-order Laplacian couples each interior sample
 to its four nearest neighbors. The five stencil weights become five
 bands of nonzero entries when the grid is flattened into a vector.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-56
-
-
-
-.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
-   :alt: Five-point stencil, Sparse Laplacian
-   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 9-24
 
 .. code-block:: Python
 
@@ -54,6 +43,17 @@ bands of nonzero entries when the grid is flattened into a vector.
     neighbor_y, neighbor_x = stencil.nonzero()
     matrix_rows, matrix_columns = laplacian.nonzero()
     np.testing.assert_array_equal(np.sort(stencil[neighbor_y, neighbor_x]), [-4, 1, 1, 1, 1])
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 25-57
+
+.. code-block:: Python
 
     figure, (grid_axis, matrix_axis) = plt.subplots(1, 2, figsize=(7.6, 3.6), layout="constrained")
     grid_y, grid_x = np.indices(stencil.shape)
@@ -89,9 +89,20 @@ bands of nonzero entries when the grid is flattened into a vector.
     plt.show()
 
 
+
+.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
+   :alt: Five-point stencil, Sparse Laplacian
+   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.130 seconds)
+   **Total running time of the script:** (0 minutes 0.126 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_0.py:

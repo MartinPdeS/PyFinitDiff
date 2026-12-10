@@ -57,7 +57,7 @@ spacings make the directional weights visibly different.
 Each opposing pair has weight 1/h². The center cancels their sum, so a
 spatially constant field has zero interior curvature.
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-57
+.. GENERATED FROM PYTHON SOURCE LINES 28-37
 
 .. code-block:: Python
 
@@ -69,6 +69,17 @@ spatially constant field has zero interior curvature.
     assert row.nnz == 7
     np.testing.assert_allclose(row.data, expected)
     np.testing.assert_allclose(row.data.sum(), 0, atol=1e-14)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-58
+
+.. code-block:: Python
 
     figure = plt.figure(figsize=(9, 4), layout="constrained")
     spatial = figure.add_subplot(121, projection="3d")
@@ -105,7 +116,7 @@ spatially constant field has zero interior curvature.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.239 seconds)
+   **Total running time of the script:** (0 minutes 0.227 seconds)
 
 
 .. _sphx_glr_download_gallery_volumes_inspect_volume_stencil.py:

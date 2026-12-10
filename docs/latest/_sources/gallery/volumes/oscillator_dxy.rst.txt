@@ -102,7 +102,7 @@ symmetry sector is 7/2 in units of ħω (one excitation on each of x and y).
 Reconstruct the equatorial slice. A zero row and column represent the
 nodal planes exactly, with alternating signs in neighboring quadrants.
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-64
+.. GENERATED FROM PYTHON SOURCE LINES 54-60
 
 .. code-block:: Python
 
@@ -111,6 +111,18 @@ nodal planes exactly, with alternating signs in neighboring quadrants.
     upper = np.concatenate((-quadrant[:, ::-1], np.zeros_like(quadrant[:, :1]), quadrant), axis=1)
     section = np.concatenate((-upper[::-1], np.zeros_like(upper[:1]), upper))
     coordinate = np.concatenate((-positive[::-1], [0.0], positive))
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-66
+
+.. code-block:: Python
+
     figure, axis = plt.subplots(figsize=(5.4, 4.2), layout="constrained")
     image = axis.pcolormesh(coordinate, coordinate, section, cmap="RdBu_r", vmin=-1, vmax=1)
     axis.set(aspect="equal", xlabel="x (oscillator lengths)", ylabel="y (oscillator lengths)", title=r"$d_{xy}$ wavefunction at $z=0$")
@@ -131,7 +143,7 @@ nodal planes exactly, with alternating signs in neighboring quadrants.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.284 seconds)
+   **Total running time of the script:** (0 minutes 0.277 seconds)
 
 
 .. _sphx_glr_download_gallery_volumes_oscillator_dxy.py:

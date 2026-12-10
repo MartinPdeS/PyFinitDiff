@@ -77,11 +77,23 @@ For the three-point stencil the omitted endpoint contributions are zero.
 Mode amplitudes and signs are arbitrary. Scale each displacement to unit
 peak and choose its sign to match the analytical sine for the overlay.
 
-.. GENERATED FROM PYTHON SOURCE LINES 35-48
+.. GENERATED FROM PYTHON SOURCE LINES 35-37
 
 .. code-block:: Python
 
     positions = np.linspace(0, length, n_x + 2)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 38-50
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(3, 1, figsize=(7, 6), sharex=True, layout="constrained")
     for axis, harmonic, index, frequency in zip(axes, harmonics, order, frequencies):
         reference = np.sin(harmonic * np.pi * positions / length)
@@ -109,7 +121,7 @@ peak and choose its sign to match the analytical sine for the overlay.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.268 seconds)
+   **Total running time of the script:** (0 minutes 0.265 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_1d_vibrating_string.py:

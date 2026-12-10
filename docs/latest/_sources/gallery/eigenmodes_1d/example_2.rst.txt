@@ -83,7 +83,7 @@ Shift-invert selects modes near the interior potential. A seeded starting
 vector makes the example repeatable. An overall sign change of an
 eigenvector represents the same mode.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-57
+.. GENERATED FROM PYTHON SOURCE LINES 41-48
 
 .. code-block:: Python
 
@@ -93,6 +93,17 @@ eigenvector represents the same mode.
     )
     order = np.argsort(np.abs(eigenvalues - 1.4444))
     np.testing.assert_allclose(operator @ modes, modes * eigenvalues, atol=1e-8)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-58
+
+.. code-block:: Python
 
     figure, axes = plt.subplots(2, 2, figsize=(8, 5), sharex=True, sharey=True, layout="constrained")
     for axis, index in zip(axes.flat, order):
@@ -118,7 +129,7 @@ eigenvector represents the same mode.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.278 seconds)
+   **Total running time of the script:** (0 minutes 0.307 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_1d_example_2.py:
