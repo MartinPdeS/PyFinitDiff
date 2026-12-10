@@ -33,6 +33,8 @@ np.testing.assert_allclose(frequencies, exact, rtol=5e-4)
 # Mode amplitudes and signs are arbitrary. Scale each displacement to unit
 # peak and choose its sign to match the analytical sine for the overlay.
 positions = np.linspace(0, length, n_x + 2)
+
+# %%
 figure, axes = plt.subplots(3, 1, figsize=(7, 6), sharex=True, layout="constrained")
 for axis, harmonic, index, frequency in zip(axes, harmonics, order, frequencies):
     reference = np.sin(harmonic * np.pi * positions / length)

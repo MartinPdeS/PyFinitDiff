@@ -21,6 +21,8 @@ wave_number = 2 * np.pi / wavelength
 intervals = np.array([16, 32, 64, 128])
 spacings = wavelength / intervals
 boundaries = Boundaries(left=BoundaryValue.NONE, right=BoundaryValue.NONE)
+
+# %%
 figure, axis = plt.subplots(figsize=(7, 4.5), layout="constrained")
 for accuracy in (2, 4):
     errors = []

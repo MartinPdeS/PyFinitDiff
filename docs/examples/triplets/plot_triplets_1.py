@@ -15,6 +15,8 @@ n_x, n_y = 9, 7
 operator = FiniteDifference(
     n_x=n_x, n_y=n_y, dx=1, dy=1, derivative=2, accuracy=4, boundaries=Boundaries()
 ).triplet.to_scipy_sparse().tocsr()
+
+# %%
 figure, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
 for axis, (row, column) in zip(axes, [(3, 4), (0, 0)]):
     weights = operator.getrow(row * n_x + column).toarray().reshape(n_y, n_x)

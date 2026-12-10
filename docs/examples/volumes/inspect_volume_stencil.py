@@ -34,6 +34,7 @@ assert row.nnz == 7
 np.testing.assert_allclose(row.data, expected)
 np.testing.assert_allclose(row.data.sum(), 0, atol=1e-14)
 
+# %%
 figure = plt.figure(figsize=(9, 4), layout="constrained")
 spatial = figure.add_subplot(121, projection="3d")
 for point, weight in zip(positions, row.data):
