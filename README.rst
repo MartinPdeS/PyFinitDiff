@@ -1,7 +1,11 @@
 PyFinitDiff
 ===========
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/HEAD/docs/images/logo.png
+.. image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/HEAD/docs/images/logo-light.svg#gh-light-mode-only
+   :alt: PyFinitDiff logo
+   :width: 100%
+
+.. image:: https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/HEAD/docs/images/logo-dark.svg#gh-dark-mode-only
    :alt: PyFinitDiff logo
    :width: 100%
 

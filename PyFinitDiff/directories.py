@@ -25,7 +25,7 @@ version_path = root_path.joinpath('VERSION')
 
 doc_path = project_path.joinpath('docs')
 
-logo_path = doc_path.joinpath('images/logo.png')
+logo_path = doc_path.joinpath('images/logo-light.svg')
 
 doc_css_path = doc_path.joinpath('source/_static/default.css')
 

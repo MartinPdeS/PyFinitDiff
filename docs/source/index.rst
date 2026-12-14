@@ -1,12 +1,12 @@
 .. title:: PyFinitDiff
 
-.. image:: _static/logo.svg
+.. image:: ../images/logo-light.svg
    :alt: PyFinitDiff — Sparse finite-difference matrices
    :align: center
    :width: 520px
    :class: only-light
 
-.. image:: _static/logo-dark.svg
+.. image:: ../images/logo-dark.svg
    :alt: PyFinitDiff — Sparse finite-difference matrices
    :align: center
    :width: 520px
