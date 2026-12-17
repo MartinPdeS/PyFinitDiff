@@ -22,12 +22,12 @@ jobs:
       documentation_package_name: PyFinitDiff
       documentation_apt_package: xvfb jq
       pypi_package_type: pure
-      pypi_test_import: PyFinitDiff.finite_difference_1D
+      pypi_test_import: PyFinitDiff
       conda_python_versions: '["3.11"]'
       conda_os_list: '["ubuntu-latest"]'
       conda_package_name: pyfinitdiff
       conda_recipe_path: conda.recipe
-      conda_test_import: PyFinitDiff.finite_difference_1D
+      conda_test_import: PyFinitDiff
     secrets:
       PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
       ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_API_TOKEN }}

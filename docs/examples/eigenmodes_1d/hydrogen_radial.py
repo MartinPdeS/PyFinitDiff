@@ -9,11 +9,11 @@ wavefunction :math:`u(r)=rR(r)`. For a normalized spherical harmonic,
 :math:`dr`, integrated over all directions.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse import diags
 from scipy.sparse.linalg import eigsh
-from PyFinitDiff.finite_difference_1D import FiniteDifference
 
 # %%
 # In atomic units, the zero-angular-momentum Hamiltonian acting on u is
@@ -24,8 +24,8 @@ outer_radius = 20.0
 n_r = 799
 spacing = outer_radius / (n_r + 1)
 radius = spacing * np.arange(1, n_r + 1)
-curvature = FiniteDifference(n_x=n_r, dx=spacing, derivative=2, accuracy=2)
-hamiltonian = -0.5 * curvature.triplet.to_scipy_sparse().tocsr() - diags(1 / radius)
+curvature = Grid(shape=(n_r,), spacing=(spacing,), accuracy=2).laplacian()
+hamiltonian = -0.5 * curvature.to_sparse() - diags(1 / radius)
 energy, states = eigsh(hamiltonian, k=1, which="SA", v0=np.ones(n_r))
 # eigsh normalizes the sum of squares. Divide by the spacing to get a
 # density whose integral over radius is one.

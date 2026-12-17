@@ -8,10 +8,10 @@ potential. Solve Poisson's equation :math:`-\nabla^2 V=\rho/\epsilon_0`
 in the cross section, then check the voltage against an exact solution.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse.linalg import spsolve
-from PyFinitDiff.finite_difference_2D import FiniteDifference
 
 # %%
 # Choose a sinusoidal charge profile with opposite signs in the left and
@@ -28,8 +28,11 @@ exact_voltage = source / (kx**2 + ky**2)
 # %%
 # Each omitted boundary sample has zero voltage. Flatten rows of constant
 # y to match the operator's ordering, then restore the (y, x) cross section.
-operator = FiniteDifference(n_x=n_x, n_y=n_y, dx=dx, dy=dy, derivative=2, accuracy=2)
-laplacian = operator.triplet.to_scipy_sparse().tocsr()
+operator = Grid(
+    shape=(n_x, n_y),
+    spacing=(dx, dy),
+).laplacian()
+laplacian = operator.to_sparse()
 voltage = spsolve(-laplacian, source.ravel()).reshape(n_y, n_x)
 max_error = np.max(np.abs(voltage - exact_voltage))
 assert max_error < 0.001  # V

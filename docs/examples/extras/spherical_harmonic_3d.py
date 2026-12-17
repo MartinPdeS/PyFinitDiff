@@ -17,12 +17,12 @@ Hamiltonian and exact solution are
 The polar angle :math:`\theta` is measured from the positive z axis.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 from scipy.sparse import diags
 from scipy.sparse.linalg import eigsh
-from PyFinitDiff.finite_difference_3D import FiniteDifference
 
 # %%
 # The three p states have the same energy. To select the one oriented along
@@ -39,11 +39,19 @@ z = np.arange(1, half_intervals) * spacing
 # Volume axes are (z, y, x), with x varying fastest in the sparse operator.
 zz, yy, xx = np.meshgrid(z, y, x, indexing="ij", sparse=True)
 potential = (xx**2 + yy**2 + zz**2) / 2
-operator = FiniteDifference(
-    n_x=x.size, n_y=y.size, n_z=z.size, dx=spacing, dy=spacing, dz=spacing,
-    derivative=2, accuracy=2,
-)
-laplacian = operator.triplet.to_scipy_sparse().tocsr()
+operator = Grid(
+    shape=(
+        x.size,
+        y.size,
+        z.size,
+    ),
+    spacing=(
+        spacing,
+        spacing,
+        spacing,
+    ),
+).laplacian()
+laplacian = operator.to_sparse()
 hamiltonian = -0.5 * laplacian + diags(potential.ravel())
 energies, states = eigsh(hamiltonian, k=1, which="SA", v0=np.ones(potential.size))
 print(f"Computed energy: {energies[0]:.4f} ħω (exact: 2.5000 ħω)")
@@ -76,11 +84,18 @@ assert angular_error < 0.02
 figure = plt.figure(figsize=(9, 4), layout="constrained")
 slice_axis = figure.add_subplot(121)
 image = slice_axis.pcolormesh(
-    x, full_z, wavefunction[:, y.size // 2, :], cmap="RdBu_r", vmin=-1, vmax=1,
+    x,
+    full_z,
+    wavefunction[:, y.size // 2, :],
+    cmap="RdBu_r",
+    vmin=-1,
+    vmax=1,
     shading="nearest",
 )
 slice_axis.set(
-    aspect="equal", xlabel="x (oscillator lengths)", ylabel="z (oscillator lengths)",
+    aspect="equal",
+    xlabel="x (oscillator lengths)",
+    ylabel="z (oscillator lengths)",
     title="Wavefunction at y = 0",
 )
 figure.colorbar(image, ax=slice_axis, label="Relative amplitude", shrink=0.8)
@@ -88,9 +103,15 @@ figure.colorbar(image, ax=slice_axis, label="Relative amplitude", shrink=0.8)
 lobe_axis = figure.add_subplot(122, projection="3d")
 radius = np.abs(angular)
 lobe_axis.plot_surface(
-    radius * sphere_x, radius * sphere_y, radius * sphere_z,
-    facecolors=image.to_rgba(angular), shade=False, linewidth=0, antialiased=False,
-    rcount=81, ccount=81,
+    radius * sphere_x,
+    radius * sphere_y,
+    radius * sphere_z,
+    facecolors=image.to_rgba(angular),
+    shade=False,
+    linewidth=0,
+    antialiased=False,
+    rcount=81,
+    ccount=81,
 )
 lobe_axis.set(xlabel="x", ylabel="y", zlabel="z", title=r"Angular shape of $Y_1^0$")
 lobe_axis.set_box_aspect((1, 1, 2))

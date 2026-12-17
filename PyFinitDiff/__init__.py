@@ -1,9 +1,22 @@
-from PyFinitDiff.boundary_values import BoundaryValue
+"""Finite differences on tensor grids."""
 
-try:
-    from ._version import version as __version__  # noqa: F401
+from ._version import __version__
+from .boundaries import Bloch, Boundaries, BoundaryValue, Dirichlet, Neumann, Robin
+from .grid import Grid
+from .operator import Diagonal, Operator, Triplet
+from .stencil import Stencil
 
-except ImportError:
-    __version__ = "0.0.0"
-
-# -
+__all__ = [
+    "__version__",
+    "Bloch",
+    "Boundaries",
+    "BoundaryValue",
+    "Dirichlet",
+    "Neumann",
+    "Robin",
+    "Grid",
+    "Diagonal",
+    "Operator",
+    "Triplet",
+    "Stencil",
+]

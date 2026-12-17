@@ -1,66 +1,35 @@
-.. _source_code:
+API reference
+=============
 
-Source code
-===========
+.. autoclass:: PyFinitDiff.Grid
+   :members:
 
+.. autoclass:: PyFinitDiff.Stencil
+   :members:
 
-Triplet
-~~~~~~~
+.. autoclass:: PyFinitDiff.Operator
+   :members:
 
- .. autoclass:: PyFinitDiff.triplet.Triplet
-     :members:
-     :inherited-members:
-     :member-order: bysource
+.. autoclass:: PyFinitDiff.Diagonal
+   :members:
 
+.. autoclass:: PyFinitDiff.Triplet
+   :members:
 
-Diagonal
-~~~~~~~~
+.. autoclass:: PyFinitDiff.Boundaries
+   :members:
 
- .. autoclass:: PyFinitDiff.diagonal.Diagonal
-     :members:
-     :inherited-members:
-     :member-order: bysource
+.. autoclass:: PyFinitDiff.BoundaryValue
+   :members:
 
- .. autoclass:: PyFinitDiff.diagonal.ConstantDiagonal
-     :members:
-     :inherited-members:
-     :member-order: bysource
+.. autoclass:: PyFinitDiff.Dirichlet
+   :members:
 
+.. autoclass:: PyFinitDiff.Neumann
+   :members:
 
-FiniteDifference1D
-~~~~~~~~~~~~~~~~~~
+.. autoclass:: PyFinitDiff.Robin
+   :members:
 
- .. autoclass:: PyFinitDiff.finite_difference_1D.boundaries.Boundary
-     :members:
-     :inherited-members:
-     :member-order: bysource
-
- .. autoclass:: PyFinitDiff.finite_difference_1D.finite_difference.FiniteDifference
-     :members:
-     :inherited-members:
-     :member-order: bysource
-
-
-FiniteDifference2D
-~~~~~~~~~~~~~~~~~~
-
- .. autoclass:: PyFinitDiff.finite_difference_2D.boundaries.Boundary
-     :members:
-     :inherited-members:
-     :member-order: bysource
-
- .. autoclass:: PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference
-     :members:
-     :inherited-members:
-     :member-order: bysource
-
-
-Cartesian volumes
-~~~~~~~~~~~~~~~~~
-
-.. autoclass:: PyFinitDiff.finite_difference_3D.FiniteDifference
-   :members: triplet, shape, construct_triplet
-
-.. autoclass:: PyFinitDiff.finite_difference_3D.Boundaries
-
-.. autofunction:: PyFinitDiff.finite_difference_3D.get_array_derivative
+.. autoclass:: PyFinitDiff.Bloch
+   :members:

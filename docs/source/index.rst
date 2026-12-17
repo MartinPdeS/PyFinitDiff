@@ -12,7 +12,7 @@
    :width: 520px
    :class: only-dark
 
-Construct sparse finite-difference matrices on one-, two-, and three-dimensional Cartesian grids.
+Build sparse and matrix-free operators on Cartesian, cylindrical and spherical grids.
 Choose the derivative order, grid spacing, stencil accuracy, and boundary
 conditions, then apply the matrix to sampled data or use it in a numerical solver.
 
@@ -70,6 +70,7 @@ Use the matrix in a solver
 
    Start <getting_started>
    Guide <theory>
+   Validation <validation>
    Examples <gallery/index>
    API <code>
    Resources <references>

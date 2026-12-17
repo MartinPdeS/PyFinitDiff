@@ -18,10 +18,7 @@ requirements:
     - pip
   run:
     - python >=3.10
-    - pydantic >=2,<3
     - scipy >=1.14
-    - matplotlib-base
-    - tabulate
     - numpy
 
 test:
@@ -40,7 +37,7 @@ about:
   home: https://github.com/MartinPdeS/PyFinitDiff
   license: MIT
   license_file: LICENSE
-  summary: Sparse finite-difference operators on one- and two-dimensional grids.
+  summary: Sparse finite-difference operators on tensor grids.
   dev_url: https://github.com/MartinPdeS/PyFinitDiff
   doc_url: https://martinpdes.github.io/PyFinitDiff/docs/latest/
 

@@ -26,10 +26,7 @@ keywords = ["finite-difference", "solving", "linear algebra", "physics", "matrix
 
 dependencies = [
     "scipy >=1.14",
-    "pydantic>=2,<3",
-    "numpy",
-    "matplotlib",
-    "tabulate"
+    "numpy"
 ]
 
 [project.urls]
@@ -38,9 +35,12 @@ Documentation = "https://martinpdes.github.io/PyFinitDiff/"
 Repository = "https://github.com/MartinPdeS/PyFinitDiff.git"
 
 [tool.setuptools.packages.find]
+namespaces = false
 include = ["PyFinitDiff", "PyFinitDiff.*"]
 
 [project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13"]
+examples = ["matplotlib"]
 release = ["martinpdes-maintenance"]
 dev = ["martinpdes-maintenance[quality]", "twine>=6,<7"]
 testing = ["martinpdes-maintenance[testing]"]
