@@ -7,11 +7,11 @@ Use one seeded noise realization for all three panels so that changes in
 texture come from the filter length alone.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse import eye
 from scipy.sparse.linalg import spsolve
-from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 
 # %%
 # On a square grid with spacing 1 mm, solve (I − ℓ² Δ) u = noise.
@@ -19,9 +19,14 @@ from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 # controls smoothing. Zero exterior values influence the texture near the edges.
 size = 72
 spacing = 1.0  # mm
-laplacian = FiniteDifference(
-    n_x=size, n_y=size, dx=spacing, dy=spacing, derivative=2, accuracy=2, boundaries=Boundaries()
-).triplet.to_scipy_sparse().tocsc()
+laplacian = (
+    Grid(
+        shape=(size, size),
+        spacing=(spacing, spacing),
+    )
+    .laplacian()
+    .to_sparse(format="csc")
+)
 identity = eye(size**2, format="csc")
 noise = np.random.default_rng(42).standard_normal(size**2)
 
@@ -38,8 +43,12 @@ for axis, length in zip(axes, [1.0, 3.0, 7.0]):
     rms_values.append(rms)
     standardized = (field - field.mean()) / field.std()
     image = axis.imshow(
-        standardized.reshape(size, size), origin="lower", extent=(0, size, 0, size),
-        cmap="RdBu_r", vmin=-3, vmax=3,
+        standardized.reshape(size, size),
+        origin="lower",
+        extent=(0, size, 0, size),
+        cmap="RdBu_r",
+        vmin=-3,
+        vmax=3,
     )
     axis.set(title=f"ℓ = {length:g} mm   ·   RMS {rms:.2f}", xlabel="x (mm)")
 assert np.all(np.diff(rms_values) < 0)

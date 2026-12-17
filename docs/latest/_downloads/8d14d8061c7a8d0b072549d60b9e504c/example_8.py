@@ -6,45 +6,35 @@ Compute four modes of a circular step potential with even reflection at the
 top edge. Inspect how each mode approaches the reflection plane.
 """
 
+from PyFinitDiff import Grid, Boundaries, BoundaryValue, Diagonal
 from scipy.sparse import linalg
-from PyFinitDiff.finite_difference_2D import FiniteDifference, get_circular_mesh_triplet, Boundaries
 import matplotlib.pyplot as plt
 import numpy as np
-from PyFinitDiff import BoundaryValue
 
 n_x = 40
 n_y = 50
 
-sparse_instance = FiniteDifference(
-    n_x=n_x,
-    n_y=n_y,
-    dx=100 / n_x,
-    dy=100 / n_y,
-    derivative=2,
-    accuracy=2,
-    boundaries=Boundaries(top=BoundaryValue.SYMMETRIC)
-)
+laplacian = Grid(
+    shape=(n_x, n_y),
+    spacing=(100 / n_x, 100 / n_y),
+    boundaries=Boundaries(top=BoundaryValue.SYMMETRIC),
+).laplacian()
 
 # %%
 # The diagonal potential has value 1 outside the step and 1.4444 inside.
 
-mesh_triplet = get_circular_mesh_triplet(
-    n_x=n_x,
-    n_y=n_y,
-    value_out=1.0,
-    value_in=1.4444,
-    x_offset=0,
-    y_offset=+100,
-    radius=70
-)
+x = np.linspace(-100, 100, n_x)
+y = np.linspace(-100, 100, n_y)
+distance = np.hypot(x - (0), y[:, None] - (+100))
+potential = np.where(distance < 70, 1.4444, 1.0)
 
-dynamic_triplet = sparse_instance.triplet + mesh_triplet
+hamiltonian = laplacian + Diagonal(potential)
 
 # %%
 # Shift-invert selects modes near the interior potential. A seeded starting
 # vector makes the example repeatable. An overall sign change of an
 # eigenvector represents the same mode.
-operator = dynamic_triplet.to_scipy_sparse().tocsc()
+operator = hamiltonian.to_sparse(format="csc")
 eigenvalues, modes = linalg.eigs(
     operator, k=4, sigma=1.4444, v0=np.random.default_rng(42).standard_normal(operator.shape[0])
 )

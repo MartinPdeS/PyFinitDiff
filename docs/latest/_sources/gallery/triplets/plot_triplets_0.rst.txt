@@ -25,35 +25,33 @@ On a square grid the second-order Laplacian couples each interior sample
 to its four nearest neighbors. The five stencil weights become five
 bands of nonzero entries when the grid is flattened into a vector.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-24
+.. GENERATED FROM PYTHON SOURCE LINES 9-56
+
+
+
+.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
+   :alt: Five-point stencil, Sparse Laplacian
+   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 .. code-block:: Python
 
 
+    from PyFinitDiff import Grid
     import matplotlib.pyplot as plt
     import numpy as np
-    from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 
     n_x = n_y = 9
-    laplacian = FiniteDifference(
-        n_x=n_x, n_y=n_y, dx=1, dy=1, derivative=2, accuracy=2, boundaries=Boundaries()
-    ).triplet.to_scipy_sparse().tocsr()
+    laplacian = Grid(shape=(n_x, n_y)).laplacian().to_sparse()
     center = n_y // 2 * n_x + n_x // 2
     stencil = laplacian.getrow(center).toarray().reshape(n_y, n_x)
     neighbor_y, neighbor_x = stencil.nonzero()
     matrix_rows, matrix_columns = laplacian.nonzero()
     np.testing.assert_array_equal(np.sort(stencil[neighbor_y, neighbor_x]), [-4, 1, 1, 1, 1])
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 25-57
-
-.. code-block:: Python
 
     figure, (grid_axis, matrix_axis) = plt.subplots(1, 2, figsize=(7.6, 3.6), layout="constrained")
     grid_y, grid_x = np.indices(stencil.shape)
@@ -73,7 +71,9 @@ bands of nonzero entries when the grid is flattened into a vector.
         yticks=[0, 4, 8],
     )
     matrix_axis.scatter(matrix_columns, matrix_rows, color="#006fc7", s=6, linewidths=0)
-    matrix_axis.scatter(laplacian.getrow(center).indices, np.full(neighbor_x.size, center), color="#101d46", s=13)
+    matrix_axis.scatter(
+        laplacian.getrow(center).indices, np.full(neighbor_x.size, center), color="#101d46", s=13
+    )
     matrix_axis.set(
         aspect="equal",
         title="Sparse Laplacian",
@@ -89,20 +89,9 @@ bands of nonzero entries when the grid is flattened into a vector.
     plt.show()
 
 
-
-.. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
-   :alt: Five-point stencil, Sparse Laplacian
-   :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_0_001.png
-   :class: sphx-glr-single-img
-
-
-
-
-
-
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.127 seconds)
+   **Total running time of the script:** (0 minutes 0.093 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_0.py:

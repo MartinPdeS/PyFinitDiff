@@ -7,10 +7,10 @@ at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution
 lets us measure the error of the spatial discretization at each snapshot.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse.linalg import expm_multiply
-from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 
 # %%
 # A plate with cold edges
@@ -23,9 +23,14 @@ diffusivity = 1.1e-4  # m²/s
 n_x, n_y = 63, 31
 dx, dy = length / (n_x + 1), width / (n_y + 1)
 x, y = np.meshgrid(dx * np.arange(1, n_x + 1), dy * np.arange(1, n_y + 1))
-laplacian = FiniteDifference(
-    n_x=n_x, n_y=n_y, dx=dx, dy=dy, derivative=2, accuracy=2, boundaries=Boundaries()
-).triplet.to_scipy_sparse().tocsr()
+laplacian = (
+    Grid(
+        shape=(n_x, n_y),
+        spacing=(dx, dy),
+    )
+    .laplacian()
+    .to_sparse()
+)
 
 # %%
 # Each sine pattern has its own decay rate
@@ -42,7 +47,6 @@ snapshots = expm_multiply(
     diffusivity * laplacian, (broad + narrow).ravel(), start=0, stop=6, num=len(times)
 )
 
-# %%
 figure, axes = plt.subplots(2, 2, figsize=(8, 5.5), sharex=True, sharey=True, layout="constrained")
 for axis, time, values in zip(axes.flat, times, snapshots):
     temperature = values.reshape(n_y, n_x)

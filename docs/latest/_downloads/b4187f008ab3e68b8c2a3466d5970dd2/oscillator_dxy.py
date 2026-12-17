@@ -9,11 +9,11 @@ Its angular factor :math:`xy/r^2` is a real combination of the
 :math:`\ell=2,\ m=\pm2` spherical harmonics.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse import diags
 from scipy.sparse.linalg import eigsh
-from PyFinitDiff.finite_difference_3D import FiniteDifference
 
 # %%
 # In oscillator units H = -½∇² + r²/2. Solve on x > 0 and y > 0, with
@@ -26,17 +26,19 @@ positive = spacing * np.arange(1, half_intervals)
 z = spacing * np.arange(1 - half_intervals, half_intervals)
 zz, yy, xx = np.meshgrid(z, positive, positive, indexing="ij", sparse=True)
 radius_squared = xx**2 + yy**2 + zz**2
-operator = FiniteDifference(
-    n_x=positive.size,
-    n_y=positive.size,
-    n_z=z.size,
-    dx=spacing,
-    dy=spacing,
-    dz=spacing,
-    derivative=2,
-    accuracy=2,
-)
-laplacian = operator.triplet.to_scipy_sparse().tocsr()
+operator = Grid(
+    shape=(
+        positive.size,
+        positive.size,
+        z.size,
+    ),
+    spacing=(
+        spacing,
+        spacing,
+        spacing,
+    ),
+).laplacian()
+laplacian = operator.to_sparse()
 hamiltonian = -0.5 * laplacian + diags(radius_squared.ravel() / 2)
 energy, states = eigsh(hamiltonian, k=1, which="SA", v0=np.ones(radius_squared.size))
 orbital = states[:, 0].reshape(radius_squared.shape)
@@ -56,10 +58,13 @@ quadrant /= quadrant.max()
 upper = np.concatenate((-quadrant[:, ::-1], np.zeros_like(quadrant[:, :1]), quadrant), axis=1)
 section = np.concatenate((-upper[::-1], np.zeros_like(upper[:1]), upper))
 coordinate = np.concatenate((-positive[::-1], [0.0], positive))
-
-# %%
 figure, axis = plt.subplots(figsize=(5.4, 4.2), layout="constrained")
 image = axis.pcolormesh(coordinate, coordinate, section, cmap="RdBu_r", vmin=-1, vmax=1)
-axis.set(aspect="equal", xlabel="x (oscillator lengths)", ylabel="y (oscillator lengths)", title=r"$d_{xy}$ wavefunction at $z=0$")
+axis.set(
+    aspect="equal",
+    xlabel="x (oscillator lengths)",
+    ylabel="y (oscillator lengths)",
+    title=r"$d_{xy}$ wavefunction at $z=0$",
+)
 figure.colorbar(image, ax=axis, label="Relative amplitude")
 plt.show()

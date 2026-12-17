@@ -31,10 +31,10 @@ in the cross section, then check the voltage against an exact solution.
 .. code-block:: Python
 
 
+    from PyFinitDiff import Grid
     import matplotlib.pyplot as plt
     import numpy as np
     from scipy.sparse.linalg import spsolve
-    from PyFinitDiff.finite_difference_2D import FiniteDifference
 
 
 
@@ -73,12 +73,15 @@ has the same sine profile divided by its squared spatial wave number.
 Each omitted boundary sample has zero voltage. Flatten rows of constant
 y to match the operator's ordering, then restore the (y, x) cross section.
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-38
+.. GENERATED FROM PYTHON SOURCE LINES 31-41
 
 .. code-block:: Python
 
-    operator = FiniteDifference(n_x=n_x, n_y=n_y, dx=dx, dy=dy, derivative=2, accuracy=2)
-    laplacian = operator.triplet.to_scipy_sparse().tocsr()
+    operator = Grid(
+        shape=(n_x, n_y),
+        spacing=(dx, dy),
+    ).laplacian()
+    laplacian = operator.to_sparse()
     voltage = spsolve(-laplacian, source.ravel()).reshape(n_y, n_x)
     max_error = np.max(np.abs(voltage - exact_voltage))
     assert max_error < 0.001  # V
@@ -97,12 +100,12 @@ y to match the operator's ordering, then restore the (y, x) cross section.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 39-41
+.. GENERATED FROM PYTHON SOURCE LINES 42-44
 
 Include the four grounded walls in the map. The midline cut crosses both
 charge regions and the zero-voltage line between them.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-51
+.. GENERATED FROM PYTHON SOURCE LINES 44-54
 
 .. code-block:: Python
 
@@ -131,7 +134,7 @@ charge regions and the zero-voltage line between them.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.259 seconds)
+   **Total running time of the script:** (0 minutes 0.177 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_grounded_enclosure.py:

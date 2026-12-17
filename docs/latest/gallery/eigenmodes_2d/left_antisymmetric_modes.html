@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Odd reflection at the left edge &#8212; PyFinitDiff 2.4.9 documentation</title>
+    <title>Odd reflection at the left edge &#8212; PyFinitDiff 3.0.1 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=aadfb7dd" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=d2af46c8"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.4.9" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -190,6 +190,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../theory.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../validation.html">
+    Validation
   </a>
 </li>
 
@@ -359,6 +366,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../theory.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../validation.html">
+    Validation
   </a>
 </li>
 
@@ -610,41 +624,31 @@ to download the full example code.</p>
 <span id="sphx-glr-gallery-eigenmodes-2d-left-antisymmetric-modes-py"></span><h1>Odd reflection at the left edge<a class="headerlink" href="#odd-reflection-at-the-left-edge" title="Link to this heading">#</a></h1>
 <p>Compute four modes of a circular step potential with odd reflection at the
 left edge. Inspect how each mode approaches the reflection plane.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">linalg</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">,</span> <span class="n">get_circular_mesh_triplet</span><span class="p">,</span> <span class="n">Boundaries</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Grid" title="PyFinitDiff.Grid"><span class="n">Grid</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Boundaries" title="PyFinitDiff.Boundaries"><span class="n">Boundaries</span></a><span class="p">,</span> <span class="n">BoundaryValue</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Diagonal" title="PyFinitDiff.Diagonal"><span class="n">Diagonal</span></a><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="nn">.</span><span class="nn">sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">linalg</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span><span class="w">
 </span><span class="w">
 </span><span class="n">n_y</span> <span class="o">=</span> <span class="n">n_x</span> <span class="o">=</span> <span class="mi">80</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">sparse_instance</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">n_x</span><span class="o">=</span><span class="n">n_x</span><span class="p">,</span><span class="w">
-</span>    <span class="n">n_y</span><span class="o">=</span><span class="n">n_y</span><span class="p">,</span><span class="w">
-</span>    <span class="n">dx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>    <span class="n">dy</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>    <span class="n">derivative</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Operator" title="PyFinitDiff.Operator"><span class="n">laplacian</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Grid" title="PyFinitDiff.Grid"><span class="n">Grid</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n_x</span><span class="p">,</span> <span class="n">n_y</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
-</span>    <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span><span class="p">)</span><span class="w">
-</span><span class="p">)</span><span class="w">
+</span>    <span class="n">boundaries</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Boundaries" title="PyFinitDiff.Boundaries"><span class="n">Boundaries</span></a><span class="p">(</span><span class="n">left</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.BoundaryValue" title="PyFinitDiff.BoundaryValue"><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span></a><span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">laplacian</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>The diagonal potential has value 1 outside the step and 1.4444 inside.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">mesh_triplet</span> <span class="o">=</span> <span class="n">get_circular_mesh_triplet</span><span class="p">(</span><span class="w">
-</span>    <span class="n">n_x</span><span class="o">=</span><span class="n">n_x</span><span class="p">,</span><span class="w">
-</span>    <span class="n">n_y</span><span class="o">=</span><span class="n">n_y</span><span class="p">,</span><span class="w">
-</span>    <span class="n">value_out</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
-</span>    <span class="n">value_in</span><span class="o">=</span><span class="mf">1.4444</span><span class="p">,</span><span class="w">
-</span>    <span class="n">x_offset</span><span class="o">=</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span><span class="w">
-</span>    <span class="n">y_offset</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="w">
-</span>    <span class="n">radius</span><span class="o">=</span><span class="mi">70</span><span class="w">
-</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">n_x</span><span class="p">)</span><span class="w">
+</span><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">n_y</span><span class="p">)</span><span class="w">
+</span><span class="n">distance</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">)</span><span class="p">,</span> <span class="n">y</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">potential</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">distance</span> <span class="o">&lt;</span> <span class="mi">70</span><span class="p">,</span> <span class="mf">1.4444</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyFinitDiff-triplet sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.triplet.Triplet" title="PyFinitDiff.triplet.Triplet"><span class="n">dynamic_triplet</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-property reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.triplet" title="PyFinitDiff.finite_difference_2D.FiniteDifference.triplet"><span class="n">sparse_instance</span><span class="o">.</span><span class="n">triplet</span></a> <span class="o">+</span> <span class="n">mesh_triplet</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Operator" title="PyFinitDiff.Operator"><span class="n">hamiltonian</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Operator" title="PyFinitDiff.Operator"><span class="n">laplacian</span></a> <span class="o">+</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Diagonal" title="PyFinitDiff.Diagonal"><span class="n">Diagonal</span></a><span class="p">(</span><span class="n">potential</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <p>Shift-invert selects modes near the interior potential. A seeded starting
 vector makes the example repeatable. An overall sign change of an
 eigenvector represents the same mode.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">operator</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-triplet sphx-glr-backref-type-py-method reference internal" href="../../code.html#PyFinitDiff.triplet.Triplet.to_scipy_sparse" title="PyFinitDiff.triplet.Triplet.to_scipy_sparse"><span class="n">dynamic_triplet</span><span class="o">.</span><span class="n">to_scipy_sparse</span></a><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">tocsc</span><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">operator</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-method reference internal" href="../../code.html#PyFinitDiff.Operator.to_sparse" title="PyFinitDiff.Operator.to_sparse"><span class="n">hamiltonian</span><span class="o">.</span><span class="n">to_sparse</span></a><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">csc</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="n">eigenvalues</span><span class="p">,</span> <span class="n">modes</span> <span class="o">=</span> <span class="n">linalg</span><span class="o">.</span><span class="n">eigs</span><span class="p">(</span><span class="w">
 </span>    <span class="n">operator</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">1.4444</span><span class="p">,</span> <span class="n">v0</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="p">)</span><span class="w">
 </span><span class="p">)</span><span class="w">
@@ -663,7 +667,7 @@ amplitude of each panel is one. Columns follow x, rows follow y.</p>
 </span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Relative amplitude</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">shrink</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_left_antisymmetric_modes_001.png" srcset="../../_images/sphx_glr_left_antisymmetric_modes_001.png" alt="λ = 1.42715, λ = 1.41342, λ = 1.39656, λ = 1.38668" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.650 seconds)</p>
+<img src="../../_images/sphx_glr_left_antisymmetric_modes_001.png" srcset="../../_images/sphx_glr_left_antisymmetric_modes_001.png" alt="λ = 1.42715, λ = 1.41342, λ = 1.39656, λ = 1.38668" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.397 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-eigenmodes-2d-left-antisymmetric-modes-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/da667a66d5c957241735ba663b8fc77a/left_antisymmetric_modes.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">left_antisymmetric_modes.ipynb</span></code></a></p>

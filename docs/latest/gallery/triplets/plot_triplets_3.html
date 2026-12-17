@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inspect the weights at an odd reflection plane &#8212; PyFinitDiff 2.4.9 documentation</title>
+    <title>Inspect the weights at an odd reflection plane &#8212; PyFinitDiff 3.0.1 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=aadfb7dd" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=d2af46c8"></script>
+    <script src="../../_static/documentation_options.js?v=c2738d74"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.4.9" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -190,6 +190,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../theory.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../validation.html">
+    Validation
   </a>
 </li>
 
@@ -363,6 +370,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../theory.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../validation.html">
+    Validation
   </a>
 </li>
 
@@ -614,34 +628,37 @@ to download the full example code.</p>
 <span id="sphx-glr-gallery-triplets-plot-triplets-3-py"></span><h1>Inspect the weights at an odd reflection plane<a class="headerlink" href="#inspect-the-weights-at-an-odd-reflection-plane" title="Link to this heading">#</a></h1>
 <p>Plot the fourth-order Laplacian with odd reflection on the left. Reflected
 stencil contributions change the weights near that edge.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="nn">.</span><span class="nn">finite_difference_2D</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">,</span> <span class="n">Boundaries</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Grid" title="PyFinitDiff.Grid"><span class="n">Grid</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Boundaries" title="PyFinitDiff.Boundaries"><span class="n">Boundaries</span></a><span class="p">,</span> <span class="n">BoundaryValue</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span><span class="w">
 </span></pre></div></div>
 <section id="setting-up-the-finite-difference-instance-and-boundaries">
 <h2>Setting up the finite difference instance and boundaries<a class="headerlink" href="#setting-up-the-finite-difference-instance-and-boundaries" title="Link to this heading">#</a></h2>
 <p>We define the grid size and set up the finite difference instance with specified boundary conditions.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">sparse_instance</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference" title="PyFinitDiff.finite_difference_2D.FiniteDifference"><span class="n">FiniteDifference</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">n_x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span><span class="w">
-</span>    <span class="n">n_y</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span><span class="w">
-</span>    <span class="n">dx</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>    <span class="n">dy</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w">
-</span>    <span class="n">derivative</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Operator" title="PyFinitDiff.Operator"><span class="n">laplacian</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Grid" title="PyFinitDiff.Grid"><span class="n">Grid</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="w">
-</span>    <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="n">top</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span><span class="p">)</span><span class="w">
-</span><span class="p">)</span><span class="w">
+</span>    <span class="n">boundaries</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class reference internal" href="../../code.html#PyFinitDiff.Boundaries" title="PyFinitDiff.Boundaries"><span class="n">Boundaries</span></a><span class="p">(</span><span class="w">
+</span>        <span class="n">left</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.BoundaryValue" title="PyFinitDiff.BoundaryValue"><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ANTI_SYMMETRIC</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">right</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.BoundaryValue" title="PyFinitDiff.BoundaryValue"><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">top</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.BoundaryValue" title="PyFinitDiff.BoundaryValue"><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span></a><span class="p">,</span><span class="w">
+</span>        <span class="n">bottom</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.BoundaryValue" title="PyFinitDiff.BoundaryValue"><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ZERO</span></a><span class="p">,</span><span class="w">
+</span>    <span class="p">)</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="o">.</span><span class="n">laplacian</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 </section>
 <section id="visualizing-the-triplets-with-matplotlib">
 <h2>Visualizing the triplets with matplotlib<a class="headerlink" href="#visualizing-the-triplets-with-matplotlib" title="Link to this heading">#</a></h2>
 <p>We plot the triplets using matplotlib to visualize the finite difference operator.</p>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PyFinitDiff-finite_difference_2D sphx-glr-backref-type-py-property reference internal" href="../../code.html#PyFinitDiff.finite_difference_2D.finite_difference.FiniteDifference.triplet" title="PyFinitDiff.finite_difference_2D.FiniteDifference.triplet"><span class="n">sparse_instance</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">plot</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Triplet" title="PyFinitDiff.Triplet"><span class="n">entries</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-method reference internal" href="../../code.html#PyFinitDiff.Operator.to_triplet" title="PyFinitDiff.Operator.to_triplet"><span class="n">laplacian</span><span class="o">.</span><span class="n">to_triplet</span></a><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Triplet" title="PyFinitDiff.Triplet"><span class="n">entries</span></a><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Triplet" title="PyFinitDiff.Triplet"><span class="n">entries</span></a><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><a class="sphx-glr-backref-module-PyFinitDiff sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code.html#PyFinitDiff.Triplet" title="PyFinitDiff.Triplet"><span class="n">entries</span></a><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">coolwarm</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">(</span><span class="p">)</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Weight</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="c1"># -</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_triplets_3_001.png" srcset="../../_images/sphx_glr_plot_triplets_3_001.png" alt="Finite-difference coefficients" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.099 seconds)</p>
+<img src="../../_images/sphx_glr_plot_triplets_3_001.png" srcset="../../_images/sphx_glr_plot_triplets_3_001.png" alt="plot triplets 3" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.075 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-triplets-plot-triplets-3-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/ce9e02c6256f1f30d11a9bfe949c654d/plot_triplets_3.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_triplets_3.ipynb</span></code></a></p>

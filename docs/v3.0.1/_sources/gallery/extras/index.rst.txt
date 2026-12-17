@@ -1,0 +1,141 @@
+
+
+.. _sphx_glr_gallery_extras:
+
+Fields, diffusion and accuracy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use sparse operators to predict cooling, measure a local slope, test
+convergence under refinement, or filter spatial noise.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Watch two temperature patterns decay on a copper plate with its edges held at 0 °C. Narrow hot spots spread faster than broad ones. An exact solution lets us measure the error of the spatial discretization at each snapshot.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_cooling_plate_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/cooling_plate`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How fast does a rectangular plate cool?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Differentiate one wavelength of a sine wave, then halve the spacing three times. Compare the maximum interior error of second- and fourth-order stencils against the exact slope.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_derivative_convergence_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/derivative_convergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much accuracy does a finer grid buy?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Where is a smooth spot steepest, and which way is uphill? Compute its two partial derivatives separately. The narrow direction has the larger peak slope, and the gradient vanishes at the center.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_gradient_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/gradient`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the steepest slopes of an elliptical Gaussian</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A long conducting enclosure has a rectangular cross section and grounded walls. A charge density uniform along its length produces a two-dimensional potential. Solve Poisson&#x27;s equation -\nabla^2 V=\rho/\epsilon_0 in the cross section, then check the voltage against an exact solution.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_grounded_enclosure_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/grounded_enclosure`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find the voltage inside a grounded enclosure</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A sparse elliptic solve turns white noise into a spatially correlated field. Use one seeded noise realization for all three panels so that changes in texture come from the filter length alone.">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_plot_WM_field_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/plot_WM_field`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Smooth the same random field at three length scales</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="In a spherically symmetric potential, a bound state separates into a radial factor and a spherical harmonic, \psi=R(r)Y_\ell^m(\theta,\phi). Use the 3D finite-difference Laplacian to find the p_z state of the isotropic harmonic oscillator. In oscillator units (length in \sqrt{\hbar/(m\omega)}, energy in \hbar\omega), its Hamiltonian and exact solution are">
+
+.. only:: html
+
+  .. image:: /gallery/extras/images/thumb/sphx_glr_spherical_harmonic_3d_thumb.png
+    :alt:
+
+  :doc:`/gallery/extras/spherical_harmonic_3d`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Find a spherical harmonic in a radial potential</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/extras/cooling_plate
+   /gallery/extras/derivative_convergence
+   /gallery/extras/gradient
+   /gallery/extras/grounded_enclosure
+   /gallery/extras/plot_WM_field
+   /gallery/extras/spherical_harmonic_3d
+

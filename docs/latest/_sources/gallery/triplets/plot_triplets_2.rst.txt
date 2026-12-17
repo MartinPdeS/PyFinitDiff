@@ -24,14 +24,13 @@ Inspect the weights at an even reflection plane
 Plot the fourth-order Laplacian with even reflection on the left. Reflected
 stencil contributions change the weights near that edge.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-13
+.. GENERATED FROM PYTHON SOURCE LINES 8-12
 
 .. code-block:: Python
 
 
-    from PyFinitDiff.finite_difference_2D import FiniteDifference, Boundaries
+    from PyFinitDiff import Grid, Boundaries, BoundaryValue
     import matplotlib.pyplot as plt
-    from PyFinitDiff import BoundaryValue
 
 
 
@@ -40,26 +39,27 @@ stencil contributions change the weights near that edge.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-17
+.. GENERATED FROM PYTHON SOURCE LINES 13-16
 
 Setting up the finite difference instance and boundaries
 ---------------------------------------------------------
 We define the grid size and set up the finite difference instance with specified boundary conditions.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-28
+.. GENERATED FROM PYTHON SOURCE LINES 16-28
 
 .. code-block:: Python
 
 
-    sparse_instance = FiniteDifference(
-        n_x=12,
-        n_y=12,
-        dx=1,
-        dy=1,
-        derivative=2,
+    laplacian = Grid(
+        shape=(12, 12),
         accuracy=4,
-        boundaries=Boundaries(left=BoundaryValue.SYMMETRIC, right=BoundaryValue.ZERO, top=BoundaryValue.ZERO, bottom=BoundaryValue.ZERO)
-    )
+        boundaries=Boundaries(
+            left=BoundaryValue.SYMMETRIC,
+            right=BoundaryValue.ZERO,
+            top=BoundaryValue.ZERO,
+            bottom=BoundaryValue.ZERO,
+        ),
+    ).laplacian()
 
 
 
@@ -74,12 +74,15 @@ Visualizing the triplets with matplotlib
 -----------------------------------------
 We plot the triplets using matplotlib to visualize the finite difference operator.
 
-.. GENERATED FROM PYTHON SOURCE LINES 32-38
+.. GENERATED FROM PYTHON SOURCE LINES 32-41
 
 .. code-block:: Python
 
 
-    sparse_instance.triplet.plot()
+    entries = laplacian.to_triplet()
+    plt.scatter(entries.columns, entries.rows, c=entries.values, cmap="coolwarm")
+    plt.gca().invert_yaxis()
+    plt.colorbar(label="Weight")
 
     plt.show()
 
@@ -88,7 +91,7 @@ We plot the triplets using matplotlib to visualize the finite difference operato
 
 
 .. image-sg:: /gallery/triplets/images/sphx_glr_plot_triplets_2_001.png
-   :alt: Finite-difference coefficients
+   :alt: plot triplets 2
    :srcset: /gallery/triplets/images/sphx_glr_plot_triplets_2_001.png
    :class: sphx-glr-single-img
 
@@ -99,7 +102,7 @@ We plot the triplets using matplotlib to visualize the finite difference operato
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.096 seconds)
+   **Total running time of the script:** (0 minutes 0.077 seconds)
 
 
 .. _sphx_glr_download_gallery_triplets_plot_triplets_2.py:

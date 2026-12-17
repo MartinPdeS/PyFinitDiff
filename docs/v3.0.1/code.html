@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API reference &#8212; PyFinitDiff 3.0.1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=aadfb7dd" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=c2738d74"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'code';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="icon" href="_static/favicon.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="References" href="references.html" />
+    <link rel="prev" title="Measure the gradient of a tilted 3D spot" href="gallery/volumes/tilted_spot_gradient.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.1" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyFinitDiff home"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyFinitDiff home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyFinitDiff" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFinitDiff/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyFinitDiff" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="theory.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="gallery/index.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="references.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyFinitDiff" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyFinitDiff/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyFinitDiff" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+  
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="#">API reference</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gallery/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/eigenmodes_1d/index.html">Modes on a line</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/example_0.html">Modes of a centered step potential</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/example_1.html">Reflect a left-edge potential evenly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/example_2.html">Reflect a left-edge potential oddly</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/example_3.html">Move the step potential to the right edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/hydrogen_radial.html">Where is the electron in hydrogen’s 1s state?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/vibrating_string.html">Predict the harmonics of a fixed string</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/eigenmodes_2d/index.html">Modes on a plane</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/bottom_antisymmetric_modes.html">Odd reflection at the bottom edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/bottom_symmetric_modes.html">Even reflection at the bottom edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/example_4.html">Modes of a circular step potential</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/example_5.html">Odd reflection at the right edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/example_6.html">Even reflection at the right edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/example_8.html">Even reflection at the top edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/examples_7.html">Odd reflection at the top edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/left_antisymmetric_modes.html">Odd reflection at the left edge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_2d/left_symmetric_modes.html">Even reflection at the left edge</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extras/index.html">Fields, diffusion and accuracy</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/cooling_plate.html">How fast does a rectangular plate cool?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/derivative_convergence.html">How much accuracy does a finer grid buy?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/gradient.html">Find the steepest slopes of an elliptical Gaussian</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/grounded_enclosure.html">Find the voltage inside a grounded enclosure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/plot_WM_field.html">Smooth the same random field at three length scales</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/extras/spherical_harmonic_3d.html">Find a spherical harmonic in a radial potential</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/triplets/index.html">Inside a sparse stencil</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/triplets/plot_triplets_0.html">Inspect the sparse pattern of a five-point stencil</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/triplets/plot_triplets_1.html">Read a fourth-order Laplacian one row at a time</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/triplets/plot_triplets_2.html">Inspect the weights at an even reflection plane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/triplets/plot_triplets_3.html">Inspect the weights at an odd reflection plane</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/volumes/index.html">Working with 3D fields</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="gallery/volumes/inspect_volume_stencil.html">Read the seven-point Laplacian in physical space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/volumes/insulated_block.html">Track heat redistribution in an insulated block</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/volumes/oscillator_dxy.html">Resolve the four lobes of a d orbital</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/volumes/tilted_spot_gradient.html">Measure the gradient of a tilted 3D spot</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">Resources</a></li>
+</ul>
+</div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Grid">Grid</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Stencil">Stencil</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Operator">Operator</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Diagonal">Diagonal</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Triplet">Triplet</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Boundaries">Boundaries</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.BoundaryValue">BoundaryValue</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Dirichlet">Dirichlet</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Neumann">Neumann</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Robin">Robin</a></li>
+    
+    <li class="nav-item"><a class="nav-link" href="#PyFinitDiff.Bloch">Bloch</a></li>
+    
+  </ul>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <section class="reference-page" id="api-reference">
+<h1>API reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundaries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Boundaries(left=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">front</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">back</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">system</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'cartesian'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Define one to three tensor axes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>shape</strong> (<em>tuple</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Counts in physical order, for example (nx, ny). Arrays use (ny, nx).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>spacing</strong> (<em>float</em><em> or </em><em>sequence</em><em> of </em><em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Uniform steps in physical order, default one.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>coordinates</strong> (<em>sequence</em><em> of </em><em>arrays</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Increasing nodes per axis instead of shape and spacing.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>accuracy</strong> (<em>int</em>)</p></td>
+<td><p>Even formal accuracy for derivative stencils.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>boundaries</strong> (<a class="reference internal" href="#PyFinitDiff.Boundaries" title="PyFinitDiff.Boundaries"><em>Boundaries</em></a>)</p></td>
+<td><p>Face rules in physical order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>system</strong> (<em>str</em>)</p></td>
+<td><p>Cartesian (x, y, z), cylindrical (r, phi, z) or spherical
+(r, theta, phi). Omitted trailing coordinates are invariant.
+Supply angles in radians and exclude singular points.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.accuracy">
+<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#PyFinitDiff.Grid.accuracy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.axes">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axes</span></span><a class="headerlink" href="#PyFinitDiff.Grid.axes" title="Link to this definition">#</a></dt>
+<dd><p>Physical axis names, fastest varying first.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.boundaries">
+<span class="sig-name descname"><span class="pre">boundaries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Boundaries" title="PyFinitDiff.boundaries.Boundaries"><span class="pre">Boundaries</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">Boundaries(left=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;,</span> <span class="pre">right=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;,</span> <span class="pre">bottom=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;,</span> <span class="pre">top=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;,</span> <span class="pre">front=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;,</span> <span class="pre">back=&lt;BoundaryValue.ZERO:</span> <span class="pre">'zero'&gt;)</span></span><a class="headerlink" href="#PyFinitDiff.Grid.boundaries" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.coordinates">
+<span class="sig-name descname"><span class="pre">coordinates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PyFinitDiff.Grid.coordinates" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.curl">
+<span class="sig-name descname"><span class="pre">curl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.curl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.curl" title="Link to this definition">#</a></dt>
+<dd><p>Return three physical curl components on a three-dimensional grid.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.curl_matrix">
+<span class="sig-name descname"><span class="pre">curl_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.curl_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.curl_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Return the CSR curl on a three-dimensional grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shape (3*N, 3*N), with each physical component flattened in C order.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>scipy.sparse.csr_matrix</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.derivative">
+<span class="sig-name descname"><span class="pre">derivative</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.derivative"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.derivative" title="Link to this definition">#</a></dt>
+<dd><p>Return the raw coordinate partial of positive integer order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.diffusion">
+<span class="sig-name descname"><span class="pre">diffusion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coefficient</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">average</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'harmonic'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.diffusion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.diffusion" title="Link to this definition">#</a></dt>
+<dd><p>Construct conservative Cartesian div(a grad) from nearest-neighbor fluxes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>coefficient</strong> (<em>array_like</em>)</p></td>
+<td><p>Positive real nodal material values with field shape.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>average</strong> (<em>str</em>)</p></td>
+<td><p>Harmonic (equal half-cell resistances) or arithmetic face mean.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Second-order flux operator on uniform grids. Symmetric endpoints
+have half control volumes. ZERO uses a zero exterior neighbor.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyFinitDiff.Operator" title="PyFinitDiff.Operator">Operator</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.divergence">
+<span class="sig-name descname"><span class="pre">divergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">components</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.divergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.divergence" title="Link to this definition">#</a></dt>
+<dd><p>Return the divergence of physical component fields in axis order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.divergence_matrix">
+<span class="sig-name descname"><span class="pre">divergence_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.divergence_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.divergence_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Return the collocated CSR divergence of stacked physical components.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shape (N, d*N). Composition with the collocated gradient uses
+two first derivatives, with a different stencil from the Laplacian.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>scipy.sparse.csr_matrix</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.field_shape">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">field_shape</span></span><a class="headerlink" href="#PyFinitDiff.Grid.field_shape" title="Link to this definition">#</a></dt>
+<dd><p>NumPy array dimensions in C order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.gradient">
+<span class="sig-name descname"><span class="pre">gradient</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.gradient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.gradient" title="Link to this definition">#</a></dt>
+<dd><p>Return the tuple of physical gradient operators in axis order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.gradient_matrix">
+<span class="sig-name descname"><span class="pre">gradient_matrix</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.gradient_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.gradient_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Return a CSR gradient with physical components stacked in axis order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Shape (d*N, N) for d axes and N grid points in C order.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>scipy.sparse.csr_matrix</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.laplacian">
+<span class="sig-name descname"><span class="pre">laplacian</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.laplacian"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.laplacian" title="Link to this definition">#</a></dt>
+<dd><p>Return the scalar Laplacian using direct second derivatives.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.shape">
+<span class="sig-name descname"><span class="pre">shape</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PyFinitDiff.Grid.shape" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.spacing">
+<span class="sig-name descname"><span class="pre">spacing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PyFinitDiff.Grid.spacing" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.staggered_matrices">
+<span class="sig-name descname"><span class="pre">staggered_matrices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.staggered_matrices"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.staggered_matrices" title="Link to this definition">#</a></dt>
+<dd><p>Build a compatible gradient and divergence on a uniform Cartesian grid.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>gradient, divergence</strong> – Maps of shapes (F, N) and (N, F) between nodes and oriented faces.
+Faces are grouped by physical axis, in C order within each group.
+For periodic or Bloch conditions the last face crosses the seam.
+Zero exterior adds an exterior face. Even reflection omits the
+exterior face and assigns half a control volume at the endpoint.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>scipy.sparse.csr_matrix</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Requires second order. The product divergence &#64; gradient equals the
+direct Laplacian. The divergence is the negative weighted adjoint.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.system">
+<span class="sig-name descname"><span class="pre">system</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'cartesian'</span></span><a class="headerlink" href="#PyFinitDiff.Grid.system" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Grid.system_matrix">
+<span class="sig-name descname"><span class="pre">system_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">operator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rhs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/grid.html#Grid.system_matrix"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Grid.system_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Impose prescribed face equations on a sparse linear system.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>operator</strong> (<a class="reference internal" href="#PyFinitDiff.Operator" title="PyFinitDiff.Operator"><em>Operator</em></a>)</p></td>
+<td><p>Interior differential operator on this grid.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>rhs</strong> (<em>array_like</em>)</p></td>
+<td><p>Source field in NumPy shape.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>matrix, vector</strong> – Row-replaced system and flattened right hand side. Value
+constraints take priority at corners, then the first axis wins.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>csr_matrix, ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Stencil</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'central'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offsets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/stencil.html#Stencil"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Stencil" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Generate a finite difference formula at zero.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>derivative</strong> (<em>int</em>)</p></td>
+<td><p>Positive derivative order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>accuracy</strong> (<em>int</em>)</p></td>
+<td><p>Requested power of spacing. Central formulas require an even power.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>scheme</strong> (<em>str</em>)</p></td>
+<td><p>One of central, forward or backward.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>offsets</strong> (<em>sequence</em><em> of </em><em>float</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Custom distinct offsets from the evaluation point in physical units.
+These override the generated geometry and its accuracy guarantee.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.accuracy">
+<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.accuracy" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.derivative">
+<span class="sig-name descname"><span class="pre">derivative</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.derivative" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.offsets">
+<span class="sig-name descname"><span class="pre">offsets</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.offsets" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.scheme">
+<span class="sig-name descname"><span class="pre">scheme</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'central'</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.scheme" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.symbol">
+<span class="sig-name descname"><span class="pre">symbol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavenumber</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/stencil.html#Stencil.symbol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Stencil.symbol" title="Link to this definition">#</a></dt>
+<dd><p>Evaluate the Fourier symbol for waves exp(i k x).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>wavenumber</strong> (<em>float</em><em> or </em><em>array_like</em>)</p></td>
+<td><p>Real angular wavenumbers in radians per length unit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>spacing</strong> (<em>float</em>)</p></td>
+<td><p>Positive scale applied to offsets. Use one for physical offsets.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Multiplier with the input shape in inverse length to the derivative
+power. Describes a translation-invariant row away from boundaries.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>complex or ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.truncation_error">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">truncation_error</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.truncation_error" title="Link to this definition">#</a></dt>
+<dd><p>Return (power, coefficient) of the leading formal error under dilation.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.Stencil.weights">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">weights</span></span><a class="headerlink" href="#PyFinitDiff.Stencil.weights" title="Link to this definition">#</a></dt>
+<dd><p>Tuple of weights in inverse offset units to the derivative power.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Operator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assemble</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;class</span> <span class="pre">'float'&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A linear map on fields of fixed NumPy shape, constructed by Grid or Diagonal.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator.apply"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator.apply" title="Link to this definition">#</a></dt>
+<dd><p>Apply without global assembly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>field</strong> (<em>array_like</em>) – Real or complex data with physical axes reversed.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Result with the same shape as the field.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator.to_gpu">
+<span class="sig-name descname"><span class="pre">to_gpu</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator.to_gpu"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator.to_gpu" title="Link to this definition">#</a></dt>
+<dd><p>Transfer an assembled CSR matrix to a CUDA device using optional CuPy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator.to_linear_operator">
+<span class="sig-name descname"><span class="pre">to_linear_operator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator.to_linear_operator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator.to_linear_operator" title="Link to this definition">#</a></dt>
+<dd><p>Return a matrix-free SciPy LinearOperator with a Hermitian adjoint.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator.to_sparse">
+<span class="sig-name descname"><span class="pre">to_sparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'csr'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator.to_sparse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator.to_sparse" title="Link to this definition">#</a></dt>
+<dd><p>Assemble a SciPy sparse matrix acting on C-flattened fields.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>format</strong> (<em>str</em>)</p></td>
+<td><p>SciPy sparse format, such as csr, csc or coo.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>dtype</strong> (<em>numpy.dtype</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Floating or complex storage precision. Complex operators require
+a complex dtype. Assembly uses the original coefficient precision.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Square matrix with one row per field sample.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>scipy.sparse.spmatrix</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyFinitDiff.Operator.to_triplet">
+<span class="sig-name descname"><span class="pre">to_triplet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Operator.to_triplet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Operator.to_triplet" title="Link to this definition">#</a></dt>
+<dd><p>Export independent row, column and value arrays in COO order.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Diagonal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Diagonal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">shape</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Diagonal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Diagonal" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFinitDiff.Operator" title="PyFinitDiff.operator.Operator"><code class="xref py py-class docutils literal notranslate"><span class="pre">Operator</span></code></a></p>
+<p>Multiply pointwise by a finite, real or complex coefficient field.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>values</strong> (<em>array_like</em>)</p></td>
+<td><p>Coefficients copied once at their original dimensions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>shape</strong> (<em>tuple</em><em> of </em><em>int</em><em>, </em><em>optional</em>)</p></td>
+<td><p>NumPy field shape. Broadcast dimensions remain compact until assembly.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Triplet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Triplet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/operator.html#Triplet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Triplet" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Sparse coordinates with integer rows, integer columns and numeric values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rows</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>columns</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>values</strong> (<em>ndarray</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Triplet.columns">
+<span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PyFinitDiff.Triplet.columns" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Triplet.rows">
+<span class="sig-name descname"><span class="pre">rows</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PyFinitDiff.Triplet.rows" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Triplet.values">
+<span class="sig-name descname"><span class="pre">values</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#PyFinitDiff.Triplet.values" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Boundaries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">front</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">back</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">BoundaryValue.ZERO</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#Boundaries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Boundaries" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Low and high faces along successive physical axes, defaulting to zero exterior.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>left</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+<li><p><strong>right</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+<li><p><strong>bottom</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+<li><p><strong>top</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+<li><p><strong>front</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+<li><p><strong>back</strong> (<a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><em>BoundaryValue</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><em>Bloch</em></a><em> | </em><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><em>Robin</em></a>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.back">
+<span class="sig-name descname"><span class="pre">back</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.back" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.bottom">
+<span class="sig-name descname"><span class="pre">bottom</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.bottom" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.front">
+<span class="sig-name descname"><span class="pre">front</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.front" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.left">
+<span class="sig-name descname"><span class="pre">left</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.left" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.pairs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pairs</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.pairs" title="Link to this definition">#</a></dt>
+<dd><p>Return face pairs in physical axis order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.right">
+<span class="sig-name descname"><span class="pre">right</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.right" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Boundaries.top">
+<span class="sig-name descname"><span class="pre">top</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.BoundaryValue" title="PyFinitDiff.boundaries.BoundaryValue"><span class="pre">BoundaryValue</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Bloch" title="PyFinitDiff.boundaries.Bloch"><span class="pre">Bloch</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><span class="pre">Robin</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.Boundaries.top" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BoundaryValue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#BoundaryValue"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.BoundaryValue" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Rule for sampling outside a line of grid points.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue.ANTI_SYMMETRIC">
+<span class="sig-name descname"><span class="pre">ANTI_SYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'anti-symmetric'</span></span><a class="headerlink" href="#PyFinitDiff.BoundaryValue.ANTI_SYMMETRIC" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue.ONE_SIDED">
+<span class="sig-name descname"><span class="pre">ONE_SIDED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'one-sided'</span></span><a class="headerlink" href="#PyFinitDiff.BoundaryValue.ONE_SIDED" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue.PERIODIC">
+<span class="sig-name descname"><span class="pre">PERIODIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'periodic'</span></span><a class="headerlink" href="#PyFinitDiff.BoundaryValue.PERIODIC" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue.SYMMETRIC">
+<span class="sig-name descname"><span class="pre">SYMMETRIC</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'symmetric'</span></span><a class="headerlink" href="#PyFinitDiff.BoundaryValue.SYMMETRIC" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.BoundaryValue.ZERO">
+<span class="sig-name descname"><span class="pre">ZERO</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'zero'</span></span><a class="headerlink" href="#PyFinitDiff.BoundaryValue.ZERO" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Dirichlet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Dirichlet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#Dirichlet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Dirichlet" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><code class="xref py py-class docutils literal notranslate"><span class="pre">Robin</span></code></a></p>
+<p>Prescribe the scalar field value at a boundary node.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>complex</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Neumann">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Neumann</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#Neumann"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Neumann" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#PyFinitDiff.Robin" title="PyFinitDiff.boundaries.Robin"><code class="xref py py-class docutils literal notranslate"><span class="pre">Robin</span></code></a></p>
+<p>Prescribe the outward normal derivative in field units per length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>value</strong> (<em>complex</em>)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Robin">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Robin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#Robin"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Robin" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Prescribe alpha * u + beta * outward normal derivative = value.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>alpha</strong> (<em>scalar</em>)</p></td>
+<td><p>Finite equation coefficients and data in consistent units.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>beta</strong> (<em>scalar</em>)</p></td>
+<td><p>Finite equation coefficients and data in consistent units.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>value</strong> (<em>scalar</em>)</p></td>
+<td><p>Finite equation coefficients and data in consistent units.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Robin.alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">complex</span></span><a class="headerlink" href="#PyFinitDiff.Robin.alpha" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Robin.beta">
+<span class="sig-name descname"><span class="pre">beta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">complex</span></span><a class="headerlink" href="#PyFinitDiff.Robin.beta" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Robin.value">
+<span class="sig-name descname"><span class="pre">value</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">complex</span></span><a class="headerlink" href="#PyFinitDiff.Robin.value" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PyFinitDiff.Bloch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Bloch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/PyFinitDiff/boundaries.html#Bloch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyFinitDiff.Bloch" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Continue a field across one period with a complex phase factor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>phase</strong> (<em>float</em>) – Phase in radians for a positive period, u(x + L) = exp(i phase) u(x).
+Use the same condition on both faces. Negative wraps use its conjugate.</p>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="PyFinitDiff.Bloch.phase">
+<span class="sig-name descname"><span class="pre">phase</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#PyFinitDiff.Bloch.phase" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid"><code class="docutils literal notranslate"><span class="pre">Grid</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.accuracy"><code class="docutils literal notranslate"><span class="pre">Grid.accuracy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.axes"><code class="docutils literal notranslate"><span class="pre">Grid.axes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.boundaries"><code class="docutils literal notranslate"><span class="pre">Grid.boundaries</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.coordinates"><code class="docutils literal notranslate"><span class="pre">Grid.coordinates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.curl"><code class="docutils literal notranslate"><span class="pre">Grid.curl()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.curl_matrix"><code class="docutils literal notranslate"><span class="pre">Grid.curl_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.derivative"><code class="docutils literal notranslate"><span class="pre">Grid.derivative()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.diffusion"><code class="docutils literal notranslate"><span class="pre">Grid.diffusion()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.divergence"><code class="docutils literal notranslate"><span class="pre">Grid.divergence()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.divergence_matrix"><code class="docutils literal notranslate"><span class="pre">Grid.divergence_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.field_shape"><code class="docutils literal notranslate"><span class="pre">Grid.field_shape</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.gradient"><code class="docutils literal notranslate"><span class="pre">Grid.gradient()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.gradient_matrix"><code class="docutils literal notranslate"><span class="pre">Grid.gradient_matrix()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.laplacian"><code class="docutils literal notranslate"><span class="pre">Grid.laplacian()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.shape"><code class="docutils literal notranslate"><span class="pre">Grid.shape</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.spacing"><code class="docutils literal notranslate"><span class="pre">Grid.spacing</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.staggered_matrices"><code class="docutils literal notranslate"><span class="pre">Grid.staggered_matrices()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.system"><code class="docutils literal notranslate"><span class="pre">Grid.system</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Grid.system_matrix"><code class="docutils literal notranslate"><span class="pre">Grid.system_matrix()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil"><code class="docutils literal notranslate"><span class="pre">Stencil</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.accuracy"><code class="docutils literal notranslate"><span class="pre">Stencil.accuracy</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.derivative"><code class="docutils literal notranslate"><span class="pre">Stencil.derivative</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.offsets"><code class="docutils literal notranslate"><span class="pre">Stencil.offsets</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.scheme"><code class="docutils literal notranslate"><span class="pre">Stencil.scheme</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.symbol"><code class="docutils literal notranslate"><span class="pre">Stencil.symbol()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.truncation_error"><code class="docutils literal notranslate"><span class="pre">Stencil.truncation_error</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Stencil.weights"><code class="docutils literal notranslate"><span class="pre">Stencil.weights</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator"><code class="docutils literal notranslate"><span class="pre">Operator</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator.apply"><code class="docutils literal notranslate"><span class="pre">Operator.apply()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator.to_gpu"><code class="docutils literal notranslate"><span class="pre">Operator.to_gpu()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator.to_linear_operator"><code class="docutils literal notranslate"><span class="pre">Operator.to_linear_operator()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator.to_sparse"><code class="docutils literal notranslate"><span class="pre">Operator.to_sparse()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Operator.to_triplet"><code class="docutils literal notranslate"><span class="pre">Operator.to_triplet()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Diagonal"><code class="docutils literal notranslate"><span class="pre">Diagonal</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Triplet"><code class="docutils literal notranslate"><span class="pre">Triplet</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Triplet.columns"><code class="docutils literal notranslate"><span class="pre">Triplet.columns</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Triplet.rows"><code class="docutils literal notranslate"><span class="pre">Triplet.rows</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Triplet.values"><code class="docutils literal notranslate"><span class="pre">Triplet.values</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries"><code class="docutils literal notranslate"><span class="pre">Boundaries</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.back"><code class="docutils literal notranslate"><span class="pre">Boundaries.back</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.bottom"><code class="docutils literal notranslate"><span class="pre">Boundaries.bottom</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.front"><code class="docutils literal notranslate"><span class="pre">Boundaries.front</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.left"><code class="docutils literal notranslate"><span class="pre">Boundaries.left</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.pairs"><code class="docutils literal notranslate"><span class="pre">Boundaries.pairs</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.right"><code class="docutils literal notranslate"><span class="pre">Boundaries.right</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Boundaries.top"><code class="docutils literal notranslate"><span class="pre">Boundaries.top</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue"><code class="docutils literal notranslate"><span class="pre">BoundaryValue</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue.ANTI_SYMMETRIC"><code class="docutils literal notranslate"><span class="pre">BoundaryValue.ANTI_SYMMETRIC</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue.ONE_SIDED"><code class="docutils literal notranslate"><span class="pre">BoundaryValue.ONE_SIDED</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue.PERIODIC"><code class="docutils literal notranslate"><span class="pre">BoundaryValue.PERIODIC</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue.SYMMETRIC"><code class="docutils literal notranslate"><span class="pre">BoundaryValue.SYMMETRIC</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.BoundaryValue.ZERO"><code class="docutils literal notranslate"><span class="pre">BoundaryValue.ZERO</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Dirichlet"><code class="docutils literal notranslate"><span class="pre">Dirichlet</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Neumann"><code class="docutils literal notranslate"><span class="pre">Neumann</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Robin"><code class="docutils literal notranslate"><span class="pre">Robin</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Robin.alpha"><code class="docutils literal notranslate"><span class="pre">Robin.alpha</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Robin.beta"><code class="docutils literal notranslate"><span class="pre">Robin.beta</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Robin.value"><code class="docutils literal notranslate"><span class="pre">Robin.value</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Bloch"><code class="docutils literal notranslate"><span class="pre">Bloch</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyFinitDiff.Bloch.phase"><code class="docutils literal notranslate"><span class="pre">Bloch.phase</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

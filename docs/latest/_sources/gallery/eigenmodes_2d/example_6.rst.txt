@@ -24,28 +24,23 @@ Even reflection at the right edge
 Compute four modes of a circular step potential with even reflection at the
 right edge. Inspect how each mode approaches the reflection plane.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-27
+.. GENERATED FROM PYTHON SOURCE LINES 8-22
 
 .. code-block:: Python
 
 
+    from PyFinitDiff import Grid, Boundaries, BoundaryValue, Diagonal
     from scipy.sparse import linalg
-    from PyFinitDiff.finite_difference_2D import FiniteDifference, get_circular_mesh_triplet, Boundaries
     import matplotlib.pyplot as plt
     import numpy as np
-    from PyFinitDiff import BoundaryValue
 
     n_y = n_x = 80
 
-    sparse_instance = FiniteDifference(
-        n_x=n_x,
-        n_y=n_y,
-        dx=1,
-        dy=1,
-        derivative=2,
+    laplacian = Grid(
+        shape=(n_x, n_y),
         accuracy=4,
-        boundaries=Boundaries(right=BoundaryValue.SYMMETRIC)
-    )
+        boundaries=Boundaries(right=BoundaryValue.SYMMETRIC),
+    ).laplacian()
 
 
 
@@ -54,26 +49,21 @@ right edge. Inspect how each mode approaches the reflection plane.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-29
+.. GENERATED FROM PYTHON SOURCE LINES 23-24
 
 The diagonal potential has value 1 outside the step and 1.4444 inside.
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-42
+.. GENERATED FROM PYTHON SOURCE LINES 24-32
 
 .. code-block:: Python
 
 
-    mesh_triplet = get_circular_mesh_triplet(
-        n_x=n_x,
-        n_y=n_y,
-        value_out=1.0,
-        value_in=1.4444,
-        x_offset=+100,
-        y_offset=0,
-        radius=70
-    )
+    x = np.linspace(-100, 100, n_x)
+    y = np.linspace(-100, 100, n_y)
+    distance = np.hypot(x - (+100), y[:, None] - (0))
+    potential = np.where(distance < 70, 1.4444, 1.0)
 
-    dynamic_triplet = sparse_instance.triplet + mesh_triplet
+    hamiltonian = laplacian + Diagonal(potential)
 
 
 
@@ -82,17 +72,17 @@ The diagonal potential has value 1 outside the step and 1.4444 inside.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 43-46
+.. GENERATED FROM PYTHON SOURCE LINES 33-36
 
 Shift-invert selects modes near the interior potential. A seeded starting
 vector makes the example repeatable. An overall sign change of an
 eigenvector represents the same mode.
 
-.. GENERATED FROM PYTHON SOURCE LINES 46-53
+.. GENERATED FROM PYTHON SOURCE LINES 36-43
 
 .. code-block:: Python
 
-    operator = dynamic_triplet.to_scipy_sparse().tocsc()
+    operator = hamiltonian.to_sparse(format="csc")
     eigenvalues, modes = linalg.eigs(
         operator, k=4, sigma=1.4444, v0=np.random.default_rng(42).standard_normal(operator.shape[0])
     )
@@ -106,12 +96,12 @@ eigenvector represents the same mode.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 54-56
+.. GENERATED FROM PYTHON SOURCE LINES 44-46
 
 Center the color scale at zero to reveal nodal lines. The peak absolute
 amplitude of each panel is one. Columns follow x, rows follow y.
 
-.. GENERATED FROM PYTHON SOURCE LINES 56-65
+.. GENERATED FROM PYTHON SOURCE LINES 46-55
 
 .. code-block:: Python
 
@@ -139,7 +129,7 @@ amplitude of each panel is one. Columns follow x, rows follow y.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.653 seconds)
+   **Total running time of the script:** (0 minutes 0.398 seconds)
 
 
 .. _sphx_glr_download_gallery_eigenmodes_2d_example_6.py:

@@ -7,21 +7,18 @@ to its four nearest neighbors. The five stencil weights become five
 bands of nonzero entries when the grid is flattened into a vector.
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
-from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 
 n_x = n_y = 9
-laplacian = FiniteDifference(
-    n_x=n_x, n_y=n_y, dx=1, dy=1, derivative=2, accuracy=2, boundaries=Boundaries()
-).triplet.to_scipy_sparse().tocsr()
+laplacian = Grid(shape=(n_x, n_y)).laplacian().to_sparse()
 center = n_y // 2 * n_x + n_x // 2
 stencil = laplacian.getrow(center).toarray().reshape(n_y, n_x)
 neighbor_y, neighbor_x = stencil.nonzero()
 matrix_rows, matrix_columns = laplacian.nonzero()
 np.testing.assert_array_equal(np.sort(stencil[neighbor_y, neighbor_x]), [-4, 1, 1, 1, 1])
 
-# %%
 figure, (grid_axis, matrix_axis) = plt.subplots(1, 2, figsize=(7.6, 3.6), layout="constrained")
 grid_y, grid_x = np.indices(stencil.shape)
 grid_axis.scatter(grid_x, grid_y, color="#dbe4ef", s=17)
@@ -40,7 +37,9 @@ grid_axis.set(
     yticks=[0, 4, 8],
 )
 matrix_axis.scatter(matrix_columns, matrix_rows, color="#006fc7", s=6, linewidths=0)
-matrix_axis.scatter(laplacian.getrow(center).indices, np.full(neighbor_x.size, center), color="#101d46", s=13)
+matrix_axis.scatter(
+    laplacian.getrow(center).indices, np.full(neighbor_x.size, center), color="#101d46", s=13
+)
 matrix_axis.set(
     aspect="equal",
     title="Sparse Laplacian",

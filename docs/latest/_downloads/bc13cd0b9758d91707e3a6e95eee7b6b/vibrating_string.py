@@ -7,10 +7,10 @@ string has a node at each end and frequencies in the ratio 1 : 2 : 3. How
 closely do the modes of a finite grid follow that pattern?
 """
 
+from PyFinitDiff import Grid
 import matplotlib.pyplot as plt
 import numpy as np
 from scipy.sparse.linalg import eigsh
-from PyFinitDiff.finite_difference_1D import Boundaries, FiniteDifference
 
 # %%
 # Put the fixed endpoints just outside the vector of unknown displacements.
@@ -19,9 +19,7 @@ length = 0.65  # m
 wave_speed = 143.0  # m/s
 n_x = 95
 spacing = length / (n_x + 1)
-curvature = FiniteDifference(
-    n_x=n_x, dx=spacing, derivative=2, accuracy=2, boundaries=Boundaries()
-).triplet.to_scipy_sparse().tocsr()
+curvature = Grid(shape=(n_x,), spacing=(spacing,), accuracy=2).laplacian().to_sparse()
 wave_numbers_squared, modes = eigsh(-curvature, k=3, sigma=0, v0=np.linspace(1, 2, n_x))
 order = np.argsort(wave_numbers_squared)
 frequencies = wave_speed * np.sqrt(wave_numbers_squared[order]) / (2 * np.pi)
@@ -33,8 +31,6 @@ np.testing.assert_allclose(frequencies, exact, rtol=5e-4)
 # Mode amplitudes and signs are arbitrary. Scale each displacement to unit
 # peak and choose its sign to match the analytical sine for the overlay.
 positions = np.linspace(0, length, n_x + 2)
-
-# %%
 figure, axes = plt.subplots(3, 1, figsize=(7, 6), sharex=True, layout="constrained")
 for axis, harmonic, index, frequency in zip(axes, harmonics, order, frequencies):
     reference = np.sin(harmonic * np.pi * positions / length)

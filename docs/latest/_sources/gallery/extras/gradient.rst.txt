@@ -30,9 +30,9 @@ slope, and the gradient vanishes at the center.
 .. code-block:: Python
 
 
+    from PyFinitDiff import Grid
     import matplotlib.pyplot as plt
     import numpy as np
-    from PyFinitDiff.finite_difference_2D import get_array_derivative
 
 
 
@@ -46,7 +46,7 @@ slope, and the gradient vanishes at the center.
 Use a square array with different physical spacing along its two axes.
 Columns measure x and rows measure y. The spot has unit peak amplitude.
 
-.. GENERATED FROM PYTHON SOURCE LINES 17-26
+.. GENERATED FROM PYTHON SOURCE LINES 17-25
 
 .. code-block:: Python
 
@@ -54,10 +54,9 @@ Columns measure x and rows measure y. The spot has unit peak amplitude.
     y = np.linspace(-6, 6, 81)  # mm
     grid_x, grid_y = np.meshgrid(x, y)
     sigma_x, sigma_y = 0.8, 1.6  # mm
-    spot = np.exp(-0.5 * ((grid_x / sigma_x)**2 + (grid_y / sigma_y)**2))
-    settings = dict(array=spot, derivative=1, accuracy=4, dx=x[1] - x[0], dy=y[1] - y[0])
-    slope_x = get_array_derivative(**settings, x_derivative=True, y_derivative=False)
-    slope_y = get_array_derivative(**settings, x_derivative=False, y_derivative=True)
+    spot = np.exp(-0.5 * ((grid_x / sigma_x) ** 2 + (grid_y / sigma_y) ** 2))
+    grid = Grid(coordinates=(x, y), accuracy=4)
+    slope_x, slope_y = (operator.apply(spot) for operator in grid.gradient())
 
 
 
@@ -66,29 +65,18 @@ Columns measure x and rows measure y. The spot has unit peak amplitude.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 27-29
+.. GENERATED FROM PYTHON SOURCE LINES 26-28
 
 Compare with the exact partial derivatives inside the centered-stencil
 region. The two outer layers use the prescribed exterior values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 29-33
+.. GENERATED FROM PYTHON SOURCE LINES 28-44
 
 .. code-block:: Python
 
     interior = np.s_[2:-2, 2:-2]
     np.testing.assert_allclose(slope_x[interior], (-grid_x * spot / sigma_x**2)[interior], atol=1e-4)
     np.testing.assert_allclose(slope_y[interior], (-grid_y * spot / sigma_y**2)[interior], atol=1e-4)
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 34-46
-
-.. code-block:: Python
 
     figure, axes = plt.subplots(1, 2, figsize=(8, 5), sharey=True, layout="constrained")
     intensity = axes[0].pcolormesh(x, y, spot, cmap="viridis")
@@ -117,7 +105,7 @@ region. The two outer layers use the prescribed exterior values.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.372 seconds)
+   **Total running time of the script:** (0 minutes 0.204 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_gradient.py:

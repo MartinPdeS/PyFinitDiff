@@ -30,10 +30,10 @@ lets us measure the error of the spatial discretization at each snapshot.
 .. code-block:: Python
 
 
+    from PyFinitDiff import Grid
     import matplotlib.pyplot as plt
     import numpy as np
     from scipy.sparse.linalg import expm_multiply
-    from PyFinitDiff.finite_difference_2D import Boundaries, FiniteDifference
 
 
 
@@ -50,7 +50,7 @@ Store only the interior samples. The second-order stencil reads zero at
 the first omitted point on each side, which is exactly the fixed edge.
 Columns run along x, rows along y, and x varies fastest in the sparse vector.
 
-.. GENERATED FROM PYTHON SOURCE LINES 21-30
+.. GENERATED FROM PYTHON SOURCE LINES 21-35
 
 .. code-block:: Python
 
@@ -59,9 +59,14 @@ Columns run along x, rows along y, and x varies fastest in the sparse vector.
     n_x, n_y = 63, 31
     dx, dy = length / (n_x + 1), width / (n_y + 1)
     x, y = np.meshgrid(dx * np.arange(1, n_x + 1), dy * np.arange(1, n_y + 1))
-    laplacian = FiniteDifference(
-        n_x=n_x, n_y=n_y, dx=dx, dy=dy, derivative=2, accuracy=2, boundaries=Boundaries()
-    ).triplet.to_scipy_sparse().tocsr()
+    laplacian = (
+        Grid(
+            shape=(n_x, n_y),
+            spacing=(dx, dy),
+        )
+        .laplacian()
+        .to_sparse()
+    )
 
 
 
@@ -70,7 +75,7 @@ Columns run along x, rows along y, and x varies fastest in the sparse vector.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 31-36
+.. GENERATED FROM PYTHON SOURCE LINES 36-41
 
 Each sine pattern has its own decay rate
 ----------------------------------------
@@ -78,7 +83,7 @@ Both patterns vanish at the four edges. Their continuum decay rates are
 diffusivity times the squared spatial wave number. Applying the exponential
 of the sparse operator evolves the discrete model directly.
 
-.. GENERATED FROM PYTHON SOURCE LINES 36-45
+.. GENERATED FROM PYTHON SOURCE LINES 41-63
 
 .. code-block:: Python
 
@@ -90,17 +95,6 @@ of the sparse operator evolves the discrete model directly.
     snapshots = expm_multiply(
         diffusivity * laplacian, (broad + narrow).ravel(), start=0, stop=6, num=len(times)
     )
-
-
-
-
-
-
-
-
-.. GENERATED FROM PYTHON SOURCE LINES 46-59
-
-.. code-block:: Python
 
     figure, axes = plt.subplots(2, 2, figsize=(8, 5.5), sharex=True, sharey=True, layout="constrained")
     for axis, time, values in zip(axes.flat, times, snapshots):
@@ -130,7 +124,7 @@ of the sparse operator evolves the discrete model directly.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.433 seconds)
+   **Total running time of the script:** (0 minutes 0.315 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_cooling_plate.py:

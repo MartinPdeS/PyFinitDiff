@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Getting started &#8212; PyFinitDiff 2.4.9 documentation</title>
+    <title>Getting started &#8212; PyFinitDiff 3.0.1 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=265c6c44" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=d37d3476" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=aadfb7dd" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=d2af46c8"></script>
+    <script src="_static/documentation_options.js?v=c2738d74"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyFinitDiff/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2.4.9';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '3.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,12 +65,12 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Finite differences on a uniform grid" href="theory.html" />
+    <link rel="next" title="Finite differences on tensor grids" href="theory.html" />
     <link rel="prev" title="From grid points to a sparse matrix" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.4.9" />
+  <meta name="docsearch:version" content="3.0.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -191,6 +191,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="theory.html">
     Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
   </a>
 </li>
 
@@ -369,6 +376,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="gallery/index.html">
     Examples
   </a>
@@ -500,6 +514,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Start</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gallery/index.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/eigenmodes_1d/index.html">Modes on a line</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/eigenmodes_1d/example_0.html">Modes of a centered step potential</a></li>
@@ -612,89 +627,64 @@
   
   <section id="getting-started">
 <h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">#</a></h1>
-<p>Suppose you know the temperature at evenly spaced points along a rod. How
-quickly does it change from one point to the next? Build a derivative matrix,
-apply it to the temperatures, and check the slopes at both ends and the center.</p>
-<section id="install-pyfinitdiff">
-<h2>Install PyFinitDiff<a class="headerlink" href="#install-pyfinitdiff" title="Link to this heading">#</a></h2>
-<p>In a Python 3.10 or later environment, run:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>PyFinitDiff
-</pre></div>
-</div>
-</section>
-<section id="measure-the-slope-along-a-rod">
-<h2>Measure the slope along a rod<a class="headerlink" href="#measure-the-slope-along-a-rod" title="Link to this heading">#</a></h2>
-<p>Place 17 samples along a rod extending from −1 to 1 metre. For a first check,
-give it a known temperature profile: <span class="math notranslate nohighlight">\(T(x)=20+3x^2\)</span> in degrees Celsius
-when <span class="math notranslate nohighlight">\(x\)</span> is measured in metres. Its exact slope is <span class="math notranslate nohighlight">\(6x\)</span>.</p>
+<p>Install with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">PyFinitDiff</span></code>. Add the <code class="docutils literal notranslate"><span class="pre">examples</span></code> extra
+for plotting. Version 3 uses a single grid API across dimensions.</p>
+<section id="differentiate-a-sampled-field">
+<h2>Differentiate a sampled field<a class="headerlink" href="#differentiate-a-sampled-field" title="Link to this heading">#</a></h2>
+<p>Here the coordinate is in metres. The slope has units of inverse metres.
+The endpoint formulas use only samples inside the domain.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_1D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">FiniteDifference</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">BoundaryValue</span><span class="p">,</span> <span class="n">Grid</span>
 
-<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">17</span><span class="p">)</span>
-<span class="n">temperature</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span>
-<span class="n">ends</span> <span class="o">=</span> <span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span><span class="p">)</span>
-<span class="n">slope_matrix</span> <span class="o">=</span> <span class="n">FiniteDifference</span><span class="p">(</span>
-    <span class="n">n_x</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">derivative</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">ends</span>
-<span class="p">)</span><span class="o">.</span><span class="n">triplet</span><span class="o">.</span><span class="n">to_scipy_sparse</span><span class="p">()</span>
-
-<span class="n">slope</span> <span class="o">=</span> <span class="n">slope_matrix</span> <span class="o">@</span> <span class="n">temperature</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">slope</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">]])</span>  <span class="c1"># [-6.  0.  6.] °C/m</span>
-<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="mi">6</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>The negative slope on the left means the rod gets cooler as you move toward
-its center. The slope reaches zero there and changes sign on the right.
-Each interior row uses the samples on either side. At the ends,
-<code class="docutils literal notranslate"><span class="pre">BoundaryValue.NONE</span></code> selects a one-sided formula using samples inside the rod.</p>
-<p>The matrix depends on the grid, spacing, stencil, and boundary conditions.
-Reuse it for another temperature reading on the same grid. For example, a
-uniform 5 °C rise leaves every slope unchanged:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">warmer_slope</span> <span class="o">=</span> <span class="n">slope_matrix</span> <span class="o">@</span> <span class="p">(</span><span class="n">temperature</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
-<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">warmer_slope</span><span class="p">,</span> <span class="n">slope</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">65</span><span class="p">)</span>
+<span class="n">edge</span> <span class="o">=</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">ONE_SIDED</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">coordinates</span><span class="o">=</span><span class="p">(</span><span class="n">x</span><span class="p">,),</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">edge</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">edge</span><span class="p">))</span>
+<span class="n">slope</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">derivative</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">slope</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span>
 </pre></div>
 </div>
 </section>
-<section id="differentiate-a-volume">
-<h2>Differentiate a volume<a class="headerlink" href="#differentiate-a-volume" title="Link to this heading">#</a></h2>
-<p>For an array of measurements, <code class="docutils literal notranslate"><span class="pre">get_array_derivative</span></code> builds and applies the
-operator in one call. A 2D array uses <code class="docutils literal notranslate"><span class="pre">(y,</span> <span class="pre">x)</span></code> order and a 3D array uses
-<code class="docutils literal notranslate"><span class="pre">(z,</span> <span class="pre">y,</span> <span class="pre">x)</span></code>. Pass the physical spacings by name, especially when they differ.</p>
-<p>The example below computes the <strong>Laplacian</strong> of a dimensionless field. Setting
-<code class="docutils literal notranslate"><span class="pre">derivative=2</span></code> with all axes enabled sums the three second derivatives.
-For <span class="math notranslate nohighlight">\(f=x^2+2y^2+3z^2\)</span>, their contributions are 2, 4, and 6 per square
-metre.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoundaryValue</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff.finite_difference_3D</span><span class="w"> </span><span class="kn">import</span> <span class="n">Boundaries</span><span class="p">,</span> <span class="n">get_array_derivative</span>
+<section id="compose-and-export">
+<h2>Compose and export<a class="headerlink" href="#compose-and-export" title="Link to this heading">#</a></h2>
+<p>Grid counts and spacings follow physical order. A grid with counts
+<code class="docutils literal notranslate"><span class="pre">(nx,</span> <span class="pre">ny,</span> <span class="pre">nz)</span></code> acts on fields of shape <code class="docutils literal notranslate"><span class="pre">(nz,</span> <span class="pre">ny,</span> <span class="pre">nx)</span></code>. Sparse matrices
+act on C-flattened vectors. Use matching physical coordinates and units
+when combining maps. Shape checks alone cannot detect different spacings.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">Diagonal</span>
 
-<span class="n">dz</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dx</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.125</span>  <span class="c1"># metres</span>
-<span class="n">z</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">indices</span><span class="p">((</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
-<span class="n">field</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">dx</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span> <span class="o">*</span> <span class="n">dy</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">dz</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
-<span class="n">inside</span> <span class="o">=</span> <span class="n">BoundaryValue</span><span class="o">.</span><span class="n">NONE</span>
-<span class="n">faces</span> <span class="o">=</span> <span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">inside</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">inside</span><span class="p">,</span> <span class="n">bottom</span><span class="o">=</span><span class="n">inside</span><span class="p">,</span>
-                   <span class="n">top</span><span class="o">=</span><span class="n">inside</span><span class="p">,</span> <span class="n">front</span><span class="o">=</span><span class="n">inside</span><span class="p">,</span> <span class="n">back</span><span class="o">=</span><span class="n">inside</span><span class="p">)</span>
-<span class="n">laplacian</span> <span class="o">=</span> <span class="n">get_array_derivative</span><span class="p">(</span>
-    <span class="n">array</span><span class="o">=</span><span class="n">field</span><span class="p">,</span> <span class="n">derivative</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="o">=</span><span class="n">dz</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">faces</span>
-<span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">laplacian</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (7, 9, 11)</span>
-<span class="n">np</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_allclose</span><span class="p">(</span><span class="n">laplacian</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span> <span class="n">spacing</span><span class="o">=</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span> <span class="n">accuracy</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">coordinates</span>
+<span class="n">potential</span> <span class="o">=</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="mi">4</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">y</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="mi">6</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">hamiltonian</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">grid</span><span class="o">.</span><span class="n">laplacian</span><span class="p">()</span> <span class="o">+</span> <span class="n">Diagonal</span><span class="p">(</span><span class="n">potential</span><span class="p">)</span>
+<span class="n">matrix</span> <span class="o">=</span> <span class="n">hamiltonian</span><span class="o">.</span><span class="n">to_sparse</span><span class="p">(</span><span class="nb">format</span><span class="o">=</span><span class="s2">"csc"</span><span class="p">)</span>
+<span class="n">linear</span> <span class="o">=</span> <span class="n">hamiltonian</span><span class="o">.</span><span class="n">to_linear_operator</span><span class="p">()</span>
+<span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">gradient</span><span class="p">()</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="p">(</span><span class="n">dx</span> <span class="o">@</span> <span class="n">dy</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">potential</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matrix</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">linear</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">mixed</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>For a single directional derivative, enable only the axis you need.
-For example, the same call with <code class="docutils literal notranslate"><span class="pre">derivative=1</span></code>, <code class="docutils literal notranslate"><span class="pre">y_derivative=False</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">z_derivative=False</span></code> returns the x slope in every voxel.</p>
+<p>The Hamiltonian uses dimensionless oscillator units. Multiplication by
+<code class="docutils literal notranslate"><span class="pre">&#64;</span></code> applies the right operand first. Use <code class="docutils literal notranslate"><span class="pre">to_triplet()</span></code> to export
+integer rows, integer columns and numeric values. Direct application and
+SciPy linear operators avoid global sparse assembly. The optional
+<code class="docutils literal notranslate"><span class="pre">to_gpu()</span></code> method assembles on the host and transfers CSR to CuPy.
+Install the <code class="docutils literal notranslate"><span class="pre">gpu</span></code> extra on CUDA 12 or install a compatible CuPy separately.</p>
 </section>
-<section id="explore-a-worked-problem">
-<h2>Explore a worked problem<a class="headerlink" href="#explore-a-worked-problem" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="gallery/extras/derivative_convergence.html#sphx-glr-gallery-extras-derivative-convergence-py"><span class="std std-ref">How much accuracy does a finer grid buy?</span></a> measures what you
-gain by refining the grid or increasing the stencil accuracy.</p></li>
-<li><p><a class="reference internal" href="gallery/extras/cooling_plate.html#sphx-glr-gallery-extras-cooling-plate-py"><span class="std std-ref">How fast does a rectangular plate cool?</span></a> uses a 2D Laplacian to
-predict how a hot spot spreads over time.</p></li>
-<li><p><a class="reference internal" href="gallery/extras/spherical_harmonic_3d.html#sphx-glr-gallery-extras-spherical-harmonic-3d-py"><span class="std std-ref">Find a spherical harmonic in a radial potential</span></a> uses a 3D Laplacian and a radial
-potential to compute the oscillator’s <span class="math notranslate nohighlight">\(p_z\)</span> state and check its angular profile.</p></li>
-</ul>
+<section id="solve-a-boundary-value-problem">
+<h2>Solve a boundary value problem<a class="headerlink" href="#solve-a-boundary-value-problem" title="Link to this heading">#</a></h2>
+<p>For a dimensionless rod solve <span class="math notranslate nohighlight">\(u''=2\)</span> with a prescribed left value
+and a right outward derivative. The exact solution is <span class="math notranslate nohighlight">\(1+x^2\)</span>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">spsolve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyFinitDiff</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dirichlet</span><span class="p">,</span> <span class="n">Neumann</span>
+
+<span class="n">faces</span> <span class="o">=</span> <span class="n">Boundaries</span><span class="p">(</span><span class="n">left</span><span class="o">=</span><span class="n">Dirichlet</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">right</span><span class="o">=</span><span class="n">Neumann</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">Grid</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">41</span><span class="p">,),</span> <span class="n">spacing</span><span class="o">=</span><span class="mf">0.025</span><span class="p">,</span> <span class="n">boundaries</span><span class="o">=</span><span class="n">faces</span><span class="p">)</span>
+<span class="n">matrix</span><span class="p">,</span> <span class="n">rhs</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">system_matrix</span><span class="p">(</span><span class="n">operator</span><span class="o">=</span><span class="n">grid</span><span class="o">.</span><span class="n">laplacian</span><span class="p">(),</span> <span class="n">rhs</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="mi">41</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">))</span>
+<span class="n">solution</span> <span class="o">=</span> <span class="n">spsolve</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">rhs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">solution</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">grid</span><span class="o">.</span><span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="theory.html"><span class="doc">Finite differences on tensor grids</span></a> for face conventions and <a class="reference internal" href="validation.html"><span class="doc">Numerical validation</span></a> for error measurements.</p>
 </section>
 </section>
 
@@ -723,10 +713,9 @@ potential to compute the oscillator’s <span class="math notranslate nohighligh
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#install-pyfinitdiff">Install PyFinitDiff</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measure-the-slope-along-a-rod">Measure the slope along a rod</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differentiate-a-volume">Differentiate a volume</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-a-worked-problem">Explore a worked problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#differentiate-a-sampled-field">Differentiate a sampled field</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compose-and-export">Compose and export</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solve-a-boundary-value-problem">Solve a boundary value problem</a></li>
 </ul>
   </nav></div>
 
